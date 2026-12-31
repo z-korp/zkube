@@ -1,0 +1,80 @@
+{
+  "canvas_px": [
+    768,
+    768
+  ],
+  "frame_names": [
+    "idle",
+    "blink",
+    "talk-mid",
+    "talk-open",
+    "greeting",
+    "satisfied",
+    "surprised",
+    "celebrate",
+    "defeated",
+    "portrait"
+  ],
+  "representation": "full-frame-behind-rail",
+  "body": "body.png",
+  "paws": "paws.png",
+  "rail_y_px": 628,
+  "rail_front_y_px": 636,
+  "top_y_px": 72,
+  "face_rect_px": [
+    232,
+    211,
+    304,
+    261
+  ],
+  "eyes_rect_px": [
+    281,
+    257,
+    206,
+    57
+  ],
+  "mouth_px": [
+    382,
+    408
+  ],
+  "paw_anchor_rects": [
+    {
+      "side": "left",
+      "rect_px": [
+        135,
+        625,
+        210,
+        87
+      ]
+    },
+    {
+      "side": "right",
+      "rect_px": [
+        423,
+        625,
+        210,
+        87
+      ]
+    }
+  ],
+  "draw_order": [
+    "idle.png",
+    "selected frame inside face_rect_px",
+    "board frame",
+    "contact shadow from paws alpha",
+    "paws.png"
+  ],
+  "frame_overrides": {},
+  "portrait": {
+    "file": "portrait.png",
+    "opening_to_canvas_ratio": 0.725,
+    "opening_center_px": [
+      384,
+      384
+    ],
+    "opening_diameter_px": 556
+  },
+  "hud_width_dp": 168,
+  "dialogue_width_dp": 180,
+  "body_motion": "Fixed in the game frames; breathing preview supplied separately."
+}

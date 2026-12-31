@@ -1,0 +1,6706 @@
+{
+  "commonImages": {
+    "mark": "/assets/common/mark.png"
+  },
+  "constraintCaptions": [
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "none",
+      "kind": 0,
+      "pictograms": [],
+      "value": 0,
+      "words": 620
+    },
+    {
+      "chip": "2+",
+      "count": 0,
+      "counter": "fill",
+      "kind": 1,
+      "pictograms": [
+        "goal-burst-lines-2",
+        "goal-burst-lines-2",
+        "goal-burst-lines-2"
+      ],
+      "value": 2,
+      "words": 621
+    },
+    {
+      "chip": "3+",
+      "count": 0,
+      "counter": "fill",
+      "kind": 1,
+      "pictograms": [
+        "goal-burst-lines-3",
+        "goal-burst-lines-3",
+        "goal-burst-lines-3"
+      ],
+      "value": 3,
+      "words": 622
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 2,
+      "pictograms": [
+        "goal-break-1",
+        "goal-break-1",
+        "goal-break-1"
+      ],
+      "value": 1,
+      "words": 623
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 2,
+      "pictograms": [
+        "goal-break-2",
+        "goal-break-2",
+        "goal-break-2"
+      ],
+      "value": 2,
+      "words": 624
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 2,
+      "pictograms": [
+        "goal-break-3",
+        "goal-break-3",
+        "goal-break-3"
+      ],
+      "value": 3,
+      "words": 625
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 2,
+      "pictograms": [
+        "goal-break-4",
+        "goal-break-4",
+        "goal-break-4"
+      ],
+      "value": 4,
+      "words": 626
+    },
+    {
+      "chip": "=2",
+      "count": 0,
+      "counter": "fill",
+      "kind": 4,
+      "pictograms": [
+        "goal-burst-lines-2",
+        "goal-burst-lines-2",
+        "goal-burst-lines-2"
+      ],
+      "value": 2,
+      "words": 627
+    },
+    {
+      "chip": "=3",
+      "count": 0,
+      "counter": "fill",
+      "kind": 4,
+      "pictograms": [
+        "goal-burst-lines-3",
+        "goal-burst-lines-3",
+        "goal-burst-lines-3"
+      ],
+      "value": 3,
+      "words": 628
+    },
+    {
+      "chip": "3+",
+      "count": 0,
+      "counter": "fill",
+      "kind": 5,
+      "pictograms": [
+        "goal-burst-spark",
+        "goal-burst-spark",
+        "goal-burst-spark"
+      ],
+      "value": 3,
+      "words": 629
+    },
+    {
+      "chip": "+1",
+      "count": 0,
+      "counter": "fill",
+      "kind": 6,
+      "pictograms": [
+        "goal-bonus-hammer",
+        "goal-bonus-totem",
+        "goal-bonus-wave"
+      ],
+      "value": 0,
+      "words": 630
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 7,
+      "pictograms": [
+        "goal-bonus-lines-hammer",
+        "goal-bonus-lines-totem",
+        "goal-bonus-lines-wave"
+      ],
+      "value": 0,
+      "words": 631
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "fill",
+      "kind": 8,
+      "pictograms": [
+        "goal-bonus-breaks-hammer",
+        "goal-bonus-breaks-totem",
+        "goal-bonus-breaks-wave"
+      ],
+      "value": 0,
+      "words": 632
+    },
+    {
+      "chip": "2+",
+      "count": 0,
+      "counter": "ring",
+      "kind": 9,
+      "pictograms": [
+        "goal-burst-lines-2",
+        "goal-burst-lines-2",
+        "goal-burst-lines-2"
+      ],
+      "value": 2,
+      "words": 633
+    },
+    {
+      "chip": "3+",
+      "count": 0,
+      "counter": "ring",
+      "kind": 9,
+      "pictograms": [
+        "goal-burst-lines-3",
+        "goal-burst-lines-3",
+        "goal-burst-lines-3"
+      ],
+      "value": 3,
+      "words": 634
+    },
+    {
+      "chip": "=2",
+      "count": 0,
+      "counter": "ring",
+      "kind": 10,
+      "pictograms": [
+        "goal-burst-lines-2",
+        "goal-burst-lines-2",
+        "goal-burst-lines-2"
+      ],
+      "value": 2,
+      "words": 635
+    },
+    {
+      "chip": "×2",
+      "count": 2,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 1,
+      "words": 636
+    },
+    {
+      "chip": "×3",
+      "count": 3,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 1,
+      "words": 637
+    },
+    {
+      "chip": "×4",
+      "count": 4,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 1,
+      "words": 638
+    },
+    {
+      "chip": "×5",
+      "count": 5,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 1,
+      "words": 639
+    },
+    {
+      "chip": "×6",
+      "count": 6,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 1,
+      "words": 640
+    },
+    {
+      "chip": "2+ ×2",
+      "count": 2,
+      "counter": "bar",
+      "kind": 11,
+      "pictograms": [
+        "goal-streak",
+        "goal-streak",
+        "goal-streak"
+      ],
+      "value": 2,
+      "words": 641
+    },
+    {
+      "chip": "×7",
+      "count": 7,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-any",
+        "goal-burst-break-any",
+        "goal-burst-break-any"
+      ],
+      "value": 0,
+      "words": 642
+    },
+    {
+      "chip": "×8",
+      "count": 8,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-any",
+        "goal-burst-break-any",
+        "goal-burst-break-any"
+      ],
+      "value": 0,
+      "words": 643
+    },
+    {
+      "chip": "×9",
+      "count": 9,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-any",
+        "goal-burst-break-any",
+        "goal-burst-break-any"
+      ],
+      "value": 0,
+      "words": 644
+    },
+    {
+      "chip": "×10",
+      "count": 10,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-any",
+        "goal-burst-break-any",
+        "goal-burst-break-any"
+      ],
+      "value": 0,
+      "words": 645
+    },
+    {
+      "chip": "×12",
+      "count": 12,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-any",
+        "goal-burst-break-any",
+        "goal-burst-break-any"
+      ],
+      "value": 0,
+      "words": 646
+    },
+    {
+      "chip": "×4",
+      "count": 4,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-1",
+        "goal-burst-break-1",
+        "goal-burst-break-1"
+      ],
+      "value": 1,
+      "words": 647
+    },
+    {
+      "chip": "×6",
+      "count": 6,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-1",
+        "goal-burst-break-1",
+        "goal-burst-break-1"
+      ],
+      "value": 1,
+      "words": 648
+    },
+    {
+      "chip": "×3",
+      "count": 3,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-2",
+        "goal-burst-break-2",
+        "goal-burst-break-2"
+      ],
+      "value": 2,
+      "words": 649
+    },
+    {
+      "chip": "×4",
+      "count": 4,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-2",
+        "goal-burst-break-2",
+        "goal-burst-break-2"
+      ],
+      "value": 2,
+      "words": 650
+    },
+    {
+      "chip": "×2",
+      "count": 2,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-3",
+        "goal-burst-break-3",
+        "goal-burst-break-3"
+      ],
+      "value": 3,
+      "words": 651
+    },
+    {
+      "chip": "×3",
+      "count": 3,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-3",
+        "goal-burst-break-3",
+        "goal-burst-break-3"
+      ],
+      "value": 3,
+      "words": 652
+    },
+    {
+      "chip": "×2",
+      "count": 2,
+      "counter": "ring",
+      "kind": 12,
+      "pictograms": [
+        "goal-burst-break-4",
+        "goal-burst-break-4",
+        "goal-burst-break-4"
+      ],
+      "value": 4,
+      "words": 653
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "ring",
+      "kind": 13,
+      "pictograms": [
+        "goal-all-widths",
+        "goal-all-widths",
+        "goal-all-widths"
+      ],
+      "value": 0,
+      "words": 654
+    },
+    {
+      "chip": "6+",
+      "count": 0,
+      "counter": "ring",
+      "kind": 14,
+      "pictograms": [
+        "goal-burst-spark",
+        "goal-burst-spark",
+        "goal-burst-spark"
+      ],
+      "value": 6,
+      "words": 655
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "ring",
+      "kind": 15,
+      "pictograms": [
+        "goal-burst-bonus-lines-hammer",
+        "goal-burst-bonus-lines-totem",
+        "goal-burst-bonus-lines-wave"
+      ],
+      "value": 1,
+      "words": 656
+    },
+    {
+      "chip": "",
+      "count": 0,
+      "counter": "ring",
+      "kind": 16,
+      "pictograms": [
+        "goal-perfect-clear",
+        "goal-perfect-clear",
+        "goal-perfect-clear"
+      ],
+      "value": 0,
+      "words": 657
+    },
+    {
+      "chip": "↑5",
+      "count": 0,
+      "counter": "fill",
+      "kind": 17,
+      "pictograms": [
+        "goal-stack-high",
+        "goal-stack-high",
+        "goal-stack-high"
+      ],
+      "value": 5,
+      "words": 658
+    },
+    {
+      "chip": "↑6",
+      "count": 0,
+      "counter": "fill",
+      "kind": 17,
+      "pictograms": [
+        "goal-stack-high",
+        "goal-stack-high",
+        "goal-stack-high"
+      ],
+      "value": 6,
+      "words": 659
+    },
+    {
+      "chip": "↑7",
+      "count": 0,
+      "counter": "fill",
+      "kind": 17,
+      "pictograms": [
+        "goal-stack-high",
+        "goal-stack-high",
+        "goal-stack-high"
+      ],
+      "value": 7,
+      "words": 660
+    },
+    {
+      "chip": "↑8",
+      "count": 0,
+      "counter": "fill",
+      "kind": 17,
+      "pictograms": [
+        "goal-stack-high",
+        "goal-stack-high",
+        "goal-stack-high"
+      ],
+      "value": 8,
+      "words": 661
+    },
+    {
+      "chip": "↓2",
+      "count": 0,
+      "counter": "fill",
+      "kind": 18,
+      "pictograms": [
+        "goal-stack-low",
+        "goal-stack-low",
+        "goal-stack-low"
+      ],
+      "value": 2,
+      "words": 662
+    },
+    {
+      "chip": "↓3",
+      "count": 0,
+      "counter": "fill",
+      "kind": 18,
+      "pictograms": [
+        "goal-stack-low",
+        "goal-stack-low",
+        "goal-stack-low"
+      ],
+      "value": 3,
+      "words": 663
+    },
+    {
+      "chip": "↓4",
+      "count": 0,
+      "counter": "fill",
+      "kind": 18,
+      "pictograms": [
+        "goal-stack-low",
+        "goal-stack-low",
+        "goal-stack-low"
+      ],
+      "value": 4,
+      "words": 664
+    }
+  ],
+  "dailyThemes": [
+    {
+      "kind": 0,
+      "value": 0,
+      "words": 620
+    },
+    {
+      "kind": 1,
+      "value": 2,
+      "words": 621
+    },
+    {
+      "kind": 1,
+      "value": 3,
+      "words": 622
+    },
+    {
+      "kind": 4,
+      "value": 2,
+      "words": 627
+    },
+    {
+      "kind": 4,
+      "value": 3,
+      "words": 628
+    },
+    {
+      "kind": 2,
+      "value": 1,
+      "words": 623
+    },
+    {
+      "kind": 2,
+      "value": 2,
+      "words": 624
+    },
+    {
+      "kind": 2,
+      "value": 3,
+      "words": 625
+    },
+    {
+      "kind": 2,
+      "value": 4,
+      "words": 626
+    },
+    {
+      "kind": 6,
+      "value": 0,
+      "words": 630
+    },
+    {
+      "kind": 7,
+      "value": 0,
+      "words": 631
+    },
+    {
+      "kind": 8,
+      "value": 0,
+      "words": 632
+    },
+    {
+      "kind": 17,
+      "value": 7,
+      "words": 660
+    },
+    {
+      "kind": 17,
+      "value": 8,
+      "words": 661
+    },
+    {
+      "kind": 18,
+      "value": 3,
+      "words": 663
+    },
+    {
+      "kind": 18,
+      "value": 4,
+      "words": 664
+    }
+  ],
+  "effects": {
+    "bonus-activate": "/assets/common/sounds/effects/bonus-activate.mp3",
+    "boss-intro": "/assets/common/sounds/effects/boss-intro.mp3",
+    "explode": "/assets/common/sounds/effects/explode.mp3",
+    "heartbeat": "/assets/common/sounds/effects/heartbeat.mp3",
+    "levelup": "/assets/common/sounds/effects/levelup.mp3",
+    "over": "/assets/common/sounds/effects/over.mp3",
+    "star": "/assets/common/sounds/effects/star.mp3",
+    "swipe": "/assets/common/sounds/effects/swipe.mp3",
+    "victory": "/assets/common/sounds/effects/victory.mp3"
+  },
+  "guardianRules": [
+    {
+      "bonus": 3,
+      "chip": "2+",
+      "pictogram": "goal-burst-lines-2",
+      "threshold": 2,
+      "trigger": 1,
+      "words": {
+        "description": 665,
+        "effect": 294,
+        "name": 295,
+        "sentence": 666
+      }
+    },
+    {
+      "bonus": 1,
+      "chip": "",
+      "pictogram": "goal-lines",
+      "threshold": 6,
+      "trigger": 2,
+      "words": {
+        "description": 667,
+        "effect": 284,
+        "name": 285,
+        "sentence": 668
+      }
+    },
+    {
+      "bonus": 2,
+      "chip": "×10",
+      "pictogram": "goal-burst-break-any",
+      "threshold": 10,
+      "trigger": 8,
+      "words": {
+        "description": 669,
+        "effect": 289,
+        "name": 290,
+        "sentence": 670
+      }
+    },
+    {
+      "bonus": 1,
+      "chip": "×3",
+      "pictogram": "goal-streak",
+      "threshold": 3,
+      "trigger": 9,
+      "words": {
+        "description": 671,
+        "effect": 284,
+        "name": 285,
+        "sentence": 672
+      }
+    },
+    {
+      "bonus": 3,
+      "chip": "2+",
+      "pictogram": "goal-burst-lines-2",
+      "threshold": 2,
+      "trigger": 7,
+      "words": {
+        "description": 673,
+        "effect": 294,
+        "name": 295,
+        "sentence": 674
+      }
+    },
+    {
+      "bonus": 2,
+      "chip": "",
+      "pictogram": "goal-all-widths",
+      "threshold": 0,
+      "trigger": 6,
+      "words": {
+        "description": 675,
+        "effect": 289,
+        "name": 290,
+        "sentence": 676
+      }
+    },
+    {
+      "bonus": 1,
+      "chip": "×8",
+      "pictogram": "goal-burst-break-any",
+      "threshold": 8,
+      "trigger": 8,
+      "words": {
+        "description": 677,
+        "effect": 284,
+        "name": 285,
+        "sentence": 678
+      }
+    },
+    {
+      "bonus": 3,
+      "chip": "×4",
+      "pictogram": "goal-streak",
+      "threshold": 4,
+      "trigger": 9,
+      "words": {
+        "description": 679,
+        "effect": 294,
+        "name": 295,
+        "sentence": 680
+      }
+    },
+    {
+      "bonus": 2,
+      "chip": "",
+      "pictogram": "goal-lines",
+      "threshold": 8,
+      "trigger": 2,
+      "words": {
+        "description": 681,
+        "effect": 289,
+        "name": 290,
+        "sentence": 682
+      }
+    },
+    {
+      "bonus": 1,
+      "chip": "2+",
+      "pictogram": "goal-burst-lines-2",
+      "threshold": 3,
+      "trigger": 7,
+      "words": {
+        "description": 683,
+        "effect": 284,
+        "name": 285,
+        "sentence": 684
+      }
+    }
+  ],
+  "menuMusic": "/assets/common/sounds/musics/menu.mp3",
+  "schema": 1,
+  "skins": [
+    {
+      "detailIcons": [
+        "icon-board-full",
+        "icon-campaign",
+        "icon-clock",
+        "icon-flag",
+        "icon-hourglass",
+        "icon-hourglass-empty",
+        "icon-map",
+        "icon-totem",
+        "icon-totem-empty",
+        "icon-wave",
+        "icon-wave-empty",
+        "icon-device",
+        "icon-wallet"
+      ],
+      "id": "lumen",
+      "litSuffix": "-selected",
+      "name": "Lumen",
+      "realms": [
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-1/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-1/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-1/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-1/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-1/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-1/ledge.png",
+            "map": "/assets/skins/lumen/realm-1/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-1/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-1/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-1/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-1/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-1/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-1/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-1/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-1/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-1/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 5.0,
+            "moteDrift": 1,
+            "shafts": 0,
+            "source": [
+              0.47,
+              0.05
+            ]
+          },
+          "realmId": 1,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.7411764705882353,
+                0.9215686274509803,
+                0.8509803921568627,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.1568627450980392,
+                0.7450980392156863,
+                0.8352941176470589,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9490196078431372,
+                0.5803921568627451,
+                0.45098039215686275,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.41568627450980394,
+                0.8313725490196079,
+                0.44313725490196076,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.8117647058823529,
+                0.9647058823529412,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.43529411764705883,
+                0.8901960784313725,
+                0.8549019607843137,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-2/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-2/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-2/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-2/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-2/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-2/ledge.png",
+            "map": "/assets/skins/lumen/realm-2/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-2/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-2/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-2/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-2/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-2/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-2/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-2/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-2/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-2/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 4.0,
+            "moteDrift": 1,
+            "shafts": 1,
+            "source": [
+              0.54,
+              0.07
+            ]
+          },
+          "realmId": 2,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9490196078431372,
+                0.8470588235294118,
+                0.6666666666666666,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.21176470588235294,
+                0.7333333333333333,
+                0.8666666666666667,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9098039215686274,
+                0.5686274509803921,
+                0.42745098039215684,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.8666666666666667,
+                0.7372549019607844,
+                0.10588235294117647,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                1.0,
+                0.9058823529411765,
+                0.6588235294117647,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.9411764705882353,
+                0.7686274509803922,
+                0.41568627450980394,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-3/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-3/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-3/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-3/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-3/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-3/ledge.png",
+            "map": "/assets/skins/lumen/realm-3/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-3/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-3/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-3/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-3/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-3/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-3/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-3/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-3/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-3/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 12.0,
+            "moteDrift": -1,
+            "shafts": 0,
+            "source": [
+              0.55,
+              0.02
+            ]
+          },
+          "realmId": 3,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.788235294117647,
+                0.8745098039215686,
+                0.9372549019607843,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.3176470588235294,
+                0.7843137254901961,
+                0.6470588235294118,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.8705882352941177,
+                0.6862745098039216,
+                0.3333333333333333,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.6549019607843137,
+                0.4666666666666667,
+                0.8862745098039215,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.9098039215686274,
+                0.9568627450980393,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.5607843137254902,
+                0.8901960784313725,
+                0.7607843137254902,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-4/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-4/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-4/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-4/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-4/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-4/ledge.png",
+            "map": "/assets/skins/lumen/realm-4/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-4/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-4/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-4/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-4/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-4/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-4/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-4/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-4/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-4/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 12.0,
+            "moteDrift": 1,
+            "shafts": 0,
+            "source": [
+              0.56,
+              0.05
+            ]
+          },
+          "realmId": 4,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.8705882352941177,
+                0.8352941176470589,
+                0.9215686274509803,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.2627450980392157,
+                0.7333333333333333,
+                0.8470588235294118,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9137254901960784,
+                0.5843137254901961,
+                0.42745098039215684,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.8352941176470589,
+                0.6745098039215687,
+                0.24705882352941178,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.8509803921568627,
+                0.8941176470588236,
+                0.9607843137254902,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.7490196078431373,
+                0.8352941176470589,
+                0.9098039215686274,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-5/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-5/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-5/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-5/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-5/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-5/ledge.png",
+            "map": "/assets/skins/lumen/realm-5/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-5/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-5/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-5/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-5/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-5/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-5/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-5/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-5/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-5/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 28.0,
+            "moteDrift": -1,
+            "shafts": 0,
+            "source": [
+              0.62,
+              0.05
+            ]
+          },
+          "realmId": 5,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9098039215686274,
+                0.8901960784313725,
+                0.7137254901960784,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.33725490196078434,
+                0.7372549019607844,
+                0.792156862745098,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9058823529411765,
+                0.5294117647058824,
+                0.4470588235294118,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.27450980392156865,
+                0.7372549019607844,
+                0.5568627450980392,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.9490196078431372,
+                0.9019607843137255,
+                0.7843137254901961,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.4980392156862745,
+                0.8784313725490196,
+                0.6588235294117647,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-6/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-6/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-6/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-6/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-6/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-6/ledge.png",
+            "map": "/assets/skins/lumen/realm-6/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-6/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-6/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-6/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-6/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-6/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-6/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-6/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-6/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-6/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 9.0,
+            "moteDrift": 1,
+            "shafts": 0,
+            "source": [
+              0.45,
+              0.08
+            ]
+          },
+          "realmId": 6,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9333333333333333,
+                0.8156862745098039,
+                0.8509803921568627,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.19607843137254902,
+                0.7372549019607844,
+                0.803921568627451,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.8627450980392157,
+                0.6745098039215687,
+                0.2784313725490196,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.5529411764705883,
+                0.5058823529411764,
+                0.9019607843137255,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.9176470588235294,
+                0.9411764705882353,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.37254901960784315,
+                0.8156862745098039,
+                0.8784313725490196,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-7/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-7/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-7/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-7/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-7/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-7/ledge.png",
+            "map": "/assets/skins/lumen/realm-7/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-7/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-7/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-7/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-7/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-7/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-7/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-7/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-7/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-7/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 12.0,
+            "moteDrift": -1,
+            "shafts": 0,
+            "source": [
+              0.55,
+              0.1
+            ]
+          },
+          "realmId": 7,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9215686274509803,
+                0.788235294117647,
+                0.8392156862745098,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.4235294117647059,
+                0.6627450980392157,
+                0.8784313725490196,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9215686274509803,
+                0.5333333333333333,
+                0.41568627450980394,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.6784313725490196,
+                0.47058823529411764,
+                0.8509803921568627,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.6235294117647059,
+                0.8470588235294118,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.9686274509803922,
+                0.7176470588235294,
+                0.7843137254901961,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-8/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-8/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-8/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-8/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-8/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-8/ledge.png",
+            "map": "/assets/skins/lumen/realm-8/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-8/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-8/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-8/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-8/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-8/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-8/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-8/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-8/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-8/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 12.0,
+            "moteDrift": 1,
+            "shafts": 1,
+            "source": [
+              0.48,
+              0.02
+            ]
+          },
+          "realmId": 8,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.8941176470588236,
+                0.9019607843137255,
+                0.6627450980392157,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.24313725490196078,
+                0.7450980392156863,
+                0.8156862745098039,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.8705882352941177,
+                0.6078431372549019,
+                0.38823529411764707,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.2901960784313726,
+                0.7254901960784313,
+                0.5411764705882353,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                0.9019607843137255,
+                0.9686274509803922,
+                0.6588235294117647,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.2980392156862745,
+                0.8784313725490196,
+                0.5411764705882353,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-9/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-9/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-9/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-9/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-9/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-9/ledge.png",
+            "map": "/assets/skins/lumen/realm-9/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-9/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-9/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-9/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-9/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-9/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-9/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-9/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-9/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-9/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 7.0,
+            "moteDrift": 1,
+            "shafts": 0,
+            "source": [
+              0.62,
+              0.12
+            ]
+          },
+          "realmId": 9,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9215686274509803,
+                0.8509803921568627,
+                0.6823529411764706,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.23921568627450981,
+                0.7411764705882353,
+                0.7764705882352941,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.8901960784313725,
+                0.5882352941176471,
+                0.39215686274509803,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.396078431372549,
+                0.7333333333333333,
+                0.5254901960784314,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                1.0,
+                0.8784313725490196,
+                0.6901960784313725,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.9490196078431372,
+                0.6274509803921569,
+                0.3764705882352941,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "borders": {
+            "ledge": [
+              160,
+              0,
+              160,
+              0
+            ]
+          },
+          "images": {
+            "background": "/assets/skins/lumen/realm-10/background.jpg",
+            "block-1": "/assets/skins/lumen/realm-10/block-1.png",
+            "block-2": "/assets/skins/lumen/realm-10/block-2.png",
+            "block-3": "/assets/skins/lumen/realm-10/block-3.png",
+            "block-4": "/assets/skins/lumen/realm-10/block-4.png",
+            "ledge": "/assets/skins/lumen/realm-10/ledge.png",
+            "map": "/assets/skins/lumen/realm-10/map.jpg",
+            "map-node-current": "/assets/skins/lumen/realm-10/map-node-current.png",
+            "map-node-done-1": "/assets/skins/lumen/realm-10/map-node-done-1.png",
+            "map-node-done-2": "/assets/skins/lumen/realm-10/map-node-done-2.png",
+            "map-node-done-3": "/assets/skins/lumen/realm-10/map-node-done-3.png",
+            "map-node-guardian": "/assets/skins/lumen/realm-10/map-node-guardian.png",
+            "map-node-locked": "/assets/skins/lumen/realm-10/map-node-locked.png",
+            "map-node-open": "/assets/skins/lumen/realm-10/map-node-open.png",
+            "mote": "/assets/skins/lumen/realm-10/mote.png",
+            "wordmark-realms": "/assets/skins/lumen/realm-10/wordmark-realms.png"
+          },
+          "light": {
+            "moteDp": 12.0,
+            "moteDrift": 1,
+            "shafts": 0,
+            "source": [
+              0.55,
+              0.08
+            ]
+          },
+          "realmId": 10,
+          "tokens": [
+            {
+              "name": "block-tint-1",
+              "value": [
+                0.9137254901960784,
+                0.8196078431372549,
+                0.8352941176470589,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-2",
+              "value": [
+                0.4666666666666667,
+                0.7058823529411765,
+                0.8980392156862745,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-3",
+              "value": [
+                0.9058823529411765,
+                0.5843137254901961,
+                0.45098039215686275,
+                1.0
+              ]
+            },
+            {
+              "name": "block-tint-4",
+              "value": [
+                0.8470588235294118,
+                0.7058823529411765,
+                0.27450980392156865,
+                1.0
+              ]
+            },
+            {
+              "name": "light-key",
+              "value": [
+                1.0,
+                0.9529411764705882,
+                0.8627450980392157,
+                1.0
+              ]
+            },
+            {
+              "name": "light-glow",
+              "value": [
+                0.9607843137254902,
+                0.7764705882352941,
+                0.41568627450980394,
+                1.0
+              ]
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "text",
+          "value": [
+            0.9529411764705882,
+            0.9411764705882353,
+            0.9019607843137255,
+            1.0
+          ]
+        },
+        {
+          "name": "text-muted",
+          "value": [
+            0.6627450980392157,
+            0.7372549019607844,
+            0.7686274509803922,
+            1.0
+          ]
+        },
+        {
+          "name": "text-on-primary",
+          "value": [
+            0.23137254901960785,
+            0.13333333333333333,
+            0.023529411764705882,
+            1.0
+          ]
+        },
+        {
+          "name": "text-on-secondary",
+          "value": [
+            0.9568627450980393,
+            0.984313725490196,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            1.0,
+            0.8235294117647058,
+            0.47843137254901963,
+            1.0
+          ]
+        },
+        {
+          "name": "positive",
+          "value": [
+            0.6078431372549019,
+            0.9411764705882353,
+            0.7450980392156863,
+            1.0
+          ]
+        },
+        {
+          "name": "negative",
+          "value": [
+            1.0,
+            0.6039215686274509,
+            0.5176470588235295,
+            1.0
+          ]
+        },
+        {
+          "name": "score",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "objective",
+          "value": [
+            0.7490196078431373,
+            0.9372549019607843,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "scrim",
+          "value": [
+            0.00784313725490196,
+            0.027450980392156862,
+            0.054901960784313725,
+            0.8
+          ]
+        }
+      ],
+      "ui": [
+        {
+          "border": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "image": "/assets/skins/lumen/ui/panel.png",
+          "slot": "panel"
+        },
+        {
+          "border": [
+            36,
+            36,
+            36,
+            36
+          ],
+          "image": "/assets/skins/lumen/ui/plate.png",
+          "slot": "plate"
+        },
+        {
+          "border": [
+            72,
+            72,
+            72,
+            72
+          ],
+          "image": "/assets/skins/lumen/ui/dialog.png",
+          "slot": "dialog"
+        },
+        {
+          "border": [
+            64,
+            72,
+            64,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-primary.png",
+          "slot": "button-primary"
+        },
+        {
+          "border": [
+            64,
+            72,
+            64,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-primary-pressed.png",
+          "slot": "button-primary-pressed"
+        },
+        {
+          "border": [
+            64,
+            72,
+            64,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-secondary.png",
+          "slot": "button-secondary"
+        },
+        {
+          "border": [
+            64,
+            72,
+            64,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-secondary-pressed.png",
+          "slot": "button-secondary-pressed"
+        },
+        {
+          "border": [
+            56,
+            64,
+            56,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-icon.png",
+          "slot": "button-icon"
+        },
+        {
+          "border": [
+            56,
+            64,
+            56,
+            52
+          ],
+          "image": "/assets/skins/lumen/ui/button-icon-pressed.png",
+          "slot": "button-icon-pressed"
+        },
+        {
+          "border": [
+            60,
+            40,
+            60,
+            40
+          ],
+          "image": "/assets/skins/lumen/ui/tab-bar.png",
+          "slot": "tab-bar"
+        },
+        {
+          "border": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "image": "/assets/skins/lumen/ui/tab-selected.png",
+          "slot": "tab-selected"
+        },
+        {
+          "border": [
+            120,
+            0,
+            120,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/title-ribbon.png",
+          "slot": "title-ribbon"
+        },
+        {
+          "border": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "image": "/assets/skins/lumen/ui/board-frame.png",
+          "slot": "board-frame"
+        },
+        {
+          "border": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "image": "/assets/skins/lumen/ui/grid-well.png",
+          "slot": "grid-well"
+        },
+        {
+          "border": [
+            48,
+            40,
+            48,
+            40
+          ],
+          "image": "/assets/skins/lumen/ui/preview-tray.png",
+          "slot": "preview-tray"
+        },
+        {
+          "border": [
+            16,
+            8,
+            16,
+            8
+          ],
+          "image": "/assets/skins/lumen/ui/slider-track.png",
+          "slot": "slider-track"
+        },
+        {
+          "border": [
+            16,
+            8,
+            16,
+            8
+          ],
+          "image": "/assets/skins/lumen/ui/slider-fill.png",
+          "slot": "slider-fill"
+        },
+        {
+          "border": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "image": "/assets/skins/lumen/ui/list-row.png",
+          "slot": "list-row"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/toggle-track.png",
+          "slot": "toggle-track"
+        },
+        {
+          "border": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "image": "/assets/skins/lumen/ui/counter-track.png",
+          "slot": "counter-track"
+        },
+        {
+          "border": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "image": "/assets/skins/lumen/ui/counter-fill.png",
+          "slot": "counter-fill"
+        },
+        {
+          "border": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "image": "/assets/skins/lumen/ui/counter-fill-done.png",
+          "slot": "counter-fill-done"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/goal-plate.png",
+          "slot": "goal-plate"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/tablet-armed.png",
+          "slot": "tablet-armed"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/moves-calm.png",
+          "slot": "moves-calm"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/moves-warm.png",
+          "slot": "moves-warm"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/moves-ember.png",
+          "slot": "moves-ember"
+        },
+        {
+          "border": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "image": "/assets/skins/lumen/ui/earn-panel.png",
+          "slot": "earn-panel"
+        },
+        {
+          "border": [
+            36,
+            36,
+            36,
+            36
+          ],
+          "image": "/assets/skins/lumen/ui/tap-bubble.png",
+          "slot": "tap-bubble"
+        },
+        {
+          "border": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "image": "/assets/skins/lumen/ui/chip.png",
+          "slot": "chip"
+        },
+        {
+          "border": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "image": "/assets/skins/lumen/ui/card.png",
+          "slot": "card"
+        },
+        {
+          "border": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "image": "/assets/skins/lumen/ui/title-plate.png",
+          "slot": "title-plate"
+        },
+        {
+          "border": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/divider.png",
+          "slot": "divider"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/grid-cell.png",
+          "slot": "grid-cell"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/guardian-frame.png",
+          "slot": "guardian-frame"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/badge.png",
+          "slot": "badge"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/star-on.png",
+          "slot": "star-on"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/star-off.png",
+          "slot": "star-off"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/star-big.png",
+          "slot": "star-big"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/slider-knob.png",
+          "slot": "slider-knob"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/toggle-knob.png",
+          "slot": "toggle-knob"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hammer.png",
+          "slot": "icon-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-totem.png",
+          "slot": "icon-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wave.png",
+          "slot": "icon-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-reroll.png",
+          "slot": "icon-reroll"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-pause.png",
+          "slot": "icon-pause"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-back.png",
+          "slot": "icon-back"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-settings.png",
+          "slot": "icon-settings"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-close.png",
+          "slot": "icon-close"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-kredit.png",
+          "slot": "icon-kredit"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-home.png",
+          "slot": "icon-home"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-campaign.png",
+          "slot": "icon-campaign"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-profile.png",
+          "slot": "icon-profile"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-share.png",
+          "slot": "icon-share"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-music.png",
+          "slot": "icon-music"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-sound.png",
+          "slot": "icon-sound"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-lock.png",
+          "slot": "icon-lock"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-trophy.png",
+          "slot": "icon-trophy"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hammer-empty.png",
+          "slot": "icon-hammer-empty"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-totem-empty.png",
+          "slot": "icon-totem-empty"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wave-empty.png",
+          "slot": "icon-wave-empty"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-reroll-empty.png",
+          "slot": "icon-reroll-empty"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hourglass.png",
+          "slot": "icon-hourglass"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-crown.png",
+          "slot": "icon-crown"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-clock.png",
+          "slot": "icon-clock"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-play.png",
+          "slot": "icon-play"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-retry.png",
+          "slot": "icon-retry"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-map.png",
+          "slot": "icon-map"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hourglass-empty.png",
+          "slot": "icon-hourglass-empty"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-board-full.png",
+          "slot": "icon-board-full"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-flag.png",
+          "slot": "icon-flag"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-plus.png",
+          "slot": "icon-plus"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-live.png",
+          "slot": "icon-live"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-device.png",
+          "slot": "icon-device"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wallet.png",
+          "slot": "icon-wallet"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/coin-balance.png",
+          "slot": "coin-balance"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/pack-1.png",
+          "slot": "pack-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/pack-10.png",
+          "slot": "pack-10"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/pack-25.png",
+          "slot": "pack-25"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-glow.png",
+          "slot": "fx-glow"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-shard-1.png",
+          "slot": "fx-shard-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-shard-2.png",
+          "slot": "fx-shard-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-shard-3.png",
+          "slot": "fx-shard-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-shard-4.png",
+          "slot": "fx-shard-4"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-spark-1.png",
+          "slot": "fx-spark-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-spark-2.png",
+          "slot": "fx-spark-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-spark-3.png",
+          "slot": "fx-spark-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-sweep.png",
+          "slot": "fx-sweep"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-mote.png",
+          "slot": "fx-mote"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-burst.png",
+          "slot": "fx-burst"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-ring-soft.png",
+          "slot": "fx-ring-soft"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-star-flare.png",
+          "slot": "fx-star-flare"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-trail.png",
+          "slot": "fx-trail"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-halo.png",
+          "slot": "fx-halo"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-dim-ripple.png",
+          "slot": "fx-dim-ripple"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-shaft.png",
+          "slot": "fx-shaft"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-vignette.png",
+          "slot": "fx-vignette"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/fx-press.png",
+          "slot": "fx-press"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/emblem-11.png",
+          "slot": "emblem-11"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/emblem-12.png",
+          "slot": "emblem-12"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-score.png",
+          "slot": "goal-score"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/star-socket.png",
+          "slot": "star-socket"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/star-lit.png",
+          "slot": "star-lit"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/tap-bubble-tail.png",
+          "slot": "tap-bubble-tail"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/moves-warm-glow.png",
+          "slot": "moves-warm-glow"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/moves-ember-glow.png",
+          "slot": "moves-ember-glow"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/multiplier-ring.png",
+          "slot": "multiplier-ring"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/multiplier-ring-fill.png",
+          "slot": "multiplier-ring-fill"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/counter-ring.png",
+          "slot": "counter-ring"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/tick.png",
+          "slot": "tick"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/hand-pointer.png",
+          "slot": "hand-pointer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-key.png",
+          "slot": "icon-key"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-slide.png",
+          "slot": "lesson-slide"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-clear.png",
+          "slot": "lesson-clear"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-next-row.png",
+          "slot": "lesson-next-row"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-top.png",
+          "slot": "lesson-top"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-stars.png",
+          "slot": "lesson-stars"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-charge.png",
+          "slot": "lesson-charge"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-wave.png",
+          "slot": "lesson-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-hammer.png",
+          "slot": "lesson-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-totem.png",
+          "slot": "lesson-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-reroll.png",
+          "slot": "lesson-reroll"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-guardian.png",
+          "slot": "lesson-guardian"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/lesson-daily.png",
+          "slot": "lesson-daily"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hammer-selected.png",
+          "slot": "icon-hammer-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-totem-selected.png",
+          "slot": "icon-totem-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wave-selected.png",
+          "slot": "icon-wave-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-reroll-selected.png",
+          "slot": "icon-reroll-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-pause-selected.png",
+          "slot": "icon-pause-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-back-selected.png",
+          "slot": "icon-back-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-settings-selected.png",
+          "slot": "icon-settings-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-close-selected.png",
+          "slot": "icon-close-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-kredit-selected.png",
+          "slot": "icon-kredit-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-home-selected.png",
+          "slot": "icon-home-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-campaign-selected.png",
+          "slot": "icon-campaign-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-profile-selected.png",
+          "slot": "icon-profile-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-share-selected.png",
+          "slot": "icon-share-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-music-selected.png",
+          "slot": "icon-music-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-sound-selected.png",
+          "slot": "icon-sound-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-lock-selected.png",
+          "slot": "icon-lock-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-trophy-selected.png",
+          "slot": "icon-trophy-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hammer-empty-selected.png",
+          "slot": "icon-hammer-empty-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-totem-empty-selected.png",
+          "slot": "icon-totem-empty-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wave-empty-selected.png",
+          "slot": "icon-wave-empty-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-reroll-empty-selected.png",
+          "slot": "icon-reroll-empty-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hourglass-selected.png",
+          "slot": "icon-hourglass-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-crown-selected.png",
+          "slot": "icon-crown-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-clock-selected.png",
+          "slot": "icon-clock-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-play-selected.png",
+          "slot": "icon-play-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-retry-selected.png",
+          "slot": "icon-retry-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-map-selected.png",
+          "slot": "icon-map-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-hourglass-empty-selected.png",
+          "slot": "icon-hourglass-empty-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-board-full-selected.png",
+          "slot": "icon-board-full-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-flag-selected.png",
+          "slot": "icon-flag-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-plus-selected.png",
+          "slot": "icon-plus-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-live-selected.png",
+          "slot": "icon-live-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-device-selected.png",
+          "slot": "icon-device-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-wallet-selected.png",
+          "slot": "icon-wallet-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/icon-key-selected.png",
+          "slot": "icon-key-selected"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-all-widths.png",
+          "slot": "goal-all-widths"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-breaks-hammer.png",
+          "slot": "goal-bonus-breaks-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-breaks-totem.png",
+          "slot": "goal-bonus-breaks-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-breaks-wave.png",
+          "slot": "goal-bonus-breaks-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-hammer.png",
+          "slot": "goal-bonus-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-lines-hammer.png",
+          "slot": "goal-bonus-lines-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-lines-totem.png",
+          "slot": "goal-bonus-lines-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-lines-wave.png",
+          "slot": "goal-bonus-lines-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-totem.png",
+          "slot": "goal-bonus-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-bonus-wave.png",
+          "slot": "goal-bonus-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-break-1.png",
+          "slot": "goal-break-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-break-2.png",
+          "slot": "goal-break-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-break-3.png",
+          "slot": "goal-break-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-break-4.png",
+          "slot": "goal-break-4"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-break-any.png",
+          "slot": "goal-break-any"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-bonus-lines-hammer.png",
+          "slot": "goal-burst-bonus-lines-hammer"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-bonus-lines-totem.png",
+          "slot": "goal-burst-bonus-lines-totem"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-bonus-lines-wave.png",
+          "slot": "goal-burst-bonus-lines-wave"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-break-1.png",
+          "slot": "goal-burst-break-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-break-2.png",
+          "slot": "goal-burst-break-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-break-3.png",
+          "slot": "goal-burst-break-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-break-4.png",
+          "slot": "goal-burst-break-4"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-break-any.png",
+          "slot": "goal-burst-break-any"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-lines-2.png",
+          "slot": "goal-burst-lines-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-lines-3.png",
+          "slot": "goal-burst-lines-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-burst-spark.png",
+          "slot": "goal-burst-spark"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-lines.png",
+          "slot": "goal-lines"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-perfect-clear.png",
+          "slot": "goal-perfect-clear"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-stack-high.png",
+          "slot": "goal-stack-high"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-stack-low.png",
+          "slot": "goal-stack-low"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/goal-streak.png",
+          "slot": "goal-streak"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-border-0.png",
+          "slot": "ladder-border-0"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-badge-0.png",
+          "slot": "ladder-badge-0"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-border-1.png",
+          "slot": "ladder-border-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-badge-1.png",
+          "slot": "ladder-badge-1"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-border-2.png",
+          "slot": "ladder-border-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-badge-2.png",
+          "slot": "ladder-badge-2"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-border-3.png",
+          "slot": "ladder-border-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-badge-3.png",
+          "slot": "ladder-badge-3"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-border-4.png",
+          "slot": "ladder-border-4"
+        },
+        {
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "image": "/assets/skins/lumen/ui/ladder-badge-4.png",
+          "slot": "ladder-badge-4"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "campaignPath": [
+        {
+          "x": 0.18,
+          "y": 0.9
+        },
+        {
+          "x": 0.36,
+          "y": 0.82
+        },
+        {
+          "x": 0.59,
+          "y": 0.78
+        },
+        {
+          "x": 0.8,
+          "y": 0.72
+        },
+        {
+          "x": 0.7,
+          "y": 0.6
+        },
+        {
+          "x": 0.48,
+          "y": 0.55
+        },
+        {
+          "x": 0.26,
+          "y": 0.48
+        },
+        {
+          "x": 0.18,
+          "y": 0.36
+        },
+        {
+          "x": 0.4,
+          "y": 0.27
+        },
+        {
+          "x": 0.66,
+          "y": 0.18
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.34765625,
+          0.23697916666666666,
+          0.3046875,
+          0.09114583333333333
+        ],
+        "face": [
+          0.2916666666666667,
+          0.17708333333333334,
+          0.4166666666666667,
+          0.3411458333333333
+        ],
+        "mouth": [
+          0.49609375,
+          0.4388020833333333
+        ],
+        "pawsY": 0.9270833333333334,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-1/boss/portrait.png",
+      "id": "theme-1",
+      "images": {
+        "background": "/assets/theme-1/background.png",
+        "guardian-blink": "/assets/theme-1/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-1/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-1/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-1/boss/greeting.png",
+        "guardian-idle": "/assets/theme-1/boss/idle.png",
+        "guardian-paws": "/assets/theme-1/boss/paws.png",
+        "guardian-portrait": "/assets/theme-1/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-1/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-1/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-1/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-1/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.49411764705882355,
+          0.7843137254901961,
+          0.8901960784313725,
+          1
+        ],
+        "clearedRgba": [
+          0.6627450980392157,
+          0.8470588235294118,
+          1.0,
+          1
+        ],
+        "lockedDash": "6 5",
+        "lockedRgba": [
+          0.00784313725490196,
+          0.054901960784313725,
+          0.1450980392156863,
+          1
+        ],
+        "lockedStrokeWidth": 1.8,
+        "pathStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "music": {
+        "boss": "/assets/theme-1/sounds/musics/boss.mp3",
+        "level": "/assets/theme-1/sounds/musics/level.mp3"
+      },
+      "realmId": 1,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.01568627450980392,
+            0.10196078431372549,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.07450980392156863,
+            0.1568627450980392,
+            0.30980392156862746,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.01568627450980392,
+            0.09019607843137255,
+            0.23529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.4980392156862745,
+            0.6352941176470588,
+            0.7490196078431373,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.054901960784313725,
+            0.13725490196078433,
+            0.29411764705882354,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.08627450980392157,
+            0.16470588235294117,
+            0.3176470588235294,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.6627450980392157,
+            0.8470588235294118,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.011764705882352941,
+            0.08235294117647059,
+            0.21176470588235294,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.43137254901960786,
+            0.5490196078431373,
+            0.6509803921568628,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.011764705882352941,
+            0.08235294117647059,
+            0.21176470588235294,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.6627450980392157,
+            0.8470588235294118,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.49411764705882355,
+            0.7843137254901961,
+            0.8901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          356,
+          354,
+          364,
+          361,
+          360,
+          365,
+          362,
+          357,
+          355,
+          359
+        ],
+        "name": 358,
+        "realm": 542,
+        "title": 363
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.76,
+          "y": 0.9
+        },
+        {
+          "x": 0.52,
+          "y": 0.83
+        },
+        {
+          "x": 0.25,
+          "y": 0.78
+        },
+        {
+          "x": 0.2,
+          "y": 0.64
+        },
+        {
+          "x": 0.47,
+          "y": 0.58
+        },
+        {
+          "x": 0.78,
+          "y": 0.52
+        },
+        {
+          "x": 0.67,
+          "y": 0.4
+        },
+        {
+          "x": 0.38,
+          "y": 0.35
+        },
+        {
+          "x": 0.2,
+          "y": 0.25
+        },
+        {
+          "x": 0.48,
+          "y": 0.16
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.359375,
+          0.22005208333333334,
+          0.28125,
+          0.08072916666666667
+        ],
+        "face": [
+          0.2825520833333333,
+          0.14973958333333334,
+          0.4348958333333333,
+          0.3671875
+        ],
+        "mouth": [
+          0.4986979166666667,
+          0.4427083333333333
+        ],
+        "pawsY": 0.8684895833333334,
+        "railFrontY": 0.7955729166666666,
+        "railY": 0.78515625,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-2/boss/portrait.png",
+      "id": "theme-2",
+      "images": {
+        "background": "/assets/theme-2/background.png",
+        "guardian-blink": "/assets/theme-2/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-2/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-2/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-2/boss/greeting.png",
+        "guardian-idle": "/assets/theme-2/boss/idle.png",
+        "guardian-paws": "/assets/theme-2/boss/paws.png",
+        "guardian-portrait": "/assets/theme-2/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-2/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-2/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-2/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-2/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.9411764705882353,
+          0.8117647058823529,
+          0.47843137254901963,
+          1
+        ],
+        "clearedRgba": [
+          0.8313725490196079,
+          0.6862745098039216,
+          0.21568627450980393,
+          1
+        ],
+        "lockedDash": "8 4",
+        "lockedRgba": [
+          0.0392156862745098,
+          0.027450980392156862,
+          0.01568627450980392,
+          1
+        ],
+        "lockedStrokeWidth": 1.6,
+        "pathStyle": "dashed",
+        "strokeWidth": 2.8
+      },
+      "music": {
+        "boss": "/assets/theme-2/sounds/musics/boss.mp3",
+        "level": "/assets/theme-2/sounds/musics/level.mp3"
+      },
+      "realmId": 2,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.07058823529411765,
+            0.047058823529411764,
+            0.03137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.12549019607843137,
+            0.10588235294117647,
+            0.09019607843137255,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.06274509803921569,
+            0.043137254901960784,
+            0.027450980392156862,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.6235294117647059,
+            0.5137254901960784,
+            0.1607843137254902,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.10588235294117647,
+            0.08627450980392157,
+            0.07058823529411765,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.13725490196078433,
+            0.11372549019607843,
+            0.09803921568627451,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.8313725490196079,
+            0.6862745098039216,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.054901960784313725,
+            0.0392156862745098,
+            0.023529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.5411764705882353,
+            0.4470588235294118,
+            0.1411764705882353,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.054901960784313725,
+            0.0392156862745098,
+            0.023529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.8313725490196079,
+            0.6862745098039216,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.9411764705882353,
+            0.8117647058823529,
+            0.47843137254901963,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          380,
+          378,
+          388,
+          385,
+          384,
+          389,
+          386,
+          381,
+          379,
+          383
+        ],
+        "name": 382,
+        "realm": 544,
+        "title": 387
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.2,
+          "y": 0.88
+        },
+        {
+          "x": 0.48,
+          "y": 0.84
+        },
+        {
+          "x": 0.78,
+          "y": 0.75
+        },
+        {
+          "x": 0.54,
+          "y": 0.67
+        },
+        {
+          "x": 0.24,
+          "y": 0.61
+        },
+        {
+          "x": 0.43,
+          "y": 0.51
+        },
+        {
+          "x": 0.75,
+          "y": 0.45
+        },
+        {
+          "x": 0.58,
+          "y": 0.34
+        },
+        {
+          "x": 0.28,
+          "y": 0.27
+        },
+        {
+          "x": 0.54,
+          "y": 0.16
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3658854166666667,
+          0.3346354166666667,
+          0.2682291666666667,
+          0.07421875
+        ],
+        "face": [
+          0.3020833333333333,
+          0.2747395833333333,
+          0.3958333333333333,
+          0.33984375
+        ],
+        "mouth": [
+          0.4973958333333333,
+          0.53125
+        ],
+        "pawsY": 0.9270833333333334,
+        "railFrontY": 0.828125,
+        "railY": 0.8177083333333334,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-3/boss/portrait.png",
+      "id": "theme-3",
+      "images": {
+        "background": "/assets/theme-3/background.png",
+        "guardian-blink": "/assets/theme-3/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-3/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-3/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-3/boss/greeting.png",
+        "guardian-idle": "/assets/theme-3/boss/idle.png",
+        "guardian-paws": "/assets/theme-3/boss/paws.png",
+        "guardian-portrait": "/assets/theme-3/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-3/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-3/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-3/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-3/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.6627450980392157,
+          0.7686274509803922,
+          0.8745098039215686,
+          1
+        ],
+        "clearedRgba": [
+          0.49411764705882355,
+          0.7215686274509804,
+          0.8549019607843137,
+          1
+        ],
+        "lockedDash": "2 4",
+        "lockedRgba": [
+          0.023529411764705882,
+          0.047058823529411764,
+          0.07058823529411765,
+          1
+        ],
+        "lockedStrokeWidth": 1.4,
+        "pathStyle": "solid",
+        "strokeWidth": 2.2
+      },
+      "music": {
+        "boss": "/assets/theme-3/sounds/musics/boss.mp3",
+        "level": "/assets/theme-3/sounds/musics/level.mp3"
+      },
+      "realmId": 3,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.0392156862745098,
+            0.08235294117647059,
+            0.12549019607843137,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.09803921568627451,
+            0.13725490196078433,
+            0.17647058823529413,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.03529411764705882,
+            0.07058823529411765,
+            0.10980392156862745,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.37254901960784315,
+            0.5411764705882353,
+            0.6431372549019608,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.0784313725490196,
+            0.11764705882352941,
+            0.1607843137254902,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.10588235294117647,
+            0.1450980392156863,
+            0.18823529411764706,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.49411764705882355,
+            0.7215686274509804,
+            0.8549019607843137,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.03137254901960784,
+            0.06666666666666667,
+            0.10196078431372549,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.3215686274509804,
+            0.47058823529411764,
+            0.5568627450980392,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.03137254901960784,
+            0.06666666666666667,
+            0.10196078431372549,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.49411764705882355,
+            0.7215686274509804,
+            0.8549019607843137,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.6627450980392157,
+            0.7686274509803922,
+            0.8745098039215686,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          392,
+          390,
+          400,
+          397,
+          396,
+          401,
+          398,
+          393,
+          391,
+          395
+        ],
+        "name": 394,
+        "realm": 545,
+        "title": 399
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.22,
+          "y": 0.9
+        },
+        {
+          "x": 0.45,
+          "y": 0.83
+        },
+        {
+          "x": 0.72,
+          "y": 0.83
+        },
+        {
+          "x": 0.72,
+          "y": 0.69
+        },
+        {
+          "x": 0.45,
+          "y": 0.64
+        },
+        {
+          "x": 0.22,
+          "y": 0.57
+        },
+        {
+          "x": 0.22,
+          "y": 0.43
+        },
+        {
+          "x": 0.48,
+          "y": 0.37
+        },
+        {
+          "x": 0.75,
+          "y": 0.29
+        },
+        {
+          "x": 0.51,
+          "y": 0.17
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3528645833333333,
+          0.2903645833333333,
+          0.2942708333333333,
+          0.07552083333333333
+        ],
+        "face": [
+          0.28125,
+          0.21614583333333334,
+          0.4375,
+          0.3111979166666667
+        ],
+        "mouth": [
+          0.4986979166666667,
+          0.4453125
+        ],
+        "pawsY": 0.921875,
+        "railFrontY": 0.7994791666666666,
+        "railY": 0.7890625,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-4/boss/portrait.png",
+      "id": "theme-4",
+      "images": {
+        "background": "/assets/theme-4/background.png",
+        "guardian-blink": "/assets/theme-4/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-4/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-4/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-4/boss/greeting.png",
+        "guardian-idle": "/assets/theme-4/boss/idle.png",
+        "guardian-paws": "/assets/theme-4/boss/paws.png",
+        "guardian-portrait": "/assets/theme-4/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-4/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-4/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-4/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-4/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.7490196078431373,
+          0.8352941176470589,
+          0.9098039215686274,
+          1
+        ],
+        "clearedRgba": [
+          0.23137254901960785,
+          0.43529411764705883,
+          0.6274509803921569,
+          1
+        ],
+        "lockedDash": "6 4",
+        "lockedRgba": [
+          0.054901960784313725,
+          0.07058823529411765,
+          0.10196078431372549,
+          1
+        ],
+        "lockedStrokeWidth": 1.6,
+        "pathStyle": "dotted",
+        "strokeWidth": 2.5
+      },
+      "music": {
+        "boss": "/assets/theme-4/sounds/musics/boss.mp3",
+        "level": "/assets/theme-4/sounds/musics/level.mp3"
+      },
+      "realmId": 4,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.10196078431372549,
+            0.12549019607843137,
+            0.18823529411764706,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.1568627450980392,
+            0.17647058823529413,
+            0.23529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.09019607843137255,
+            0.10980392156862745,
+            0.16470588235294117,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.17254901960784313,
+            0.3254901960784314,
+            0.47058823529411764,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.13725490196078433,
+            0.1607843137254902,
+            0.2196078431372549,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.16470588235294117,
+            0.18823529411764706,
+            0.24313725490196078,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.23137254901960785,
+            0.43529411764705883,
+            0.6274509803921569,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.08235294117647059,
+            0.10196078431372549,
+            0.14901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.14901960784313725,
+            0.2823529411764706,
+            0.40784313725490196,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.08235294117647059,
+            0.10196078431372549,
+            0.14901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.23137254901960785,
+            0.43529411764705883,
+            0.6274509803921569,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.7490196078431373,
+            0.8352941176470589,
+            0.9098039215686274,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          404,
+          402,
+          412,
+          409,
+          408,
+          413,
+          410,
+          405,
+          403,
+          407
+        ],
+        "name": 406,
+        "realm": 546,
+        "title": 411
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.78,
+          "y": 0.9
+        },
+        {
+          "x": 0.57,
+          "y": 0.83
+        },
+        {
+          "x": 0.33,
+          "y": 0.79
+        },
+        {
+          "x": 0.18,
+          "y": 0.68
+        },
+        {
+          "x": 0.35,
+          "y": 0.58
+        },
+        {
+          "x": 0.62,
+          "y": 0.55
+        },
+        {
+          "x": 0.8,
+          "y": 0.45
+        },
+        {
+          "x": 0.65,
+          "y": 0.34
+        },
+        {
+          "x": 0.4,
+          "y": 0.29
+        },
+        {
+          "x": 0.2,
+          "y": 0.18
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3658854166666667,
+          0.296875,
+          0.26953125,
+          0.09375
+        ],
+        "face": [
+          0.3203125,
+          0.2421875,
+          0.359375,
+          0.2890625
+        ],
+        "mouth": [
+          0.4973958333333333,
+          0.4635416666666667
+        ],
+        "pawsY": 0.90625,
+        "railFrontY": 0.81640625,
+        "railY": 0.8059895833333334,
+        "topY": 0.08984375
+      },
+      "guardianPortrait": "/assets/theme-5/boss/portrait.png",
+      "id": "theme-5",
+      "images": {
+        "background": "/assets/theme-5/background.png",
+        "guardian-blink": "/assets/theme-5/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-5/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-5/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-5/boss/greeting.png",
+        "guardian-idle": "/assets/theme-5/boss/idle.png",
+        "guardian-paws": "/assets/theme-5/boss/paws.png",
+        "guardian-portrait": "/assets/theme-5/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-5/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-5/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-5/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-5/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.611764705882353,
+          0.8470588235294118,
+          0.7137254901960784,
+          1
+        ],
+        "clearedRgba": [
+          0.3137254901960784,
+          0.7843137254901961,
+          0.47058823529411764,
+          1
+        ],
+        "lockedDash": "5 5",
+        "lockedRgba": [
+          0.023529411764705882,
+          0.054901960784313725,
+          0.023529411764705882,
+          1
+        ],
+        "lockedStrokeWidth": 1.6,
+        "pathStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "music": {
+        "boss": "/assets/theme-5/sounds/musics/boss.mp3",
+        "level": "/assets/theme-5/sounds/musics/level.mp3"
+      },
+      "realmId": 5,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.0392156862745098,
+            0.10196078431372549,
+            0.0392156862745098,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.09803921568627451,
+            0.1568627450980392,
+            0.09803921568627451,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.03529411764705882,
+            0.09019607843137255,
+            0.03529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.23529411764705882,
+            0.5882352941176471,
+            0.35294117647058826,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.0784313725490196,
+            0.13725490196078433,
+            0.0784313725490196,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.10588235294117647,
+            0.16470588235294117,
+            0.10588235294117647,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.3137254901960784,
+            0.7843137254901961,
+            0.47058823529411764,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.03137254901960784,
+            0.08235294117647059,
+            0.03137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.20392156862745098,
+            0.5098039215686274,
+            0.3058823529411765,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.03137254901960784,
+            0.08235294117647059,
+            0.03137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.3137254901960784,
+            0.7843137254901961,
+            0.47058823529411764,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.611764705882353,
+            0.8470588235294118,
+            0.7137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          416,
+          414,
+          424,
+          421,
+          420,
+          425,
+          422,
+          417,
+          415,
+          419
+        ],
+        "name": 418,
+        "realm": 547,
+        "title": 423
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.18,
+          "y": 0.88
+        },
+        {
+          "x": 0.43,
+          "y": 0.84
+        },
+        {
+          "x": 0.78,
+          "y": 0.87
+        },
+        {
+          "x": 0.66,
+          "y": 0.73
+        },
+        {
+          "x": 0.35,
+          "y": 0.69
+        },
+        {
+          "x": 0.19,
+          "y": 0.57
+        },
+        {
+          "x": 0.45,
+          "y": 0.49
+        },
+        {
+          "x": 0.78,
+          "y": 0.43
+        },
+        {
+          "x": 0.63,
+          "y": 0.29
+        },
+        {
+          "x": 0.37,
+          "y": 0.17
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3932291666666667,
+          0.2981770833333333,
+          0.21354166666666666,
+          0.06770833333333333
+        ],
+        "face": [
+          0.3671875,
+          0.23567708333333334,
+          0.265625,
+          0.2786458333333333
+        ],
+        "mouth": [
+          0.4986979166666667,
+          0.4505208333333333
+        ],
+        "pawsY": 0.9270833333333334,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-6/boss/portrait.png",
+      "id": "theme-6",
+      "images": {
+        "background": "/assets/theme-6/background.png",
+        "guardian-blink": "/assets/theme-6/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-6/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-6/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-6/boss/greeting.png",
+        "guardian-idle": "/assets/theme-6/boss/idle.png",
+        "guardian-paws": "/assets/theme-6/boss/paws.png",
+        "guardian-portrait": "/assets/theme-6/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-6/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-6/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-6/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-6/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.6196078431372549,
+          0.7176470588235294,
+          0.8745098039215686,
+          1
+        ],
+        "clearedRgba": [
+          0.11764705882352941,
+          0.5647058823529412,
+          1.0,
+          1
+        ],
+        "lockedDash": "7 5",
+        "lockedRgba": [
+          0.023529411764705882,
+          0.03137254901960784,
+          0.09019607843137255,
+          1
+        ],
+        "lockedStrokeWidth": 1.8,
+        "pathStyle": "solid",
+        "strokeWidth": 3.0
+      },
+      "music": {
+        "boss": "/assets/theme-6/sounds/musics/boss.mp3",
+        "level": "/assets/theme-6/sounds/musics/level.mp3"
+      },
+      "realmId": 6,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.0392156862745098,
+            0.058823529411764705,
+            0.16470588235294117,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.09803921568627451,
+            0.11372549019607843,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.03529411764705882,
+            0.050980392156862744,
+            0.1450980392156863,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.09019607843137255,
+            0.4235294117647059,
+            0.7490196078431373,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.0784313725490196,
+            0.09803921568627451,
+            0.2,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.10588235294117647,
+            0.12549019607843137,
+            0.2235294117647059,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.11764705882352941,
+            0.5647058823529412,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.03137254901960784,
+            0.047058823529411764,
+            0.13333333333333333,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.0784313725490196,
+            0.3686274509803922,
+            0.6509803921568628,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.03137254901960784,
+            0.047058823529411764,
+            0.13333333333333333,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.11764705882352941,
+            0.5647058823529412,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.6196078431372549,
+            0.7176470588235294,
+            0.8745098039215686,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          428,
+          426,
+          436,
+          433,
+          432,
+          437,
+          434,
+          429,
+          427,
+          431
+        ],
+        "name": 430,
+        "realm": 548,
+        "title": 435
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.78,
+          "y": 0.89
+        },
+        {
+          "x": 0.48,
+          "y": 0.82
+        },
+        {
+          "x": 0.2,
+          "y": 0.75
+        },
+        {
+          "x": 0.42,
+          "y": 0.66
+        },
+        {
+          "x": 0.75,
+          "y": 0.61
+        },
+        {
+          "x": 0.56,
+          "y": 0.51
+        },
+        {
+          "x": 0.24,
+          "y": 0.44
+        },
+        {
+          "x": 0.43,
+          "y": 0.34
+        },
+        {
+          "x": 0.75,
+          "y": 0.27
+        },
+        {
+          "x": 0.5,
+          "y": 0.16
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3776041666666667,
+          0.3111979166666667,
+          0.24609375,
+          0.07421875
+        ],
+        "face": [
+          0.3606770833333333,
+          0.2747395833333333,
+          0.2786458333333333,
+          0.23958333333333334
+        ],
+        "mouth": [
+          0.4986979166666667,
+          0.4661458333333333
+        ],
+        "pawsY": 0.9270833333333334,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-7/boss/portrait.png",
+      "id": "theme-7",
+      "images": {
+        "background": "/assets/theme-7/background.png",
+        "guardian-blink": "/assets/theme-7/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-7/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-7/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-7/boss/greeting.png",
+        "guardian-idle": "/assets/theme-7/boss/idle.png",
+        "guardian-paws": "/assets/theme-7/boss/paws.png",
+        "guardian-portrait": "/assets/theme-7/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-7/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-7/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-7/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-7/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.8823529411764706,
+          0.6039215686274509,
+          0.6392156862745098,
+          1
+        ],
+        "clearedRgba": [
+          0.7686274509803922,
+          0.11764705882352941,
+          0.22745098039215686,
+          1
+        ],
+        "lockedDash": "3 4",
+        "lockedRgba": [
+          0.027450980392156862,
+          0.027450980392156862,
+          0.0392156862745098,
+          1
+        ],
+        "lockedStrokeWidth": 1.4,
+        "pathStyle": "dashed",
+        "strokeWidth": 2.2
+      },
+      "music": {
+        "boss": "/assets/theme-7/sounds/musics/boss.mp3",
+        "level": "/assets/theme-7/sounds/musics/level.mp3"
+      },
+      "realmId": 7,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.050980392156862744,
+            0.050980392156862744,
+            0.07058823529411765,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.10980392156862745,
+            0.10980392156862745,
+            0.12549019607843137,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.043137254901960784,
+            0.043137254901960784,
+            0.06274509803921569,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.5764705882352941,
+            0.09019607843137255,
+            0.17254901960784313,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.09019607843137255,
+            0.09019607843137255,
+            0.10588235294117647,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.13725490196078433,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.7686274509803922,
+            0.11764705882352941,
+            0.22745098039215686,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.0392156862745098,
+            0.0392156862745098,
+            0.054901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.4980392156862745,
+            0.0784313725490196,
+            0.14901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.0392156862745098,
+            0.0392156862745098,
+            0.054901960784313725,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.7686274509803922,
+            0.11764705882352941,
+            0.22745098039215686,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.8823529411764706,
+            0.6039215686274509,
+            0.6392156862745098,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          440,
+          438,
+          448,
+          445,
+          444,
+          449,
+          446,
+          441,
+          439,
+          443
+        ],
+        "name": 442,
+        "realm": 549,
+        "title": 447
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.18,
+          "y": 0.86
+        },
+        {
+          "x": 0.45,
+          "y": 0.9
+        },
+        {
+          "x": 0.78,
+          "y": 0.82
+        },
+        {
+          "x": 0.81,
+          "y": 0.65
+        },
+        {
+          "x": 0.61,
+          "y": 0.52
+        },
+        {
+          "x": 0.32,
+          "y": 0.55
+        },
+        {
+          "x": 0.18,
+          "y": 0.42
+        },
+        {
+          "x": 0.33,
+          "y": 0.27
+        },
+        {
+          "x": 0.61,
+          "y": 0.31
+        },
+        {
+          "x": 0.54,
+          "y": 0.12
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3697916666666667,
+          0.3385416666666667,
+          0.2721354166666667,
+          0.057291666666666664
+        ],
+        "face": [
+          0.34765625,
+          0.26171875,
+          0.30859375,
+          0.3098958333333333
+        ],
+        "mouth": [
+          0.5,
+          0.4765625
+        ],
+        "pawsY": 0.9270833333333334,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-8/boss/portrait.png",
+      "id": "theme-8",
+      "images": {
+        "background": "/assets/theme-8/background.png",
+        "guardian-blink": "/assets/theme-8/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-8/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-8/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-8/boss/greeting.png",
+        "guardian-idle": "/assets/theme-8/boss/idle.png",
+        "guardian-paws": "/assets/theme-8/boss/paws.png",
+        "guardian-portrait": "/assets/theme-8/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-8/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-8/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-8/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-8/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.6627450980392157,
+          0.7450980392156863,
+          0.4470588235294118,
+          1
+        ],
+        "clearedRgba": [
+          0.2980392156862745,
+          0.6862745098039216,
+          0.3137254901960784,
+          1
+        ],
+        "lockedDash": "5 4",
+        "lockedRgba": [
+          0.023529411764705882,
+          0.054901960784313725,
+          0.023529411764705882,
+          1
+        ],
+        "lockedStrokeWidth": 1.6,
+        "pathStyle": "solid",
+        "strokeWidth": 2.8
+      },
+      "music": {
+        "boss": "/assets/theme-8/sounds/musics/boss.mp3",
+        "level": "/assets/theme-8/sounds/musics/level.mp3"
+      },
+      "realmId": 8,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.0392156862745098,
+            0.10196078431372549,
+            0.0392156862745098,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.09803921568627451,
+            0.1568627450980392,
+            0.09803921568627451,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.03529411764705882,
+            0.09019607843137255,
+            0.03529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.2235294117647059,
+            0.5137254901960784,
+            0.23529411764705882,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.0784313725490196,
+            0.13725490196078433,
+            0.0784313725490196,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.10588235294117647,
+            0.16470588235294117,
+            0.10588235294117647,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.2980392156862745,
+            0.6862745098039216,
+            0.3137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.03137254901960784,
+            0.08235294117647059,
+            0.03137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.19215686274509805,
+            0.4470588235294118,
+            0.20392156862745098,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.03137254901960784,
+            0.08235294117647059,
+            0.03137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.2980392156862745,
+            0.6862745098039216,
+            0.3137254901960784,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.6627450980392157,
+            0.7450980392156863,
+            0.4470588235294118,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          452,
+          450,
+          460,
+          457,
+          456,
+          461,
+          458,
+          453,
+          451,
+          455
+        ],
+        "name": 454,
+        "realm": 550,
+        "title": 459
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.5,
+          "y": 0.91
+        },
+        {
+          "x": 0.22,
+          "y": 0.83
+        },
+        {
+          "x": 0.48,
+          "y": 0.76
+        },
+        {
+          "x": 0.78,
+          "y": 0.69
+        },
+        {
+          "x": 0.51,
+          "y": 0.61
+        },
+        {
+          "x": 0.2,
+          "y": 0.53
+        },
+        {
+          "x": 0.48,
+          "y": 0.45
+        },
+        {
+          "x": 0.78,
+          "y": 0.37
+        },
+        {
+          "x": 0.5,
+          "y": 0.27
+        },
+        {
+          "x": 0.24,
+          "y": 0.17
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3697916666666667,
+          0.2864583333333333,
+          0.2604166666666667,
+          0.057291666666666664
+        ],
+        "face": [
+          0.3372395833333333,
+          0.19270833333333334,
+          0.3255208333333333,
+          0.37109375
+        ],
+        "mouth": [
+          0.5364583333333334,
+          0.4244791666666667
+        ],
+        "pawsY": 0.9453125,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-9/boss/portrait.png",
+      "id": "theme-9",
+      "images": {
+        "background": "/assets/theme-9/background.png",
+        "guardian-blink": "/assets/theme-9/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-9/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-9/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-9/boss/greeting.png",
+        "guardian-idle": "/assets/theme-9/boss/idle.png",
+        "guardian-paws": "/assets/theme-9/boss/paws.png",
+        "guardian-portrait": "/assets/theme-9/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-9/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-9/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-9/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-9/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.8784313725490196,
+          0.6274509803921569,
+          0.47843137254901963,
+          1
+        ],
+        "clearedRgba": [
+          0.25098039215686274,
+          0.7843137254901961,
+          0.7215686274509804,
+          1
+        ],
+        "lockedDash": "6 4",
+        "lockedRgba": [
+          0.09019607843137255,
+          0.06666666666666667,
+          0.043137254901960784,
+          1
+        ],
+        "lockedStrokeWidth": 1.6,
+        "pathStyle": "dashed",
+        "strokeWidth": 2.5
+      },
+      "music": {
+        "boss": "/assets/theme-9/sounds/musics/boss.mp3",
+        "level": "/assets/theme-9/sounds/musics/level.mp3"
+      },
+      "realmId": 9,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.16470588235294117,
+            0.12156862745098039,
+            0.0784313725490196,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.21568627450980393,
+            0.17254901960784313,
+            0.13333333333333333,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.1450980392156863,
+            0.10588235294117647,
+            0.07058823529411765,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.18823529411764706,
+            0.5882352941176471,
+            0.5411764705882353,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.2,
+            0.1568627450980392,
+            0.11372549019607843,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.2235294117647059,
+            0.1843137254901961,
+            0.1411764705882353,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.25098039215686274,
+            0.7843137254901961,
+            0.7215686274509804,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.13333333333333333,
+            0.09803921568627451,
+            0.06274509803921569,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.16470588235294117,
+            0.5098039215686274,
+            0.47058823529411764,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.13333333333333333,
+            0.09803921568627451,
+            0.06274509803921569,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.25098039215686274,
+            0.7843137254901961,
+            0.7215686274509804,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.8784313725490196,
+            0.6274509803921569,
+            0.47843137254901963,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          464,
+          462,
+          472,
+          469,
+          468,
+          473,
+          470,
+          465,
+          463,
+          467
+        ],
+        "name": 466,
+        "realm": 551,
+        "title": 471
+      }
+    },
+    {
+      "campaignPath": [
+        {
+          "x": 0.22,
+          "y": 0.9
+        },
+        {
+          "x": 0.48,
+          "y": 0.85
+        },
+        {
+          "x": 0.75,
+          "y": 0.78
+        },
+        {
+          "x": 0.58,
+          "y": 0.68
+        },
+        {
+          "x": 0.3,
+          "y": 0.62
+        },
+        {
+          "x": 0.18,
+          "y": 0.5
+        },
+        {
+          "x": 0.42,
+          "y": 0.43
+        },
+        {
+          "x": 0.73,
+          "y": 0.36
+        },
+        {
+          "x": 0.61,
+          "y": 0.24
+        },
+        {
+          "x": 0.36,
+          "y": 0.14
+        }
+      ],
+      "guardian": {
+        "eyes": [
+          0.3658854166666667,
+          0.3567708333333333,
+          0.2682291666666667,
+          0.048177083333333336
+        ],
+        "face": [
+          0.3424479166666667,
+          0.27734375,
+          0.3151041666666667,
+          0.3111979166666667
+        ],
+        "mouth": [
+          0.4986979166666667,
+          0.5091145833333334
+        ],
+        "pawsY": 0.953125,
+        "railFrontY": 0.7981770833333334,
+        "railY": 0.7877604166666666,
+        "topY": 0.09375
+      },
+      "guardianPortrait": "/assets/theme-10/boss/portrait.png",
+      "id": "theme-10",
+      "images": {
+        "background": "/assets/theme-10/background.png",
+        "guardian-blink": "/assets/theme-10/boss/blink.png",
+        "guardian-celebrate": "/assets/theme-10/boss/celebrate.png",
+        "guardian-defeated": "/assets/theme-10/boss/defeated.png",
+        "guardian-greeting": "/assets/theme-10/boss/greeting.png",
+        "guardian-idle": "/assets/theme-10/boss/idle.png",
+        "guardian-paws": "/assets/theme-10/boss/paws.png",
+        "guardian-portrait": "/assets/theme-10/boss/portrait.png",
+        "guardian-satisfied": "/assets/theme-10/boss/satisfied.png",
+        "guardian-surprised": "/assets/theme-10/boss/surprised.png",
+        "guardian-talk-mid": "/assets/theme-10/boss/talk-mid.png",
+        "guardian-talk-open": "/assets/theme-10/boss/talk-open.png"
+      },
+      "map": {
+        "activeRgba": [
+          0.7803921568627451,
+          0.7372549019607844,
+          0.6627450980392157,
+          1
+        ],
+        "clearedRgba": [
+          0.8313725490196079,
+          0.6862745098039216,
+          0.21568627450980393,
+          1
+        ],
+        "lockedDash": "7 4",
+        "lockedRgba": [
+          0.054901960784313725,
+          0.054901960784313725,
+          0.09019607843137255,
+          1
+        ],
+        "lockedStrokeWidth": 1.8,
+        "pathStyle": "solid",
+        "strokeWidth": 2.8
+      },
+      "music": {
+        "boss": "/assets/theme-10/sounds/musics/boss.mp3",
+        "level": "/assets/theme-10/sounds/musics/level.mp3"
+      },
+      "realmId": 10,
+      "rgba": [
+        {
+          "name": "background",
+          "value": [
+            0.10196078431372549,
+            0.10196078431372549,
+            0.16470588235294117,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientStart",
+          "value": [
+            0.1568627450980392,
+            0.1568627450980392,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "backgroundGradientEnd",
+          "value": [
+            0.09019607843137255,
+            0.09019607843137255,
+            0.1450980392156863,
+            1
+          ]
+        },
+        {
+          "name": "gridLines",
+          "value": [
+            0.6235294117647059,
+            0.5137254901960784,
+            0.1607843137254902,
+            1
+          ]
+        },
+        {
+          "name": "gridBg",
+          "value": [
+            0.13725490196078433,
+            0.13725490196078433,
+            0.2,
+            1
+          ]
+        },
+        {
+          "name": "gridCellAlt",
+          "value": [
+            0.16470588235294117,
+            0.16470588235294117,
+            0.2235294117647059,
+            1
+          ]
+        },
+        {
+          "name": "frameBorder",
+          "value": [
+            0.8313725490196079,
+            0.6862745098039216,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "hudBar",
+          "value": [
+            0.08235294117647059,
+            0.08235294117647059,
+            0.13333333333333333,
+            1
+          ]
+        },
+        {
+          "name": "hudBarBorder",
+          "value": [
+            0.5411764705882353,
+            0.4470588235294118,
+            0.1411764705882353,
+            1
+          ]
+        },
+        {
+          "name": "actionBarBg",
+          "value": [
+            0.08235294117647059,
+            0.08235294117647059,
+            0.13333333333333333,
+            1
+          ]
+        },
+        {
+          "name": "dangerZone",
+          "value": [
+            1.0,
+            0.26666666666666666,
+            0.26666666666666666,
+            1
+          ]
+        },
+        {
+          "name": "accent",
+          "value": [
+            0.8313725490196079,
+            0.6862745098039216,
+            0.21568627450980393,
+            1
+          ]
+        },
+        {
+          "name": "accent2",
+          "value": [
+            0.7803921568627451,
+            0.7372549019607844,
+            0.6627450980392157,
+            1
+          ]
+        },
+        {
+          "name": "text",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1
+          ]
+        },
+        {
+          "name": "textMuted",
+          "value": [
+            1,
+            1,
+            1,
+            0.5
+          ]
+        },
+        {
+          "name": "surface",
+          "value": [
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "name": "border",
+          "value": [
+            1,
+            1,
+            1,
+            0.08
+          ]
+        }
+      ],
+      "words": {
+        "lines": [
+          368,
+          366,
+          376,
+          373,
+          372,
+          377,
+          374,
+          369,
+          367,
+          371
+        ],
+        "name": 370,
+        "realm": 543,
+        "title": 375
+      }
+    }
+  ],
+  "wordCount": 685
+}

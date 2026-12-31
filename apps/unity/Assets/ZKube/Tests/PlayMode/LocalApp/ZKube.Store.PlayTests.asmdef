@@ -1,0 +1,24 @@
+{
+  "name": "ZKube.Store.PlayTests",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "ZKube.Core",
+    "ZKube.Local",
+    "ZKube.Presentation",
+    "ZKube.Presentation.Tests",
+    "ZKube.Store"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll",
+    "nunit.framework.dll"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "defineConstraints": [
+    "UNITY_EDITOR"
+  ]
+}

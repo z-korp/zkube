@@ -1,0 +1,150 @@
+{
+  "identity": "zkube-v1",
+  "games": {
+    "events": [
+      {
+        "name": "RowSet",
+        "prefix": [
+          "0x1381128f2a0228389d1eba9d3aa09f8ed24da656b884a49eea09a5ed2e87724"
+        ],
+        "members": []
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "PlayerProfile",
+      "identity": "0x506c6179657250726f66696c65",
+      "scope": "deployment",
+      "keys": [
+        {
+          "name": "actor",
+          "type": "core::felt252"
+        }
+      ],
+      "members": [
+        {
+          "name": "next_run_id",
+          "type": "core::integer::u64",
+          "id": "1"
+        },
+        {
+          "name": "active_run_id",
+          "type": "core::integer::u64",
+          "id": "2"
+        },
+        {
+          "name": "campaign_stars",
+          "type": "core::felt252",
+          "id": "3"
+        },
+        {
+          "name": "featured_emblem",
+          "type": "core::integer::u8",
+          "id": "4"
+        },
+        {
+          "name": "featured_frame_tier",
+          "type": "core::integer::u8",
+          "id": "5"
+        },
+        {
+          "name": "best_daily_score",
+          "type": "core::integer::u32",
+          "id": "6"
+        },
+        {
+          "name": "ladder_points",
+          "type": "core::integer::u32",
+          "id": "7"
+        }
+      ]
+    },
+    {
+      "name": "ZkubeRun",
+      "identity": "0x5a6b75626552756e",
+      "scope": "deployment",
+      "keys": [
+        {
+          "name": "run_id",
+          "type": "core::integer::u64"
+        },
+        {
+          "name": "actor",
+          "type": "core::felt252"
+        }
+      ],
+      "members": [
+        {
+          "name": "day_id",
+          "type": "core::integer::u32",
+          "id": "1"
+        },
+        {
+          "name": "seed",
+          "type": "core::felt252",
+          "id": "2"
+        },
+        {
+          "name": "state",
+          "type": "core::integer::u8",
+          "id": "3"
+        },
+        {
+          "name": "score",
+          "type": "core::integer::u32",
+          "id": "4"
+        },
+        {
+          "name": "moves",
+          "type": "core::integer::u8",
+          "id": "5"
+        },
+        {
+          "name": "max_combo",
+          "type": "core::integer::u8",
+          "id": "6"
+        }
+      ]
+    },
+    {
+      "name": "DailyBest",
+      "identity": "0x4461696c7942657374",
+      "scope": "deployment",
+      "keys": [
+        {
+          "name": "day_id",
+          "type": "core::integer::u32"
+        },
+        {
+          "name": "actor",
+          "type": "core::felt252"
+        }
+      ],
+      "members": [
+        {
+          "name": "best_score",
+          "type": "core::integer::u32",
+          "id": "1"
+        },
+        {
+          "name": "theme_score",
+          "type": "core::integer::u32",
+          "id": "2"
+        },
+        {
+          "name": "run_id",
+          "type": "core::integer::u64",
+          "id": "3"
+        },
+        {
+          "name": "settled_at",
+          "type": "core::integer::u64",
+          "id": "4"
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "types": {}
+}

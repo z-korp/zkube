@@ -1,0 +1,18 @@
+[workspace]
+members = [
+    "crates/zkube-core",
+    "crates/zkube-core-host",
+    "crates/zkube-core-ffi",
+    "crates/zkube-codegen",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

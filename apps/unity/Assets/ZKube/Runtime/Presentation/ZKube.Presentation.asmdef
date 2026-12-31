@@ -1,0 +1,16 @@
+{
+  "name": "ZKube.Presentation",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "ZKube.Core",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
+  ],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ]
+}

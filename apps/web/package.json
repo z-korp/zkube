@@ -1,0 +1,23 @@
+{
+  "name": "@zkube/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "dev": "node scripts/sync-assets.mjs && vite",
+    "build": "node scripts/sync-assets.mjs && vite build",
+    "proof": "node proof.mjs"
+  },
+  "dependencies": {
+    "@zkube/bridge": "workspace:*",
+    "@zkube/athanor-sdk": "workspace:*",
+    "starknet": "^9.2.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3",
+    "@types/three": "^0.180.0",
+    "playwright": "^1.55.0",
+    "vite": "^6.4.1"
+  }
+}

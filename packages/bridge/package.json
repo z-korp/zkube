@@ -1,0 +1,12 @@
+{
+  "name": "@zkube/bridge",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./bridge.ts",
+    "./deployments.json": "./deployments.json"
+  },
+  "devDependencies": {
+    "starknet": "^9.2.1"
+  }
+}

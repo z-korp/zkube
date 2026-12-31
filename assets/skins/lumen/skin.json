@@ -1,0 +1,313 @@
+{
+  "name": "Lumen",
+  "tokens": {
+    "text": "#F3F0E6",
+    "text-muted": "#A9BCC4",
+    "text-on-primary": "#3B2206",
+    "text-on-secondary": "#F4FBFF",
+    "accent": "#FFD27A",
+    "positive": "#9BF0BE",
+    "negative": "#FF9A84",
+    "score": "#FFFFFF",
+    "objective": "#BFEFFF",
+    "scrim": "#02070ECC"
+  },
+  "borders": {
+    "button-primary": [
+      64,
+      72,
+      64,
+      52
+    ],
+    "button-primary-pressed": [
+      64,
+      72,
+      64,
+      52
+    ],
+    "button-secondary": [
+      64,
+      72,
+      64,
+      52
+    ],
+    "button-secondary-pressed": [
+      64,
+      72,
+      64,
+      52
+    ],
+    "button-icon": [
+      56,
+      64,
+      56,
+      52
+    ],
+    "button-icon-pressed": [
+      56,
+      64,
+      56,
+      52
+    ],
+    "plate": [
+      36,
+      36,
+      36,
+      36
+    ],
+    "panel": [
+      48,
+      48,
+      48,
+      48
+    ],
+    "dialog": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "title-ribbon": [
+      120,
+      0,
+      120,
+      0
+    ],
+    "list-row": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "board-frame": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "grid-well": [
+      48,
+      48,
+      48,
+      48
+    ],
+    "preview-tray": [
+      48,
+      40,
+      48,
+      40
+    ],
+    "tab-bar": [
+      60,
+      40,
+      60,
+      40
+    ],
+    "tab-selected": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "slider-track": [
+      16,
+      8,
+      16,
+      8
+    ],
+    "slider-fill": [
+      16,
+      8,
+      16,
+      8
+    ],
+    "toggle-track": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "ledge": [
+      160,
+      0,
+      160,
+      0
+    ],
+    "counter-track": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "counter-fill": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "counter-fill-done": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "goal-plate": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "tablet-armed": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "moves-calm": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "moves-warm": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "moves-ember": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "earn-panel": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "tap-bubble": [
+      36,
+      36,
+      36,
+      36
+    ],
+    "chip": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "card": [
+      48,
+      48,
+      48,
+      48
+    ],
+    "title-plate": [
+      44,
+      44,
+      44,
+      44
+    ],
+    "divider": [
+      4,
+      0,
+      4,
+      0
+    ]
+  },
+  "light": {
+    "1": {
+      "source": [
+        0.47,
+        0.05
+      ],
+      "shafts": 0,
+      "moteDp": 5,
+      "moteDrift": 1
+    },
+    "2": {
+      "source": [
+        0.54,
+        0.07
+      ],
+      "shafts": 1,
+      "moteDp": 4,
+      "moteDrift": 1
+    },
+    "3": {
+      "source": [
+        0.55,
+        0.02
+      ],
+      "shafts": 0,
+      "moteDp": 12,
+      "moteDrift": -1
+    },
+    "4": {
+      "source": [
+        0.56,
+        0.05
+      ],
+      "shafts": 0,
+      "moteDp": 12,
+      "moteDrift": 1
+    },
+    "5": {
+      "source": [
+        0.62,
+        0.05
+      ],
+      "shafts": 0,
+      "moteDp": 28,
+      "moteDrift": -1
+    },
+    "6": {
+      "source": [
+        0.45,
+        0.08
+      ],
+      "shafts": 0,
+      "moteDp": 9,
+      "moteDrift": 1
+    },
+    "7": {
+      "source": [
+        0.55,
+        0.1
+      ],
+      "shafts": 0,
+      "moteDp": 12,
+      "moteDrift": -1
+    },
+    "8": {
+      "source": [
+        0.48,
+        0.02
+      ],
+      "shafts": 1,
+      "moteDp": 12,
+      "moteDrift": 1
+    },
+    "9": {
+      "source": [
+        0.62,
+        0.12
+      ],
+      "shafts": 0,
+      "moteDp": 7,
+      "moteDrift": 1
+    },
+    "10": {
+      "source": [
+        0.55,
+        0.08
+      ],
+      "shafts": 0,
+      "moteDp": 12,
+      "moteDrift": 1
+    }
+  }
+}
