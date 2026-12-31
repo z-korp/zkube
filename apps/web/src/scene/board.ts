@@ -106,10 +106,12 @@ export async function createBoard(
         camera.top -
           ((e.clientY - box.y) * (camera.top - camera.bottom)) / box.height,
       );
+    if (row < 0 || row >= 10 || x < 0 || x >= 8) return { x };
+    const wave = armed && board.bonus === 3;
     return {
       x,
       block: blocks.find(
-        (b) => b.row === row && b.row >= 0 && x >= b.col && x < b.col + b.width,
+        (b) => b.row === row && (wave || (x >= b.col && x < b.col + b.width)),
       ),
     };
   }
