@@ -1,0 +1,15 @@
+{
+  "name": "ZKube.Editor.Tests",
+  "references": [
+    "ZKube.Editor",
+    "ZKube.Presentation",
+    "Unity.TextMeshPro"
+  ],
+  "autoReferenced": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

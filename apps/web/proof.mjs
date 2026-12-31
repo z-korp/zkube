@@ -1,0 +1,425 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { preview } from "vite";
+
+const out = process.argv[2] ?? "../../.proof/browser";
+mkdirSync(out, { recursive: true });
+
+for (const path of readdirSync("dist", { recursive: true }))
+  assert(statSync(join("dist", path)).size < 25 * 1024 ** 2, path);
+const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM,
+    args: [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-webgl",
+      "--ignore-gpu-blocklist",
+    ],
+  });
+  for (const [name, width, height] of [
+    ["desktop", 1280, 800],
+    ["ultrawide", 1920, 1080],
+    ["short", 375, 667],
+    ["phone", 390, 844],
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height },
+      hasTouch: name === "phone",
+    });
+    try {
+      await exercise(page, name, width, height);
+    } finally {
+      await page.close();
+    }
+  }
+} finally {
+  await browser?.close();
+  await server.close();
+}
+
+async function exercise(page, name, width, height) {
+  const errors = [];
+  const audio = new Set();
+  page.on("response", (response) => {
+    const url = new URL(response.url());
+    if (url.pathname.endsWith(".mp3") && response.ok())
+      audio.add(url.pathname.split("/").pop());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  async function capture(view) {
+    if (view.endsWith("-intro"))
+      await page.waitForSelector('dialog[data-ready="true"]');
+    await page.waitForFunction(() =>
+      [...document.images].every((i) => i.complete && i.naturalWidth),
+    );
+    assert.deepEqual(await page.locator("#sky").boundingBox(), {
+      x: 0,
+      y: 0,
+      width,
+      height,
+    });
+    await page.evaluate(() => document.fonts.ready);
+    assert(
+      await page.evaluate(() => {
+        const fonts = [...document.fonts]
+          .filter((font) => font.status === "loaded")
+          .map((font) => font.family.replaceAll('"', ""));
+        return (
+          ["Lilita One", "Nunito"].every((name) => fonts.includes(name)) &&
+          getComputedStyle(document.getElementById("sky")).objectFit ===
+            "cover" &&
+          document.getElementById("sky").naturalWidth > 0
+        );
+      }),
+    );
+    assert.deepEqual(errors, []);
+    await page.screenshot({ path: join(out, view + "-" + name + ".png") });
+    const bytes = await page.evaluate(() =>
+      performance
+        .getEntriesByType("navigation")
+        .concat(performance.getEntriesByType("resource"))
+        .reduce((n, r) => n + r.transferSize, 0),
+    );
+    console.log(name, view, Math.round(bytes / 1024), "KiB", errors);
+    if (view === "home" || view === "play") {
+      console.log(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .filter((r) => r.transferSize > 50000)
+            .map((r) => [r.name, r.transferSize]),
+        ),
+      );
+      assert(bytes < (view === "home" ? 1.5 : 2.5) * 1024 ** 2);
+    }
+  }
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.waitForSelector('body[data-abi="2"] #daily');
+  await capture("home");
+  for (const selector of ["nav", ".home article"]) {
+    for (const box of await page
+      .locator(selector)
+      .evaluateAll((nodes) =>
+        nodes.map((n) => n.getBoundingClientRect().toJSON()),
+      )) {
+      assert(Math.abs(box.x + box.width / 2 - width / 2) <= 2);
+      assert(box.width <= 440);
+    }
+  }
+  assert.equal(await page.locator("#account").count(), 0);
+
+  await page.click("#daily");
+  await page.waitForSelector('.intro[data-ready="false"]');
+  assert.equal(
+    await page
+      .locator("#continue > small")
+      .evaluate((n) => getComputedStyle(n, "::after").content),
+    "none",
+  );
+  await page.click("#continue");
+  assert.equal(await page.locator(".intro").getAttribute("data-ready"), "true");
+  await capture("daily-intro");
+  await page.click("#continue");
+  await page.click("#skip");
+  const canvas = page.locator("canvas[data-grid]");
+  await canvas.waitFor();
+  assert.equal(await page.locator("[data-verified]").count(), 0);
+  assert.equal(await page.locator(".score span").innerText(), "✦");
+  const fontSize = (selector) =>
+    page
+      .locator(selector)
+      .evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
+  const size = await fontSize("#coach");
+  assert(size >= 11 && (await fontSize("#field > span")) >= 11);
+
+  await capture("play");
+  assert(audio.has("menu.mp3") && audio.has("level.mp3"));
+  const pet = await page.locator("#pet").boundingBox();
+  const well = await page.locator(".well").boundingBox();
+  assert(
+    Math.abs(pet.x + pet.width / 2 - well.x - well.width / 2) < 1 &&
+      Math.abs(pet.y - well.y) < 1,
+  );
+  await page.click("#pause");
+  await capture("pause");
+  await page.click("#resume");
+  const grid = await canvas.getAttribute("data-grid");
+  const box = await canvas.boundingBox();
+  assert(
+    box.x >= 0 &&
+      box.y >= 0 &&
+      box.x + box.width <= width + 1 &&
+      box.y + box.height <= height + 1,
+  );
+  const cell = box.width / 8;
+  async function slide(col, row, step) {
+    const x = box.x + (col + 0.5) * cell,
+      y = box.y + (9.5 - row) * cell;
+    if (name === "phone") {
+      const cdp = await page.context().newCDPSession(page);
+      const touch = (type, x) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type,
+          touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+        });
+      await touch("touchStart", x);
+      await touch("touchMove", x + step * cell);
+      await touch("touchEnd");
+      await cdp.detach();
+    } else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + step * cell, y, { steps: 8 });
+      await page.mouse.up();
+    }
+  }
+  let moved = false;
+  for (let i = 0; i < 80 && !moved;) {
+    const size = Number(grid[i]),
+      col = i % 8;
+    if (!size) {
+      i++;
+      continue;
+    }
+    const step =
+      col + size < 8 && grid[i + size] === "0"
+        ? 1
+        : col && grid[i - 1] === "0"
+          ? -1
+          : 0;
+    if (step) {
+      await slide(col, Math.floor(i / 8), step);
+      await page.waitForFunction(
+        (before) => document.querySelector("canvas").dataset.grid !== before,
+        grid,
+      );
+      moved = true;
+    }
+    i += size;
+  }
+  assert(moved);
+  assert(audio.has("swipe.mp3"));
+  console.log(grid, await canvas.getAttribute("data-grid"));
+  await page.click("#pause");
+  await page.click("#restart");
+  await canvas.waitFor();
+  await page.click("#pause");
+  await page.click("#end");
+  await page.waitForSelector(".results #home");
+  assert.equal(await page.locator(".results b").first().innerText(), "0");
+  await capture("daily-results");
+  await page.click("#home");
+  await page.click('[data-tab="profile"]');
+  assert.equal(
+    await page.locator(".stats strong").last().innerText(),
+    "0 days",
+  );
+  if (name === "short" || name === "ultrawide") {
+    await page.click('[data-tab="settings"]');
+    await page.check("#still");
+  }
+  await page.click('[data-tab="campaign"]');
+  await page.waitForSelector(".intro");
+  const skip = await page.locator("#skip").boundingBox(),
+    counter = await page.locator(".campaign strong").boundingBox();
+  assert(skip.y >= counter.y + counter.height);
+  const bubble = await page.locator("#continue").boundingBox();
+  assert(
+    bubble.y + bubble.height <= (await page.locator("nav").boundingBox()).y,
+  );
+
+  await page.waitForSelector("#map");
+  await capture("campaign-intro");
+  await page.click("#continue");
+  await page.waitForSelector('dialog[data-ready="true"]');
+  await page.click("#continue");
+  assert.equal(await page.locator(".locked small").count(), 0);
+  await capture("campaign");
+  const widths = await page
+    .locator(".guardian small img")
+    .evaluateAll((images) => images.map((i) => i.width));
+  assert.equal(widths.length, 3);
+  assert(widths.every((width) => width === widths[0] && width > 0));
+  assert(audio.has("main.mp3"));
+  await page.click('[data-index="0"]');
+  await canvas.waitFor();
+  await capture("level");
+  const score = page.locator(".score b");
+  const before = await score.innerText();
+  const dragX = box.x + 5.5 * cell,
+    dragY = box.y + 6.5 * cell;
+  await page.mouse.move(dragX, dragY);
+  await page.mouse.down();
+  await page.mouse.move(dragX + 2 * cell, dragY);
+  await capture("drag");
+  const block = box.width / 8.2;
+  const pixels = await page.screenshot({
+    clip: {
+      x: box.x + 7.1 * block,
+      y: box.y + 6.04 * block,
+      width: block,
+      height: 2.08 * block,
+    },
+  });
+  const texture = await page.evaluate(
+    async (data) => {
+      const image = await createImageBitmap(await (await fetch(data)).blob());
+      const surface = new OffscreenCanvas(40, 80).getContext("2d");
+      surface.drawImage(image, 0, 0, 40, 80);
+      const ghost = surface.getImageData(8, 50, 24, 20).data;
+      const green = ghost.filter((_, i) => i % 4 === 1);
+      const drag = surface.getImageData(0, 0, 40, 38).data;
+      let beige = 0;
+      for (let i = 0; i < drag.length; i += 4)
+        if (drag[i] > 180 && drag[i + 1] > 150 && drag[i + 2] < 150) beige++;
+      return {
+        beige,
+        contrast: Math.max(...green) - Math.min(...green),
+        light: Math.max(...green),
+      };
+    },
+    "data:image/png;base64," + pixels.toString("base64"),
+  );
+  assert.equal(texture.beige, 0);
+  assert(texture.contrast > 20 && texture.light < 180, JSON.stringify(texture));
+
+  await page.mouse.move(dragX, dragY);
+  await page.mouse.up();
+
+  await slide(3, 0, 1);
+
+  await page.screenshot({ path: join(out, name + "-clear.png") });
+  await page.waitForSelector("#pause:enabled");
+  assert.notEqual(await score.innerText(), before);
+  assert(audio.has("explode.mp3"));
+  console.log(name, "line clear", before, await score.innerText());
+
+  await slide(2, 1, 2);
+  await page.waitForSelector("#pause:enabled");
+  const moves = page.locator(".moves b");
+  assert.equal(await moves.innerText(), "14");
+  await page.click("#bonus");
+  const toast = await page.locator("output").boundingBox();
+  assert(toast.y + toast.height < box.y);
+  const x = box.x + 1.5 * cell,
+    y = box.y + 9.5 * cell;
+  await page.mouse.move(x, y);
+  await capture("wave-target");
+  await page.mouse.click(x, y);
+  await page.waitForSelector("#pause:enabled");
+  assert.equal(
+    await canvas.getAttribute("data-grid"),
+    "2200444400000100" + "0".repeat(64),
+  );
+  await capture("wave");
+  await page.click("#reroll");
+  await page.waitForSelector("#pause:enabled");
+  assert.equal(await moves.innerText(), "14");
+  for (const [col, row, step] of [
+    [0, 0, 1],
+    [1, 0, -1],
+    [3, 1, -1],
+    [1, 0, -1],
+    [2, 1, 2],
+    [5, 3, -2],
+  ]) {
+    await slide(col, row, step);
+    await page.waitForSelector("#pause:enabled,.results");
+  }
+  await page.waitForSelector(".results #next");
+  assert.deepEqual(await page.locator(".results b").allInnerTexts(), [
+    "✓ 10 / 10",
+    "✓ 3 / 3",
+    "✓ 2 / 2",
+  ]);
+  assert.equal(
+    await page.locator(".crown img[src$='star-lit.webp']").count(),
+    3,
+  );
+  await page
+    .locator(".crown")
+    .evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
+  await capture("victory");
+  await page.click("#next");
+  await page.waitForSelector('.game[data-level="2"] canvas');
+  await page.click("#pause");
+  await page.click("#end");
+  await page.waitForSelector(".results #retry");
+  await capture("defeat");
+  await page.click("#retry");
+  await page.waitForSelector('.game[data-level="2"] canvas');
+  await page.click("#pause");
+  await page.click("#end");
+  await page.click("#mapBack");
+  assert.equal(
+    await page.locator('.done-3 small img[src$="star-lit.webp"]').count(),
+    3,
+  );
+  await page.click('[data-tab="settings"]');
+  assert.equal(await page.locator("#lang option").count(), 12);
+  await capture("settings");
+  assert(
+    await page.locator("#still").evaluate((input) => {
+      const style = getComputedStyle(input),
+        thumb = getComputedStyle(input, "::before");
+      return (
+        parseFloat(thumb.width) +
+          2 * parseFloat(style.paddingTop) +
+          2 * parseFloat(style.borderTopWidth) ===
+        input.offsetHeight
+      );
+    }),
+  );
+  assert.equal(await page.inputValue("#music"), "20");
+  assert.equal(await page.inputValue("#sound"), "40");
+  await page.check("#still");
+  assert(await page.locator("body.still").count());
+  await page.selectOption("#large", "true");
+  assert(await page.locator("body.large").count());
+  await page.click("#help");
+  const h = (await page.locator("#continue").boundingBox()).height;
+  await page.click("#continue");
+  assert.equal((await page.locator("#continue").boundingBox()).height, h);
+  assert.equal(await page.locator(".intro").getAttribute("data-ready"), "true");
+  await page.click("#skip");
+  await page.click('[data-tab="profile"]');
+  await page
+    .waitForSelector('[data-verified="true"]', { timeout: 15000 })
+    .catch(() => assert.fail(JSON.stringify(errors) + ": " + "preview failed"));
+  assert.equal(await page.locator(".emblems button").count(), 12);
+  await capture("profile");
+  assert(
+    await page.locator(".emblems img + img").evaluateAll(
+      (locks) =>
+        locks.length > 0 &&
+        locks.every((lock) => {
+          const parent = lock.previousElementSibling.getBoundingClientRect();
+          const rect = lock.getBoundingClientRect();
+          return (
+            Math.abs(rect.bottom - parent.bottom) < 1 &&
+            Math.abs(rect.right - parent.right) < 1
+          );
+        }),
+    ),
+  );
+  await page.route("**/challenge", (route) => route.fulfill({ json: {} }));
+  await page.click("#login");
+  await page.waitForSelector("output:visible");
+  assert.match(await page.locator("output").innerText(), /progress is saved/);
+  await page.click('[data-tab="home"]');
+  await page.click("#daily");
+  await canvas.waitFor();
+  assert((await fontSize("#coach")) > size);
+  await capture("large");
+  assert.deepEqual(errors, []);
+}

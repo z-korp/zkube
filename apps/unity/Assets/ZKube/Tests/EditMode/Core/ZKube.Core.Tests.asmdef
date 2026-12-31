@@ -1,0 +1,13 @@
+{
+  "name": "ZKube.Core.Tests",
+  "references": [
+    "ZKube.Core"
+  ],
+  "autoReferenced": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

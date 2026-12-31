@@ -1,0 +1,19 @@
+def zkubeClasspaths = ['debugCompileClasspath', 'debugRuntimeClasspath',
+                       'releaseCompileClasspath', 'releaseRuntimeClasspath']
+dependencyLocking {
+    lockMode = LockMode.STRICT
+}
+configurations.matching { it.name in zkubeClasspaths }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+}
+tasks.register('zkubeResolveLockedDependencies') {
+    doLast {
+        zkubeClasspaths.each { name ->
+            configurations.getByName(name).incoming.resolutionResult.allDependencies.each { dependency ->
+                if (dependency instanceof UnresolvedDependencyResult) {
+                    throw new GradleException("Unresolved ${name}: ${dependency.attempted}", dependency.failure)
+                }
+            }
+        }
+    }
+}

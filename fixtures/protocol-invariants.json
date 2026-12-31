@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 4,
+  "coreVersion": "1.0.0",
+  "replayEventTags": {
+    "vrf": 1,
+    "move": 2,
+    "bonus": 3,
+    "playerAbandon": 4,
+    "dailyDeadline": 5,
+    "reroll": 6
+  },
+  "runStateEncoding": {
+    "version": 1,
+    "length": 231,
+    "objectiveTotal": "u64-le"
+  },
+  "dailyClaimWindowSeconds": 2592000
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 4,
+  "validRows": [
+    {
+      "name": "mixed-widths",
+      "cells": [0, 1, 2, 2, 0, 3, 3, 3],
+      "blocks": [
+        { "x": 1, "width": 1 },
+        { "x": 2, "width": 2 },
+        { "x": 5, "width": 3 }
+      ]
+    },
+    {
+      "name": "adjacent-equal-width-entities",
+      "cells": [2, 2, 2, 2, 0, 1, 0, 1],
+      "blocks": [
+        { "x": 0, "width": 2 },
+        { "x": 2, "width": 2 },
+        { "x": 5, "width": 1 },
+        { "x": 7, "width": 1 }
+      ]
+    },
+    {
+      "name": "maximum-width",
+      "cells": [4, 4, 4, 4, 0, 0, 1, 0],
+      "blocks": [
+        { "x": 0, "width": 4 },
+        { "x": 6, "width": 1 }
+      ]
+    }
+  ],
+  "invalidRows": [
+    { "name": "truncated-size-two", "cells": [2, 0, 0, 0, 0, 0, 0, 0] },
+    { "name": "overflowing-size-three", "cells": [0, 0, 0, 0, 0, 0, 3, 3] },
+    { "name": "unsupported-size", "cells": [5, 5, 5, 5, 5, 0, 0, 0] }
+  ],
+  "gridCases": [
+    {
+      "name": "atomic-swipe",
+      "operation": "swipe",
+      "inputRows": [{ "index": 0, "cells": [0, 2, 2, 0, 1, 0, 0, 0] }],
+      "args": [0, 1, 2],
+      "expectedRows": [{ "index": 0, "cells": [0, 0, 2, 2, 1, 0, 0, 0] }]
+    },
+    {
+      "name": "wide-block-gravity",
+      "operation": "gravity",
+      "inputRows": [
+        { "index": 0, "cells": [1, 0, 0, 0, 0, 0, 0, 0] },
+        { "index": 2, "cells": [2, 2, 0, 0, 0, 0, 0, 0] }
+      ],
+      "expectedRows": [
+        { "index": 0, "cells": [1, 0, 0, 0, 0, 0, 0, 0] },
+        { "index": 1, "cells": [2, 2, 0, 0, 0, 0, 0, 0] }
+      ]
+    },
+    {
+      "name": "triangular-two-line-clear",
+      "operation": "settle",
+      "inputRows": [
+        { "index": 0, "cells": [1, 1, 1, 1, 1, 1, 1, 1] },
+        { "index": 1, "cells": [1, 1, 1, 1, 1, 1, 1, 1] }
+      ],
+      "expectedRows": [],
+      "expectedLines": 2,
+      "expectedPoints": 3
+    },
+    {
+      "name": "hammer-whole-entity",
+      "operation": "hammer",
+      "inputRows": [{ "index": 0, "cells": [2, 2, 1, 0, 0, 0, 0, 0] }],
+      "args": [0, 1],
+      "expectedRows": [{ "index": 0, "cells": [0, 0, 1, 0, 0, 0, 0, 0] }]
+    },
+    {
+      "name": "totem-all-matching-widths",
+      "operation": "totem",
+      "inputRows": [
+        { "index": 0, "cells": [2, 2, 1, 0, 0, 0, 0, 0] },
+        { "index": 1, "cells": [0, 2, 2, 0, 1, 0, 0, 0] }
+      ],
+      "args": [0, 0],
+      "expectedRows": [
+        { "index": 0, "cells": [0, 0, 1, 0, 0, 0, 0, 0] },
+        { "index": 1, "cells": [0, 0, 0, 0, 1, 0, 0, 0] }
+      ]
+    },
+    {
+      "name": "wave-whole-row",
+      "operation": "wave",
+      "inputRows": [{ "index": 1, "cells": [0, 2, 2, 0, 1, 0, 0, 0] }],
+      "args": [1, 1],
+      "expectedRows": []
+    }
+  ],
+  "engineCases": [
+    {
+      "name": "ordinary-level-clear",
+      "inputRows": [{ "index": 0, "cells": [1, 1, 1, 1, 1, 1, 0, 1] }],
+      "nextRow": [0, 0, 0, 0, 0, 0, 0, 1],
+      "move": [0, 7, 6],
+      "level": {
+        "pointsRequired": 1,
+        "maxMoves": 20,
+        "primary": { "kind": "none", "value": 0, "requiredCount": 0 },
+        "secondary": { "kind": "none", "value": 0, "requiredCount": 0 }
+      },
+      "guardian": {
+        "bonus": "hammer",
+        "trigger": 0,
+        "threshold": 0
+      },
+      "expected": {
+        "phase": "levelComplete",
+        "score": 1,
+        "moves": 1,
+        "lines": 1,
+        "points": 1,
+        "combo": 0,
+        "primaryProgress": 0,
+        "bonusCharges": 0,
+        "latchedStarSources": 1
+      }
+    },
+    {
+      "name": "combo-objective-and-guardian-charge",
+      "inputRows": [
+        { "index": 0, "cells": [1, 1, 1, 1, 1, 1, 1, 1] },
+        { "index": 1, "cells": [1, 1, 1, 1, 1, 1, 1, 1] }
+      ],
+      "nextRow": [1, 0, 0, 0, 0, 0, 0, 0],
+      "move": [0, 0, 0],
+      "level": {
+        "pointsRequired": 100,
+        "maxMoves": 20,
+        "primary": { "kind": "combosOfAtLeast", "value": 2, "requiredCount": 1 },
+        "secondary": { "kind": "none", "value": 0, "requiredCount": 0 }
+      },
+      "guardian": {
+        "bonus": "wave",
+        "trigger": 1,
+        "threshold": 2
+      },
+      "expected": {
+        "phase": "awaitingVrf",
+        "score": 3,
+        "moves": 1,
+        "lines": 2,
+        "points": 3,
+        "combo": 1,
+        "primaryProgress": 1,
+        "bonusCharges": 1,
+        "latchedStarSources": 2
+      }
+    }
+  ],
+  "mapCatalog": [
+    { "mapId": 1, "themeId": 1, "bossId": 1, "bossName": "COMBO MASTER" },
+    { "mapId": 2, "themeId": 2, "bossId": 2, "bossName": "DEMOLISHER" },
+    { "mapId": 3, "themeId": 3, "bossId": 3, "bossName": "DAREDEVIL" },
+    { "mapId": 4, "themeId": 4, "bossId": 4, "bossName": "PURIST" },
+    { "mapId": 5, "themeId": 5, "bossId": 6, "bossName": "TIDECALLER" },
+    { "mapId": 6, "themeId": 6, "bossId": 7, "bossName": "STACKER" },
+    { "mapId": 7, "themeId": 7, "bossId": 5, "bossName": "HARVESTER" },
+    { "mapId": 8, "themeId": 8, "bossId": 8, "bossName": "SURGEON" },
+    { "mapId": 9, "themeId": 9, "bossId": 9, "bossName": "ASCETIC" },
+    { "mapId": 10, "themeId": 10, "bossId": 10, "bossName": "PERFECTIONIST" }
+  ],
+  "phase1Core": {
+    "coreVersion": "1.0.0",
+    "dailyPairDraw": {
+      "selectionSeedHex": "7a6b7562652d6461696c792d706f6f6c2d7630312d7075626c69632d73656564",
+      "startsDay": 32000,
+      "pairCount": 160,
+      "pairIndicesByDay": [
+        53, 131, 145, 13, 73, 91, 31, 97, 74, 39,
+        5, 132, 138, 26, 151, 99, 20, 119, 54, 15
+      ]
+    },
+    "dailyBoardSplit": {
+      "poolLamports": 101500001,
+      "themeQualifiedWinners": 1,
+      "scoreLamports": 50750001,
+      "themeLamports": 50750000
+    },
+    "rankPayout": {
+      "poolLamports": 1000000000,
+      "qualifiedWinners": 50,
+      "entryPriceLamports": 10000000,
+      "winnerCount": 25,
+      "payoutsLamports": [
+        262000000, 131000000, 87000000, 65000000, 52000000,
+        43000000, 37000000, 32000000, 29000000, 26000000,
+        23000000, 21000000, 20000000, 18000000, 17000000,
+        16000000, 15000000, 14000000, 13000000, 13000000,
+        12000000, 11000000, 11000000, 10000000, 10000000,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "paidLamports": 988000000,
+      "rolloverLamports": 12000000
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ZKube.Editor",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "ZKube.Core",
+    "ZKube.Presentation",
+    "ZKube.Store"
+  ],
+  "autoReferenced": true,
+  "includePlatforms": [
+    "Editor"
+  ]
+}

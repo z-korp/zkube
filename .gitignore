@@ -1,70 +1,24 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Environment and secrets
+node_modules/
+dist/
+target/
+.proof/
+.snfoundry_cache/
+.scarb/
 .env*
-!.env.example
-!.env.slot
-!.env.sepolia
-!.env.mainnet
-*.log
-
-# Account files with private keys
-account_*.json
-**/account_*.json
-keystore.json
-**/keystore.json
-
-# Reference codebases (not part of this project)
-/references/
-
-# Build artifacts
-target
-.vercel
-
-client/dev-dist/
-
-*.db
-output_file
-
-ipfs
-ipfs_2_types
-
-addresses.csv
-
-# Zone identifier files (Windows/WSL)
-*:Zone.Identifier
-.env
-
-# Playwright screenshots (generated during dev/testing)
-*.png
-!assets/**/*.png
-!client-budokan/public/**/*.png
-!packages/**/*.png
-
-# Local agent/test workspaces
-new-client-budokan/
-.playwright-mcp/
-.opencode/
+.vercel/
+__pycache__/
+build/
+/apps/web/public/assets/
+/apps/web/public/fonts/
+/apps/unity/[Ll]ibrary/
+/apps/unity/[Tt]emp/
+/apps/unity/[Oo]bj/
+/apps/unity/[Ll]ogs/
+/apps/unity/UserSettings/
+/apps/unity/Assets/ZKube/Art/Generated/
+/apps/unity/Assets/ZKube/Branding/Generated/
+*.so
+*.aar
+*.csproj
+*.sln
+/apps/unity/Assets/ZKube/Scenes/App.unity

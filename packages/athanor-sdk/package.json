@@ -1,0 +1,12 @@
+{
+  "name": "@zkube/athanor-sdk",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0",
+    "@scure/starknet": "^1.1.0",
+    "starknet": "^9.2.1"
+  }
+}

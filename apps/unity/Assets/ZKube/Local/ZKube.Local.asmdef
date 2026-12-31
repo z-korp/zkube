@@ -1,0 +1,13 @@
+{
+  "name": "ZKube.Local",
+  "references": [
+    "ZKube.Core",
+    "ZKube.Presentation"
+  ],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "noEngineReferences": true
+}

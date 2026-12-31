@@ -1,0 +1,74 @@
+{
+  "en": [
+    "Realms Account",
+    "Realms sign-in is unavailable. Your progress is saved on this device.",
+    "Next level",
+    "Moves used"
+  ],
+  "de": [
+    "Realms-Konto",
+    "Die Realms-Anmeldung ist nicht verfügbar. Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
+    "Nächstes Level",
+    "Verbrauchte Züge"
+  ],
+  "es": [
+    "Cuenta de Realms",
+    "No puedes iniciar sesión en Realms ahora. Tu progreso se guarda en este dispositivo.",
+    "Siguiente nivel",
+    "Movimientos usados"
+  ],
+  "fr": [
+    "Compte Realms",
+    "Connexion à Realms indisponible. Ta progression est enregistrée sur cet appareil.",
+    "Niveau suivant",
+    "Coups joués"
+  ],
+  "id": [
+    "Akun Realms",
+    "Saat ini kamu tidak bisa masuk ke Realms. Progres tersimpan di perangkat ini.",
+    "Level berikutnya",
+    "Langkah terpakai"
+  ],
+  "ja": [
+    "Realms アカウント",
+    "Realms にログインできません。進行状況はこの端末に保存されています。",
+    "次のレベル",
+    "使用した手数"
+  ],
+  "ko": [
+    "Realms 계정",
+    "Realms에 로그인할 수 없습니다. 진행 상황은 이 기기에 저장됩니다.",
+    "다음 레벨",
+    "사용한 이동 횟수"
+  ],
+  "pt-BR": [
+    "Conta Realms",
+    "Não é possível entrar no Realms agora. Seu progresso está salvo neste dispositivo.",
+    "Próximo nível",
+    "Jogadas usadas"
+  ],
+  "ru": [
+    "Аккаунт Realms",
+    "Вход в Realms недоступен. Прогресс сохранён на этом устройстве.",
+    "Следующий уровень",
+    "Ходов сделано"
+  ],
+  "tr": [
+    "Realms hesabı",
+    "Realms oturumu açılamıyor. İlerlemen bu cihaza kaydedildi.",
+    "Sonraki seviye",
+    "Kullanılan hamle"
+  ],
+  "vi": [
+    "Tài khoản Realms",
+    "Hiện không thể đăng nhập Realms. Tiến trình đã được lưu trên thiết bị này.",
+    "Màn tiếp theo",
+    "Số lượt đã dùng"
+  ],
+  "zh-Hans": [
+    "Realms 账号",
+    "暂时无法登录 Realms。进度已保存在此设备上。",
+    "下一关",
+    "已用步数"
+  ]
+}

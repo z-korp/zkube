@@ -1,0 +1,39 @@
+{
+  "_platform": {
+    "registry": "0x3e63a9988208e750e1160a49e17b6c8eb23939295173b1b21f5b694eeb8d49a",
+    "accountClassHash": "0xebf6d52c727213931782c0c7c1501fd4bed74a0256911aa5e40866439e1054"
+  },
+  "zkube": {
+    "slug": "zkube",
+    "env": "devnet",
+    "commit": "22e82dc4d83318b35e78c8b13630f78365ff8b76",
+    "chainId": "0x5245414c4d535f4445565f32",
+    "rpcUrl": "https://rpc.dev-realms.party/rpc/v0_10_2",
+    "heraldUrl": "https://herald.dev-realms.party",
+    "address": "0x651809c6c8f6adb8bc2ed6665874c263ccec5dba8ea8019393b86186a5c4741",
+    "target": "ZkubeAthanor",
+    "classes": [
+      {
+        "name": "Verifier",
+        "classHash": "0x15880dcf6fa98cbf225c2dc74ec3ca82722e569382745fd79004aa44c25acaf",
+        "compiledClassHash": "0x14d81951404e79bf475f5b3aa586df6bc9f8be680d0044b9ab1262cc57d6ff9"
+      },
+      {
+        "name": "ZkubeAthanor",
+        "classHash": "0x6a8d5b218245766435111d8ec2cb8958f535591f6c24cd747e9547d5d87abe4",
+        "compiledClassHash": "0x3039c39cb791a2d22fa740a6a5c264f518630045053b354ea352ef2ba7dc126"
+      }
+    ],
+    "entrypoints": {
+      "vrf": ["daily_seed"],
+      "open": ["replay_daily", "replay_campaign", "set_featured_emblem"]
+    },
+    "gasBound": 1200000000,
+    "vrfPublicKey": {
+      "x": "0x3779aa6aa5fe5065d75fa457befc34dbf6ad3c1eb3d656c3ea970aea7a1f8c4",
+      "y": "0x1e2328f3b5b225273286944cb77d5ece22ae6aa075fd7440a761c4e5ad8cdc"
+    },
+    "deployTx": "0x56352e4d19b9d6819213da6b4e1a0a6871520866c66e15523d2aa6a4cfd2689",
+    "status": "deployed"
+  }
+}

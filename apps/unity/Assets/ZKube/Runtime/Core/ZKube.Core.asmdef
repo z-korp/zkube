@@ -1,0 +1,9 @@
+{
+  "name": "ZKube.Core",
+  "references": [],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ]
+}
