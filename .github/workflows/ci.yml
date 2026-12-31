@@ -10,16 +10,20 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
       - uses: software-mansion/setup-scarb@v1
         with:
-          tool-versions: contracts/cairo/.tool-versions
+          tool-versions: chains/athanor/cairo/.tool-versions
       - uses: foundry-rs/setup-snfoundry@v3
         with:
-          tool-versions: contracts/cairo/.tool-versions
+          tool-versions: chains/athanor/cairo/.tool-versions
       - run: rustup target add wasm32-unknown-unknown
       - run: pnpm install --frozen-lockfile
+      - name: Install Solana SBF build tools
+        run: |
+          curl -fsSL https://github.com/anza-xyz/agave/releases/download/v4.1.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2 | tar -xj -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/solana-release/bin" >> "$GITHUB_PATH"
       - run: pnpm run knip
       - run: ./prove.sh
       - uses: actions/upload-artifact@v4

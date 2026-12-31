@@ -19,7 +19,7 @@ import cli
 
 
 class ProcessReportingTests(unittest.TestCase):
-    def test_store_lock_update_requires_both_resolved_modules(self):
+    def test_money_lock_update_requires_both_resolved_modules(self):
         export = self.output / 'export'
         (export / 'launcher').mkdir(parents=True)
         (export / 'launcher/gradle.lockfile').write_text('new launcher')
@@ -58,6 +58,7 @@ class ProcessReportingTests(unittest.TestCase):
             build.main()
             self.assertEqual(['EditMode', 'PlayMode'], seen)
             native.assert_called_once()
+            self.assertIn('currencyMark', native.call_args.args[1])
             assets.assert_called_once()
             prepare.assert_called_once()
             lease.assert_called_once()

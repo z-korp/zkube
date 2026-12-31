@@ -1,6 +1,12 @@
 packages:
   - apps/web
   - packages/*
+  - chains/athanor/bridge
+  - chains/solana
+  - chains/solana/services
+  - chains/solana/tools/chain
 onlyBuiltDependencies:
   - esbuild
   - sharp
+  - bufferutil
+  - utf-8-validate

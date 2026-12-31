@@ -35,6 +35,7 @@ namespace ZKube.Editor.Tests
         [TestCase("store", "ZKube.Chain")]
         [TestCase("store", "ZKube.Money")]
         [TestCase("store", "Chaos.NaCl")]
+        [TestCase("money", "ZKube.Store")]
         public void PlayerBuildRejectsOtherIdentityAssemblies(string identity, string assembly)
         {
             Environment.SetEnvironmentVariable("ZKUBE_UNITY_IDENTITY", identity);
@@ -53,6 +54,7 @@ namespace ZKube.Editor.Tests
         }
 
         [TestCase("store")]
+        [TestCase("money")]
         public void PlayerBuildRetainsSharedAssemblies(string identity)
         {
             Environment.SetEnvironmentVariable("ZKUBE_UNITY_IDENTITY", identity);
@@ -60,8 +62,12 @@ namespace ZKube.Editor.Tests
             CollectionAssert.AreEqual(assemblies, guard.OnFilterAssemblies(BuildOptions.None, assemblies));
         }
 
+        [Serializable] private sealed class ToolchainNetworks { public NamedNetwork[] androidIdentities; }
+        [Serializable] private sealed class NamedNetwork { public string name; public NetworkValues network; }
+        [Serializable] private sealed class NetworkValues { public string baseUri, secondBaseUri, routerUri, expectedGenesis, standingsUri; }
 
         [TestCase("store", "ZKube.Store")]
+        [TestCase("money", "ZKube.Money")]
         public void SelectedSceneHasOneSharedStartupAndOnlyItsIdentityConfiguration(string identity, string assembly)
         {
             try
@@ -76,6 +82,20 @@ namespace ZKube.Editor.Tests
                 var shared = new SerializedObject(startup).FindProperty("Configuration");
                 Assert.That(shared.FindPropertyRelative("DisplayFont").objectReferenceValue, Is.Not.Null);
                 Assert.That(shared.FindPropertyRelative("BodyFont").objectReferenceValue, Is.Not.Null);
+                if (identity == "money")
+                {
+                    var config = new SerializedObject(startup.Configuration.Identity).FindProperty("Configuration");
+                    Assert.That(config.FindPropertyRelative("SolanaSchema").objectReferenceValue, Is.Not.Null);
+                    Assert.That(config.FindPropertyRelative("SessionSchema").objectReferenceValue, Is.Not.Null);
+                    var network = JsonUtility.FromJson<ToolchainNetworks>(System.IO.File.ReadAllText("toolchain.json"))
+                        .androidIdentities.Single(item => item.name == "money").network;
+                    foreach (var (field, expected) in new[] { ("BaseUri", network.baseUri), ("SecondBaseUri", network.secondBaseUri), ("RouterUri", network.routerUri),
+                        ("ExpectedGenesis", network.expectedGenesis), ("StandingsUri", network.standingsUri) })
+                    {
+                        Assert.That(config.FindPropertyRelative(field).stringValue, Is.Not.Empty, field);
+                        Assert.That(config.FindPropertyRelative(field).stringValue, Is.EqualTo(expected), field);
+                    }
+                }
             }
             finally { ZKubeAppScene.Create(previousIdentity ?? "store"); }
         }

@@ -34,7 +34,7 @@ def identity(toolchain, name):
 
 def _identity(toolchain, name):
     matches = [item for item in toolchain['androidIdentities'] if item['name'] == name]
-    if len(matches) != 1 or name != "store":
+    if len(matches) != 1 or name not in ('money', 'store'):
         raise RuntimeError('Unknown or duplicate Android identity: ' + name)
     profile = matches[0]
     if (not isinstance(profile['package'], str) or not profile['package'] or
@@ -44,15 +44,12 @@ def _identity(toolchain, name):
     abis(toolchain, profile)
     if not isinstance(profile['productName'], str) or not profile['productName'].strip():
         raise RuntimeError('Android identity requires a display name')
-
     lock_path = PurePosixPath(profile['locks'])
     if lock_path.is_absolute() or '..' in lock_path.parts:
         raise RuntimeError('Android lock directory must stay within the Unity project')
-
     for coordinate in profile.get('dependencies', []):
         if not re.fullmatch(r'[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+', coordinate):
             raise RuntimeError('Android identity dependencies must use exact Maven coordinates')
-
     if not re.fullmatch(r'|[0-9]{6,20}', profile.get('playGamesAppId', '')):
         raise RuntimeError("The Play Games app ID is its project's number")
     if not re.fullmatch(r'[A-Za-z0-9_-]{0,64}', profile.get('playGamesDailyLeaderboard', '')):
@@ -62,7 +59,24 @@ def _identity(toolchain, name):
     brand = PurePosixPath(profile['brand'])
     if brand.parent != PurePosixPath('assets/brand') or not all((ROOT / brand / name).is_file() for name in BRAND_FILES):
         raise RuntimeError('Android identity requires its own assets/brand directory with ' + ', '.join(BRAND_FILES))
+    if 'currencyMark' in profile:
+        currency_mark(profile)
     return profile
+
+
+MARK_FILES = {"mark.png": "Resources/ZKube/Marks/Currency.png", "mark-white.png": "Resources/ZKube/Marks/CurrencyWhite.png",
+              "mark-black.png": "Resources/ZKube/Marks/CurrencyBlack.png"}
+
+
+def currency_mark(profile):
+    mark = PurePosixPath(profile['currencyMark'])
+    directory = ROOT / mark
+    if mark.parent != PurePosixPath('assets/brand') or not all((directory / name).is_file() for name in (*MARK_FILES, 'LICENCE.txt', 'sources.json')):
+        raise RuntimeError('A currency mark is an assets/brand directory with ' + ', '.join(MARK_FILES) + ', its sources and its licence note')
+    for name, source in json.loads((directory / 'sources.json').read_text()).items():
+        if hashlib.sha256((directory / name).read_bytes()).hexdigest() != source['sha256']:
+            raise RuntimeError('The issued mark was changed: ' + (mark / name).as_posix())
+    return directory
 
 
 SIGNING = ("ZKUBE_ANDROID_KEYSTORE", "ZKUBE_ANDROID_KEYSTORE_PASS", "ZKUBE_ANDROID_KEY_ALIAS", "ZKUBE_ANDROID_KEY_PASS")
@@ -72,6 +86,8 @@ BRAND_FILES = {"icon-foreground.png": "IconForeground.png", "icon-background.png
 
 def stage_brand(profile, directory):
     sources = {target: ROOT / profile["brand"] / name for name, target in BRAND_FILES.items()}
+    if "currencyMark" in profile:
+        sources.update({target: currency_mark(profile) / name for name, target in MARK_FILES.items()})
     staged = set()
     for target, source in sources.items():
         destination = directory / target
@@ -122,8 +138,6 @@ def editor_lease():
         actual, expected = os.fstat(fd), LOCK_PATH.stat()
         if (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino):
             raise RuntimeError("Inherited Editor lease does not name editor.lock")
-
-
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -205,8 +219,6 @@ def asset_plan():
                 destination = GENERATED / "Sprites" / scope / f"{name}.png"
                 entry.update(kind="sprite", width=width, height=height,
                              atlas=f"ZKube/Atlases/{scope}", sprite=name)
-
-
                 if local.parts[0] == "boss":
                     entry["maxTextureSize"] = GUARDIAN_TEXTURE
             else:
@@ -219,8 +231,6 @@ def asset_plan():
             entries.append(entry)
             files[destination] = data
     scopes += skin_imports(catalog, entries, files)
-
-
     by_source = {"/assets/" + Path(e["source"]).relative_to("assets").as_posix(): e for e in entries}
     catalog["portraits"] = portrait_imports(catalog, by_source, entries, files)
     scopes.append("portraits")
@@ -258,7 +268,6 @@ def asset_plan():
                       "includeAtlasInBuild": False,
                       "loading": "Explicit Resources.LoadAsync<SpriteAtlas> per realm; GetSprite by catalog name. Release old realm references before unloading. Audio is separate and music streams locally."})
     check_atlas_fit(entries, catalog["atlases"], catalog["importPolicy"])
-
     for theme in catalog["themes"]:
         theme["sprites"] = [{"name": key, "atlas": by_source[value]["atlas"], "sprite": by_source[value]["sprite"]}
                             for key, value in theme["images"].items()]
@@ -342,8 +351,6 @@ def portrait_imports(catalog, by_source, entries, files):
         destination = GENERATED / "Sprites" / "portraits" / f"{name}.png"
         if destination in files:
             raise RuntimeError(f"Duplicate portrait realm: {realm}")
-
-
         data = files[PROJECT / source["asset"]]
         entry = dict(source, scope="portraits", name=name, sprite=name,
                      atlas="ZKube/Atlases/portraits", asset=destination.relative_to(PROJECT).as_posix(),
@@ -397,6 +404,15 @@ def sync_assets():
 def fixtures(action):
     env = dict(os.environ, NO_DNA='1')
     run(['cargo', 'run', '-p', 'zkube-codegen', '--', action], env=env)
+    result = subprocess.run(['cargo', 'run', '--quiet', '-p', 'solana', '--example', 'unity-fixtures'],
+                            cwd=ROOT, env=env, stdout=subprocess.PIPE, check=True, timeout=180)
+    content = result.stdout.decode('utf-8')
+    json.loads(content)
+    path = ROOT / 'fixtures/program-unity-v1.json'
+    if action == 'generate': path.write_text(content)
+    elif path.read_text() != content:
+        raise RuntimeError('Stale program integration fixture: ' + str(path))
+    print('Native and program fixtures: ' + action + ' passed')
 
 
 def run(args, **kwargs):
@@ -404,8 +420,6 @@ def run(args, **kwargs):
 
 
 def missing_test_filters(report, selection):
-
-
     names = [case.get("fullname", "") for case in report.iter("test-case")]
     missing = []
     for selected in selection.split(";"):
@@ -426,7 +440,6 @@ def editor_run(args, log, env, completed=None):
     log.write_text("")
     result = subprocess.run([str(arg) for arg in args] + ["-logFile", str(log)], cwd=ROOT, env=env)
     if result.returncode:
-
         with log.open("rb") as stream:
             stream.seek(max(0, log.stat().st_size - 32768))
             tail = stream.read().decode(errors="replace")
@@ -435,7 +448,6 @@ def editor_run(args, log, env, completed=None):
         else:
             lines = [line.strip() for line in tail.splitlines() if any(word in line.lower()
                      for word in ("error", "exception", "failed", "crash"))]
-
             causes = [line for line in lines if re.match(
                 r"^(?:[\w.]+(?:Exception|Failure)|error(?:\s+\w+)?):", line, re.IGNORECASE)]
             cause = (causes[-1] if causes else lines[-1])[:300] if lines else "no verified completion"
@@ -535,12 +547,28 @@ def native(android, profile):
     stage_brand(profile, PROJECT / "Assets/ZKube/Branding/Generated")
 
 
+def wallet_plugin():
+    source = PROJECT / "NativeAndroid/build/outputs/aar/zkube-unity-wallet-release.aar"
+    report = json.loads((PROJECT / "NativeAndroid/build/verification.json").read_text())
+    if hashlib.sha256(source.read_bytes()).hexdigest() != report["artifactSha256"]:
+        raise SystemExit("Native wallet AAR differs from the verified artifact")
+    for name, digest in report["sources"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise SystemExit("Native wallet source changed after verification: " + name)
+    destination = PROJECT / "Assets/Plugins/Android" / source.name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if not destination.exists() or source.read_bytes() != destination.read_bytes():
+        shutil.copyfile(source, destination)
+    meta = Path(str(destination) + ".meta")
+    if not meta.exists():
+        guid = hashlib.sha256(str(destination.relative_to(PROJECT)).encode()).hexdigest()[:32]
+        meta.write_text("fileFormatVersion: 2\nguid: " + guid + "\n")
+
+
 def source_snapshot():
     paths = set(subprocess.check_output(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         cwd=ROOT).decode().split("\0"))
-
-
     paths.update(str(path.relative_to(ROOT)) for path in (PROJECT / "Assets").rglob("*")
                  if path.is_file())
     return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
@@ -559,6 +587,8 @@ def record_artifact(apk, before, started):
         "toolchain": LOCK, "inputs": before, "inputsChangedDuringBuild": changed,
         "reproducibility": "source and toolchain recorded; byte-identical rebuild not yet assessed",
     }
+    if inspection["identity"] == "money":
+        report.update(apk=apk.name, apkSha256=inspection["sha256"])
     apk.with_suffix(".provenance.json").write_text(json.dumps(report, indent=2) + "\n")
     if changed:
         raise SystemExit("Inputs changed during Android build; rerun after import/configuration settles: " +
@@ -590,11 +620,15 @@ def main():
     parser.add_argument("--fixture-action", choices=["check", "generate"], default="check")
     parser.add_argument("--test-platform", choices=["EditMode", "PlayMode", "all"], default="all")
     parser.add_argument("--test-filter", default="ZKube")
-    parser.add_argument("--identity", choices=["store"], default="store")
+    parser.add_argument("--identity", choices=["money", "store"])
     parser.add_argument("--production", action="store_true", help="Android: require an explicit version code and non-debug signing")
     parser.add_argument("--method", help="exec: fully qualified static method, e.g. ZKube.Editor.ZKubeBuild.Probe")
     parser.add_argument("--build-target", choices=["StandaloneLinux64", "Android"], help="exec: Editor build target (default StandaloneLinux64)")
     args = parser.parse_args()
+    if args.action == "test" and args.identity == "store":
+        parser.error("Shared Editor tests require Arena currency marks. Run test without --identity.")
+    if args.identity is None:
+        args.identity = "money" if args.action == "test" else "store"
     if args.action == "fixtures":
         fixtures(args.fixture_action)
         return
@@ -611,38 +645,32 @@ def main():
         parser.error("exec requires --method ZKube.Editor.<Class>.<Method>")
     if args.method and not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+", args.method):
         parser.error("--method must be a fully qualified C# method name")
-
-
     target = "StandaloneLinux64" if args.action in ("test", "exec") else "Android"
     if args.action == "exec" and args.build_target:
         target = args.build_target
     OUTPUT.mkdir(parents=True, exist_ok=True)
-
-
     inherited = {"HOME", "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "SHELL",
                  "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "XAUTHORITY",
                  "DBUS_SESSION_BUS_ADDRESS", "GRADLE_USER_HOME", "SSL_CERT_FILE",
                  "SSL_CERT_DIR", "ZKUBE_ANDROID_VERSION_CODE", "ZKUBE_ANDROID_VERSION_NAME",
-
-
                  "ZKUBE_CAPTURES", "ZKUBE_VIEWPORT"}
-
-
     env = {key: value for key, value in os.environ.items()
            if key in inherited or (args.production and key in SIGNING)}
-
-
     env["JAVA_TOOL_OPTIONS"] = ("-Dsun.net.client.defaultConnectTimeout=30000 "
                                 "-Dsun.net.client.defaultReadTimeout=30000")
     profile = identity(json.loads((PROJECT / "toolchain.json").read_text()), args.identity)
-    stem = "zkube-store"
+    stem = "zkube" if args.identity == "money" else "zkube-store"
     apk = OUTPUT / f'{stem}.{profile["format"]}'
     env.update(NO_DNA="1", ZKUBE_UNITY_APK=str(apk),
                ZKUBE_UNITY_IDENTITY=args.identity,
                ZKUBE_ANDROID_PRODUCTION="1" if args.production else "0")
-
     with editor_lease(), (contextlib.nullcontext() if args.action == "exec" else committed_identity()):
+        generated_idl = PROJECT / "Assets/ZKube/Integration/Generated/solana.json"
+        generated_idl.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "chains/solana/tools/chain/idl/solana.json", generated_idl)
         editor, android = toolchain()
+        if args.action in ("android", "locks") and args.identity == "money":
+            run(["python3", PROJECT / "NativeAndroid/verify.py"], env=env)
         if args.action in ("android", "test", "locks"):
             sync_assets()
         if args.action == "exec":
@@ -650,15 +678,13 @@ def main():
             execute(editor, target, args.method, env, log)
             return
         native(android, profile)
+        if args.action in ("android", "locks") and args.identity == "money":
+            wallet_plugin()
         if args.action == "test":
-
-
             prepare(editor, target, env)
             platforms = ('EditMode', 'PlayMode') if args.test_platform == 'all' else (args.test_platform,)
             for platform in platforms:
                 result_path = OUTPUT / f"{platform.lower()}-tests.xml"
-
-
                 result_path.unlink(missing_ok=True)
                 graphics = (["-executeMethod", "ZKube.Editor.ZKubeGraphicsTests.Configure"]
                             if platform == "PlayMode" else ["-batchmode", "-nographics"])

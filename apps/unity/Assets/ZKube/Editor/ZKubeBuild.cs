@@ -25,12 +25,17 @@ namespace ZKube.Editor
             public AndroidAbi[] androidAbis;
         }
 
+        [Serializable] internal sealed class Network
+        {
+            public string baseUri, secondBaseUri, routerUri, expectedGenesis, standingsUri, nameUri;
+        }
         [Serializable] internal sealed class AndroidIdentity
         {
             public string name, package, format, locks, productName;
             public string[] abis, excludedAssemblies;
             public string[] dependencies;
             public string playGamesAppId, playGamesDailyLeaderboard;
+            public Network network;
         }
         [Serializable] internal sealed class AndroidAbi
         {
@@ -44,7 +49,7 @@ namespace ZKube.Editor
         {
             var config = JsonUtility.FromJson<Toolchain>(File.ReadAllText("toolchain.json"));
             var profile = config.androidIdentities.SingleOrDefault(item => item.name == name);
-            if (profile == null || name != "store")
+            if (profile == null || (name != "money" && name != "store"))
                 throw new InvalidOperationException("Unknown Android identity");
             return profile;
         }
@@ -65,6 +70,7 @@ namespace ZKube.Editor
             PlayerSettings.companyName = "zKorp";
             PlayerSettings.productName = Identity.productName;
             var identity = Identity;
+            var store = identity.name == "store";
             if (PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android).Split(';').Contains("ZKUBE_STORE"))
                 throw new InvalidOperationException("Remove persistent ZKUBE_STORE; the selected build identity supplies it");
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, identity.package);
@@ -110,6 +116,25 @@ namespace ZKube.Editor
                 var path = "Assets/Plugins/Android/" + abi.name + "/libzkube_core_ffi.so";
                 var enabled = identity.abis.Contains(abi.name);
                 if (enabled || File.Exists(path)) ConfigurePlugin(path, abi.unityCpu, enabled);
+            }
+            const string cryptoPath = "Assets/ThirdParty/Solana/Chaos.NaCl.dll";
+            var crypto = AssetImporter.GetAtPath(cryptoPath) as PluginImporter;
+            if (crypto == null) throw new InvalidOperationException("Missing pinned managed crypto plugin");
+            crypto.SetCompatibleWithAnyPlatform(false);
+            crypto.SetCompatibleWithEditor(true);
+            crypto.SetCompatibleWithPlatform(BuildTarget.StandaloneLinux64, true);
+            crypto.SetCompatibleWithPlatform(BuildTarget.Android, !store);
+            crypto.DefineConstraints = new[] { "!ZKUBE_STORE" };
+            crypto.SaveAndReimport();
+            const string walletPath = "Assets/Plugins/Android/zkube-unity-wallet-release.aar";
+            if (File.Exists(walletPath))
+            {
+                var wallet = AssetImporter.GetAtPath(walletPath) as PluginImporter;
+                if (wallet == null) throw new InvalidOperationException("Native wallet plugin did not import");
+                wallet.SetCompatibleWithAnyPlatform(false);
+                wallet.SetCompatibleWithEditor(false);
+                wallet.SetCompatibleWithPlatform(BuildTarget.Android, !store);
+                wallet.SaveAndReimport();
             }
             ZKubeStoreBillingBuild.ConfigurePlugins();
             AssetDatabase.SaveAssets();
@@ -266,6 +291,8 @@ namespace ZKube.Editor
         public static void BuildAndroid()
         {
             Probe();
+            const string walletPath = "Assets/Plugins/Android/zkube-unity-wallet-release.aar";
+            if (Identity.name == "money" && !File.Exists(walletPath)) throw new InvalidOperationException("Missing verified native wallet plugin");
             var output = Environment.GetEnvironmentVariable("ZKUBE_UNITY_APK");
             if (string.IsNullOrEmpty(output)) throw new InvalidOperationException("ZKUBE_UNITY_APK is required");
             string scenePath = ZKubeAppScene.Path;
@@ -278,13 +305,13 @@ namespace ZKube.Editor
             {
                 if (Environment.GetEnvironmentVariable("ZKUBE_ANDROID_PRODUCTION") == "1") ApplySigning();
                 report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-            {
-                scenes = new[] { scenePath },
-                locationPathName = output,
-                target = BuildTarget.Android,
-                options = BuildOptions.None,
-                extraScriptingDefines = new[] { "ZKUBE_STORE" }
-            });
+                {
+                    scenes = new[] { scenePath },
+                    locationPathName = output,
+                    target = BuildTarget.Android,
+                    options = BuildOptions.None,
+                    extraScriptingDefines = Identity.name == "store" ? new[] { "ZKUBE_STORE" } : Array.Empty<string>()
+                });
             }
             finally { ClearSigning(); EditorUserBuildSettings.exportAsGoogleAndroidProject = previousExport; }
             if (report.summary.result != BuildResult.Succeeded)

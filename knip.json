@@ -1,0 +1,20 @@
+{
+  "workspaces": {
+    "chains/solana": {
+      "entry": ["shared/chain.ts", "tools/*.mjs"],
+      "project": ["shared/**/*.ts"]
+    },
+    "chains/solana/services": {
+      "entry": [
+        "src/worker/worker.ts",
+        "src/zkubeCoreWasm.worker.ts",
+        "tests/**/*.test.ts",
+        "src/protocolVersions.generated.ts"
+      ],
+      "project": ["src/**/*.ts", "tests/**/*.ts"]
+    },
+    "chains/solana/tools/chain": {
+      "entry": ["*.test.ts"]
+    }
+  }
+}

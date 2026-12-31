@@ -22,3 +22,15 @@ build/
 *.csproj
 *.sln
 /apps/unity/Assets/ZKube/Scenes/App.unity
+/apps/unity/Assets/ZKube/Integration/Generated/solana.json
+.anchor/
+.localnet/
+.devnet/
+.surfpool/
+test-ledger/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties

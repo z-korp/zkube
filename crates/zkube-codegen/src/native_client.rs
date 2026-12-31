@@ -257,10 +257,32 @@ fn protocol(catalog: &CampaignCatalog) -> String {
             zkube_core::FINALIZATION_FOLLOWING_RESERVE_UNITS,
         ),
         ("TransactionComputeUnits", zkube_core::TRANSACTION_COMPUTE_UNITS),
+        (
+            "FirstEntryPeakRentLamports",
+            zkube_program::state::FirstEntryAccounts::sizes().peak_rent(),
+        ),
+        (
+            "ArenaPlayerRentLamports",
+            zkube_program::state::FirstEntryAccounts::sizes().arena_player_rent(),
+        ),
+        (
+            "DelegationChargeLamports",
+            zkube_program::state::DELEGATION_SESSION_FEE_LAMPORTS,
+        ),
+        ("DeviceDepositRuns", zkube_program::state::DEVICE_DEPOSIT_RUNS),
+        ("PayoutUnitLamports", zkube_core::SOL_PAYOUT_UNIT_LAMPORTS),
+        (
+            "SystemAccountRentLamports",
+            zkube_program::state::cluster_rent(0),
+        ),
     ] {
         writeln!(output, "        public const ulong {name} = {value}UL;").unwrap();
     }
     for (name, value) in [
+        (
+            "ArenaBoardCapacity",
+            u32::try_from(zkube_program::state::ARENA_BOARD_CAPACITY).expect("capacity fits u32"),
+        ),
         ("DailyMaxMoves", u32::from(DAILY_MAX_MOVES)),
         (
             "ProtocolAccountVersion",

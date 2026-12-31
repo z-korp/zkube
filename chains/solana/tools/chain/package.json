@@ -1,0 +1,9 @@
+{
+  "name": "@zkube/chain-tools",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "chain": "tsx cli.ts"
+  }
+}

@@ -1,0 +1,3935 @@
+{
+  "address": "Eh5cGw4oLBvegnvnitqZpqdyNBzLkzbQGBKDb7MadPZx",
+  "metadata": {
+    "name": "solana",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "zKube game program for Solana and MagicBlock"
+  },
+  "instructions": [
+    {
+      "name": "apply_bonus",
+      "discriminator": [
+        50,
+        139,
+        204,
+        203,
+        95,
+        151,
+        77,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true,
+          "address": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_action",
+          "type": "u32"
+        },
+        {
+          "name": "row",
+          "type": "u8"
+        },
+        {
+          "name": "column",
+          "type": "u8"
+        },
+        {
+          "name": "client_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "claim_daily_prize",
+      "discriminator": [
+        50,
+        255,
+        168,
+        107,
+        1,
+        40,
+        93,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "docs": [
+            "claim window. Read in the handler."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "day_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "arg",
+                "path": "board"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_authority",
+          "writable": true
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "day_id",
+          "type": "u32"
+        },
+        {
+          "name": "board",
+          "type": {
+            "defined": {
+              "name": "DailyBoardKind"
+            }
+          }
+        },
+        {
+          "name": "position",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "close_arena_daily",
+      "discriminator": [
+        160,
+        200,
+        101,
+        189,
+        236,
+        172,
+        132,
+        142
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily.day_id",
+                "account": "ArenaDaily"
+              }
+            ]
+          }
+        },
+        {
+          "name": "score_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "theme_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  104,
+                  101,
+                  109,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "newest_daily",
+          "docs": [
+            "The newest prepared Daily, which receives what was never claimed.",
+            "Needed only when something is left to move."
+          ],
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "newest_daily.day_id",
+                "account": "ArenaDaily"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cadence_funding",
+          "docs": [
+            "canonical System-owned zero-data PDA and exposes no withdrawal path."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  100,
+                  101,
+                  110,
+                  99,
+                  101,
+                  95,
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_arena_player",
+      "discriminator": [
+        202,
+        241,
+        245,
+        122,
+        192,
+        220,
+        159,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "arena_daily",
+          "docs": [
+            "the handler."
+          ]
+        },
+        {
+          "name": "arena_player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_player.challenge",
+                "account": "ArenaPlayer"
+              },
+              {
+                "kind": "account",
+                "path": "arena_player.player",
+                "account": "ArenaPlayer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rent_recipient",
+          "writable": true
+        },
+        {
+          "name": "caller",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "commit_run",
+      "discriminator": [
+        56,
+        156,
+        109,
+        85,
+        156,
+        162,
+        63,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "consume_arena_run",
+      "discriminator": [
+        74,
+        233,
+        161,
+        108,
+        181,
+        27,
+        197,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "active_run.owner",
+                "account": "ActiveRun"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily.day_id",
+                "account": "ArenaDaily"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_player",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "active_run.daily_challenge",
+                "account": "ActiveRun"
+              },
+              {
+                "kind": "account",
+                "path": "active_run.owner",
+                "account": "ActiveRun"
+              }
+            ]
+          }
+        },
+        {
+          "name": "active_run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  117,
+                  110
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  118,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "active_run.owner",
+                "account": "ActiveRun"
+              },
+              {
+                "kind": "account",
+                "path": "active_run.run_id",
+                "account": "ActiveRun"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rent_recipient",
+          "writable": true
+        },
+        {
+          "name": "score_board",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "active_run.daily_challenge",
+                "account": "ActiveRun"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "theme_board",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "active_run.daily_challenge",
+                "account": "ActiveRun"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  104,
+                  101,
+                  109,
+                  101
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_active_run",
+      "discriminator": [
+        219,
+        238,
+        221,
+        207,
+        119,
+        217,
+        2,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        },
+        {
+          "name": "buffer_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                203,
+                108,
+                95,
+                118,
+                32,
+                203,
+                152,
+                6,
+                135,
+                177,
+                122,
+                94,
+                45,
+                116,
+                169,
+                251,
+                83,
+                205,
+                9,
+                201,
+                91,
+                134,
+                2,
+                93,
+                242,
+                18,
+                114,
+                193,
+                105,
+                60,
+                176,
+                63
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "pda",
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "Eh5cGw4oLBvegnvnitqZpqdyNBzLkzbQGBKDb7MadPZx"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit_arena_daily",
+      "discriminator": [
+        90,
+        108,
+        3,
+        251,
+        15,
+        171,
+        133,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily.day_id",
+                "account": "ArenaDaily"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "enter_arena",
+      "discriminator": [
+        237,
+        44,
+        241,
+        163,
+        152,
+        39,
+        13,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "current_daily",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "current_daily.day_id",
+                "account": "ArenaDaily"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "current_daily"
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "score_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "current_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "theme_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "current_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  104,
+                  101,
+                  109,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "cadence_funding",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  100,
+                  101,
+                  110,
+                  99,
+                  101,
+                  95,
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "credit_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  114,
+                  101,
+                  100,
+                  105,
+                  116,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "active_run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  117,
+                  110
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  118,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              },
+              {
+                "kind": "arg",
+                "path": "run_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner_authority",
+          "writable": true
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "run_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalize_arena_daily",
+      "discriminator": [
+        97,
+        122,
+        29,
+        186,
+        227,
+        13,
+        141,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "docs": [
+            "after finalizing. Read in the handler."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "day_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "following_daily",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "following_day"
+              }
+            ]
+          }
+        },
+        {
+          "name": "score_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "theme_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  104,
+                  101,
+                  109,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "cadence_funding",
+          "docs": [
+            "finalized boards no longer need."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  100,
+                  101,
+                  110,
+                  99,
+                  101,
+                  95,
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "day_id",
+          "type": "u32"
+        },
+        {
+          "name": "following_day",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "finish_run",
+      "discriminator": [
+        125,
+        146,
+        243,
+        213,
+        56,
+        220,
+        214,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": {
+            "defined": {
+              "name": "RunFinishReason"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fulfill_row_vrf",
+      "discriminator": [
+        191,
+        157,
+        173,
+        3,
+        242,
+        20,
+        212,
+        83
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true
+        },
+        {
+          "name": "active_run",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "expected_request_counter",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "initialize_player",
+      "discriminator": [
+        79,
+        249,
+        88,
+        177,
+        220,
+        62,
+        56,
+        128
+      ],
+      "accounts": [
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_protocol",
+      "discriminator": [
+        188,
+        233,
+        252,
+        106,
+        134,
+        146,
+        202,
+        91
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "credit_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  114,
+                  101,
+                  100,
+                  105,
+                  116,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "team_destination"
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Governance authority chosen by the upgrade authority; pays both rents."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "upgrade_authority",
+          "docs": [
+            "Only the program's upgrade authority may bootstrap its protocol."
+          ],
+          "signer": true
+        },
+        {
+          "name": "program",
+          "address": "Eh5cGw4oLBvegnvnitqZpqdyNBzLkzbQGBKDb7MadPZx"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "InitializeProtocolArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "play_move",
+      "discriminator": [
+        238,
+        70,
+        57,
+        142,
+        51,
+        180,
+        219,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true,
+          "address": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_action",
+          "type": "u32"
+        },
+        {
+          "name": "expected_move",
+          "type": "u16"
+        },
+        {
+          "name": "row",
+          "type": "u8"
+        },
+        {
+          "name": "start",
+          "type": "u8"
+        },
+        {
+          "name": "destination",
+          "type": "u8"
+        },
+        {
+          "name": "client_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "prepare_arena_daily",
+      "discriminator": [
+        124,
+        44,
+        107,
+        255,
+        253,
+        131,
+        119,
+        19
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena_daily",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  100,
+                  97,
+                  105,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "day_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "score_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "theme_board",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena_daily"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  104,
+                  101,
+                  109,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "cadence_funding",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  100,
+                  101,
+                  110,
+                  99,
+                  101,
+                  95,
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "day_id",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "purchase_kredits",
+      "discriminator": [
+        207,
+        40,
+        23,
+        70,
+        212,
+        4,
+        253,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "credit_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  114,
+                  101,
+                  100,
+                  105,
+                  116,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "team_destination",
+          "writable": true
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "kredit_count",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "record_campaign_stars",
+      "discriminator": [
+        110,
+        150,
+        128,
+        15,
+        241,
+        145,
+        200,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "stars",
+          "type": {
+            "array": [
+              "u8",
+              25
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_reroll",
+      "discriminator": [
+        143,
+        43,
+        219,
+        79,
+        85,
+        112,
+        137,
+        252
+      ],
+      "accounts": [
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true,
+          "address": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_action",
+          "type": "u32"
+        },
+        {
+          "name": "client_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_vrf",
+      "discriminator": [
+        5,
+        87,
+        79,
+        152,
+        164,
+        176,
+        190,
+        226
+      ],
+      "accounts": [
+        {
+          "name": "active_run",
+          "writable": true
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true,
+          "address": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "client_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_arena_suspension",
+      "discriminator": [
+        63,
+        137,
+        66,
+        46,
+        61,
+        168,
+        231,
+        58
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "suspended_until_day",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "set_featured_emblem",
+      "discriminator": [
+        244,
+        224,
+        61,
+        60,
+        103,
+        62,
+        90,
+        65
+      ],
+      "accounts": [
+        {
+          "name": "player_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_authority"
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "actor",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "emblem_id",
+          "type": "u8"
+        },
+        {
+          "name": "frame_tier",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "set_protocol_pause",
+      "discriminator": [
+        19,
+        235,
+        135,
+        250,
+        184,
+        114,
+        209,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ActiveRun",
+      "discriminator": [
+        18,
+        213,
+        113,
+        41,
+        44,
+        1,
+        247,
+        233
+      ]
+    },
+    {
+      "name": "ArenaBoard",
+      "discriminator": [
+        28,
+        3,
+        209,
+        26,
+        146,
+        215,
+        216,
+        105
+      ]
+    },
+    {
+      "name": "ArenaDaily",
+      "discriminator": [
+        228,
+        157,
+        121,
+        82,
+        246,
+        25,
+        89,
+        216
+      ]
+    },
+    {
+      "name": "ArenaPlayer",
+      "discriminator": [
+        234,
+        4,
+        116,
+        159,
+        57,
+        241,
+        251,
+        233
+      ]
+    },
+    {
+      "name": "CreditVault",
+      "discriminator": [
+        143,
+        180,
+        135,
+        248,
+        84,
+        85,
+        183,
+        70
+      ]
+    },
+    {
+      "name": "PlayerState",
+      "discriminator": [
+        56,
+        3,
+        60,
+        86,
+        174,
+        16,
+        244,
+        195
+      ]
+    },
+    {
+      "name": "ProtocolConfig",
+      "discriminator": [
+        207,
+        91,
+        250,
+        28,
+        152,
+        179,
+        215,
+        209
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "DailyFinalized",
+      "discriminator": [
+        137,
+        20,
+        11,
+        151,
+        190,
+        138,
+        60,
+        80
+      ]
+    },
+    {
+      "name": "RunScored",
+      "discriminator": [
+        182,
+        97,
+        5,
+        51,
+        139,
+        99,
+        63,
+        253
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "GameOver",
+      "msg": "The run is already terminal"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidMove",
+      "msg": "The move coordinates are invalid"
+    },
+    {
+      "code": 6002,
+      "name": "Unauthorized",
+      "msg": "Only the configured authority may perform this action"
+    },
+    {
+      "code": 6003,
+      "name": "InsufficientFunds",
+      "msg": "The source account has insufficient funds"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidState",
+      "msg": "The account is in an invalid state for this instruction"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidOwner",
+      "msg": "The account owner or relationship is invalid"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidMoveOrder",
+      "msg": "The expected move or action counter does not match"
+    },
+    {
+      "code": 6007,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6008,
+      "name": "ProtocolPaused",
+      "msg": "Protocol is paused"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidVersion",
+      "msg": "Unsupported account version"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidRunId",
+      "msg": "Invalid run id"
+    },
+    {
+      "code": 6011,
+      "name": "ActiveRunExists",
+      "msg": "Finish or abandon the active run before starting another"
+    },
+    {
+      "code": 6012,
+      "name": "VrfRequestPending",
+      "msg": "A VRF request is already pending"
+    },
+    {
+      "code": 6013,
+      "name": "VrfRequestMismatch",
+      "msg": "The VRF callback does not match the pending request"
+    },
+    {
+      "code": 6014,
+      "name": "NoPrize",
+      "msg": "The player has no Daily prize"
+    },
+    {
+      "code": 6015,
+      "name": "BoardIncomplete",
+      "msg": "The Daily is not finalized, so its boards are not sealed"
+    },
+    {
+      "code": 6016,
+      "name": "AccountingInvariant",
+      "msg": "The financial accounting invariant does not balance"
+    },
+    {
+      "code": 6017,
+      "name": "InsufficientKredits",
+      "msg": "The player does not have a Kredit available"
+    },
+    {
+      "code": 6018,
+      "name": "DailyNotScheduled",
+      "msg": "No paid Daily is scheduled for this day"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidSession",
+      "msg": "The scoped player session is invalid"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidEmblem",
+      "msg": "The featured emblem is invalid or not unlocked"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidPeriod",
+      "msg": "The provided period is not the canonical current or successor period"
+    },
+    {
+      "code": 6022,
+      "name": "DailyFull",
+      "msg": "This Daily has admitted every player it can size a board for"
+    }
+  ],
+  "types": [
+    {
+      "name": "ActiveRun",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_payer",
+            "docs": [
+              "Original signer that funded this account and receives its rent back."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "daily_challenge",
+            "type": "pubkey"
+          },
+          {
+            "name": "run_id",
+            "type": "u64"
+          },
+          {
+            "name": "lifecycle",
+            "type": {
+              "defined": {
+                "name": "RunLifecycle"
+              }
+            }
+          },
+          {
+            "name": "finish_reason",
+            "docs": [
+              "Explicit caller-selected terminal resolution. Automatic completion or",
+              "exhaustion keeps this empty."
+            ],
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "RunFinishReason"
+                }
+              }
+            }
+          },
+          {
+            "name": "rules_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "deadline_at",
+            "docs": [
+              "Ranked actions and VRF callbacks are rejected at this immutable cutoff."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "map_id",
+            "type": "u8"
+          },
+          {
+            "name": "rules",
+            "type": {
+              "defined": {
+                "name": "RealmRuleSnapshot"
+              }
+            }
+          },
+          {
+            "name": "grid",
+            "type": {
+              "array": [
+                "u8",
+                80
+              ]
+            }
+          },
+          {
+            "name": "next_row",
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          },
+          {
+            "name": "has_next_row",
+            "type": "bool"
+          },
+          {
+            "name": "score",
+            "type": "u32"
+          },
+          {
+            "name": "daily_score",
+            "docs": [
+              "Arena leaderboard score: pressure-scaled triangular action points."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "objective_total",
+            "docs": [
+              "Uncapped shared-kind increments attributable only to the Daily theme."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pressure_score",
+            "type": "u32"
+          },
+          {
+            "name": "daily_theme",
+            "type": {
+              "defined": {
+                "name": "DailyThemeSnapshot"
+              }
+            }
+          },
+          {
+            "name": "action_counter",
+            "type": "u32"
+          },
+          {
+            "name": "moves",
+            "type": "u16"
+          },
+          {
+            "name": "combo_counter",
+            "docs": [
+              "Saturating count of player moves that cleared at least two lines."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "max_combo",
+            "type": "u8"
+          },
+          {
+            "name": "streak",
+            "docs": [
+              "Consecutive player moves that each clear at least one line."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "charges_earned",
+            "docs": [
+              "Guardian trigger events produced across the run, before inventory caps."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "level_lines_cleared",
+            "type": "u16"
+          },
+          {
+            "name": "bonus_charges",
+            "type": "u8"
+          },
+          {
+            "name": "reroll_charges",
+            "docs": [
+              "Held preview replacements; every run starts with one."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "vrf_request_counter",
+            "docs": [
+              "VRF requests issued for this run so far; the next request takes this number."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "pending_vrf_counter",
+            "type": "u32"
+          },
+          {
+            "name": "replay_hash",
+            "docs": [
+              "Domain-separated rolling commitment over rules, VRF rows, and actions."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "finished_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArenaBoard",
+      "docs": [
+        "One board of a Daily. While the Daily runs, the account is this header",
+        "followed by the retained rows, best first; only consuming a run writes",
+        "them. Finalization fills the payout fields, keeps the paying rows and",
+        "appends one claim bit per row. A board is sealed exactly when its Daily is",
+        "finalized, so it carries no clock of its own."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "arena_daily",
+            "type": "pubkey"
+          },
+          {
+            "name": "day_id",
+            "type": "u32"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "DailyBoardKind"
+              }
+            }
+          },
+          {
+            "name": "qualified_count",
+            "type": "u32"
+          },
+          {
+            "name": "width_count",
+            "type": "u32"
+          },
+          {
+            "name": "payout_count",
+            "type": "u32"
+          },
+          {
+            "name": "denominator",
+            "type": "u128"
+          },
+          {
+            "name": "pool_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "paid_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "rollover_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "capacity_limited",
+            "type": "bool"
+          },
+          {
+            "name": "claimed_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "claimed_count",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArenaBoardEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "score",
+            "type": "u32"
+          },
+          {
+            "name": "objective_total",
+            "type": "u64"
+          },
+          {
+            "name": "finalized_at",
+            "type": "i64"
+          },
+          {
+            "name": "replay_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArenaDaily",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "day_id",
+            "type": "u32"
+          },
+          {
+            "name": "predecessor_day",
+            "docs": [
+              "The Daily prepared before this one. Its entries' prize share and its",
+              "rollover reach this Daily only from that day, when it finalizes."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "predecessor_rollover_applied",
+            "type": "bool"
+          },
+          {
+            "name": "rules_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "finalized_at",
+            "type": "i64"
+          },
+          {
+            "name": "ledger",
+            "type": {
+              "defined": {
+                "name": "PoolLedger"
+              }
+            }
+          },
+          {
+            "name": "entries_paid",
+            "type": "u64"
+          },
+          {
+            "name": "entries_scored",
+            "type": "u64"
+          },
+          {
+            "name": "entries_expired",
+            "type": "u64"
+          },
+          {
+            "name": "unique_players",
+            "type": "u32"
+          },
+          {
+            "name": "score_qualified_players",
+            "type": "u32"
+          },
+          {
+            "name": "theme_qualified_players",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArenaPlayer",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "challenge",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_payer",
+            "docs": [
+              "Original signer that funded this account and receives its rent back."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "paid_entries",
+            "type": "u32"
+          },
+          {
+            "name": "resolved_entries",
+            "type": "u32"
+          },
+          {
+            "name": "active_paid_run_id",
+            "type": "u64"
+          },
+          {
+            "name": "score_best",
+            "type": {
+              "defined": {
+                "name": "BestRun"
+              }
+            }
+          },
+          {
+            "name": "theme_best",
+            "type": {
+              "defined": {
+                "name": "BestRun"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BestRun",
+      "docs": [
+        "A wallet's best result on one board of one Daily. The wallet is the",
+        "daily player account's own `player`, so it is not repeated here."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "score",
+            "type": "u32"
+          },
+          {
+            "name": "objective_total",
+            "type": "u64"
+          },
+          {
+            "name": "finalized_at",
+            "type": "i64"
+          },
+          {
+            "name": "replay_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CompetitionRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "best_prize_rank",
+            "docs": [
+              "Zero means no payout-bearing Daily rank."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "wins",
+            "type": "u32"
+          },
+          {
+            "name": "rewards_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreditVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "available_prize_lamports",
+            "docs": [
+              "Prize deposits not yet routed to a Daily by spent Kredits."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DailyBoardKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Score"
+          },
+          {
+            "name": "Theme"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DailyFinalized",
+      "docs": [
+        "Logged when a Daily really finalizes: not when a finalization finds it done",
+        "already, and not when one yields for lack of compute. The public read model",
+        "records a finalization only from this."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "day_id",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DailyThemeSnapshot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "value",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GuardianSnapshot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bonus",
+            "type": "u8"
+          },
+          {
+            "name": "trigger",
+            "type": "u8"
+          },
+          {
+            "name": "threshold",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeProtocolArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "team_destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "replay_domain",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlayerState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "next_run_id",
+            "type": "u64"
+          },
+          {
+            "name": "active_run_id",
+            "docs": [
+              "Zero when the Arcade slot is idle."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "active_run_daily",
+            "docs": [
+              "Base-layer reservation remains authoritative while the run PDA is",
+              "delegated to an ephemeral rollup."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "active_run_deadline_at",
+            "type": "i64"
+          },
+          {
+            "name": "orphan_run_id",
+            "docs": [
+              "A deterministically expired run remains reserved until its delayed ER",
+              "copy is committed and the orphan account is closed."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "campaign_stars",
+            "docs": [
+              "Two bits per level for exactly ten zones of ten levels. Campaign stars",
+              "are the sole progression source; all unlocks and badges are derived."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                25
+              ]
+            }
+          },
+          {
+            "name": "featured_emblem",
+            "docs": [
+              "Zero selects the strongest currently unlocked emblem automatically."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "score_record",
+            "docs": [
+              "The two Daily boards keep separate records. They rank the same runs by",
+              "different metrics, so one aggregate cannot say whether a player wins by",
+              "total performance or by playing the day's theme — which is the whole",
+              "reason the pot splits in two."
+            ],
+            "type": {
+              "defined": {
+                "name": "CompetitionRecord"
+              }
+            }
+          },
+          {
+            "name": "theme_record",
+            "type": {
+              "defined": {
+                "name": "CompetitionRecord"
+              }
+            }
+          },
+          {
+            "name": "kredit_balance",
+            "docs": [
+              "One-way prepaid entries owned by this wallet identity."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "ladder_points",
+            "docs": [
+              "Monotonic, non-monetary points accumulated by qualification and claims."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "highest_ladder_tier",
+            "docs": [
+              "Highest ladder tier ever reached; it never decreases, even through a reset."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "featured_frame_tier",
+            "docs": [
+              "Ladder border the player has chosen to wear. Any tier they have ever",
+              "reached stays available: a rank is earned once, and a border the player",
+              "liked should not be taken back by a later reset."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "best_daily_score",
+            "docs": [
+              "Best `daily_score` ever recorded on a scored arcade run. A board keeps",
+              "only payout-bearing rows and its accounts are recycled, so a personal",
+              "best has nowhere else to survive."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "last_entry_day_id",
+            "docs": [
+              "Day identifier of the most recent paid entry, which the streak below",
+              "is measured against."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "entry_streak_days",
+            "docs": [
+              "Consecutive days carrying at least one paid entry."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolLedger",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "seeded_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "entry_lamports",
+            "docs": [
+              "The prize share of the entries of the Daily before this one."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "rollover_in_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "payout_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "rollover_out_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "next_pot_lamports",
+            "docs": [
+              "The prize share of this Daily's own entries. It waits here, outside",
+              "this Daily's pot, and moves to the next Daily at finalization."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolConfig",
+      "docs": [
+        "Run identifiers are per-player and begin at one on every fresh deployment."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "team_destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "replay_domain",
+            "docs": [
+              "Chain/deployment-specific replay domain used by canonical replay v2."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "suspended_until_day",
+            "docs": [
+              "Days below this absolute identifier are suspended; zero disables it."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "launch_day_id",
+            "type": "u32"
+          },
+          {
+            "name": "last_prepared_day",
+            "docs": [
+              "Highest prepared Daily; the next prepared Daily names it as predecessor."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "last_daily_id",
+            "docs": [
+              "Last finalized Daily committed by the permanent result root."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "daily_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RealmRuleSnapshot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "guardian",
+            "type": {
+              "defined": {
+                "name": "GuardianSnapshot"
+              }
+            }
+          },
+          {
+            "name": "starting_rows",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RunFinishReason",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Abandon"
+          },
+          {
+            "name": "Deadline"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RunLifecycle",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Prepared"
+          },
+          {
+            "name": "Delegated"
+          },
+          {
+            "name": "AwaitingVrf"
+          },
+          {
+            "name": "Playing"
+          },
+          {
+            "name": "Finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RunScored",
+      "docs": [
+        "Logged when a scored run is consumed. A finalized board keeps only its",
+        "paying rows and daily player accounts close, so this is the public record",
+        "of every result, including the ranks below the paying rows. It grants",
+        "nothing: boards and claims never read it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "day_id",
+            "type": "u32"
+          },
+          {
+            "name": "run_id",
+            "type": "u64"
+          },
+          {
+            "name": "row",
+            "type": {
+              "defined": {
+                "name": "ArenaBoardEntry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SessionTokenV2",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "target_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "valid_until",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}
