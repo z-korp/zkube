@@ -27,6 +27,29 @@
   ],
   "androidIdentities": [
     {
+      "name": "money",
+      "package": "com.zkorp.zkube",
+      "format": "apk",
+      "abis": [
+        "arm64-v8a"
+      ],
+      "locks": "NativeAndroid/unity-locks",
+      "productName": "zKube: Arena",
+      "brand": "assets/brand/arena",
+      "currencyMark": "assets/brand/solana",
+      "excludedAssemblies": [
+        "ZKube.Store"
+      ],
+      "network": {
+        "baseUri": "https://rpc.magicblock.app/devnet",
+        "secondBaseUri": "https://api.devnet.solana.com",
+        "routerUri": "https://devnet-router.magicblock.app/",
+        "expectedGenesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+        "standingsUri": "https://zkube-arena.jean-christophe-mehr.workers.dev",
+        "nameUri": ""
+      }
+    },
+    {
       "name": "store",
       "package": "com.zkorp.zkube.store",
       "format": "aab",

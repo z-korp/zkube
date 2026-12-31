@@ -4,10 +4,10 @@
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "pnpm --filter @zkube/web sync && vitest run",
-    "schema": "tsx contracts/check-schema.ts",
-    "format": "prettier --write 'apps/web/**/*.{mjs,ts,css,html}' 'packages/**/*.ts' contracts/check-schema.ts",
+    "typecheck": "tsc --noEmit && pnpm --filter @zkube/solana typecheck",
+    "test": "pnpm --filter @zkube/web sync && pnpm --filter @zkube/solana build:test && vitest run",
+    "schema": "tsx chains/athanor/check-schema.ts",
+    "format": "prettier --write 'apps/web/{src,scripts}/**/*.{mjs,ts,css}' 'apps/web/*.{mjs,ts,html}' 'packages/**/*.ts' 'chains/athanor/**/*.ts' 'chains/solana/{services/src,services/tests,shared,tools}/**/*.{ts,mjs}' '!**/*.generated.ts' '!**/idl/solana.ts' 'chains/solana/*.{js,ts}' knip.json tsconfig.json",
     "knip": "knip"
   },
   "devDependencies": {

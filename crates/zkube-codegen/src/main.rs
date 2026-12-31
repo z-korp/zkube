@@ -14,7 +14,10 @@ use std::{fmt::Write as _, fs, path::PathBuf, process::ExitCode};
 use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
 use zkube_core::{
-    Bonus, Constraint, ConstraintKind, Guardian, RunRules,
+    ARENA_ENTRY_LAMPORTS, Bonus, CAMPAIGN_TARGET_LADDER, Constraint, ConstraintKind,
+    DAILY_MAX_MOVES, DAILY_PAIR_COUNT, DAILY_REWARD_CLAIM_WINDOW_SECONDS, ENTRY_DAILY_LAMPORTS,
+    ENTRY_OPERATOR_LAMPORTS, Guardian, PLAYER_STATE_ACCOUNT_VERSION, PRESSURE_STEP,
+    PROTOCOL_ACCOUNT_VERSION, RunRules, SECONDS_PER_DAY, SOL_PAYOUT_UNIT_LAMPORTS,
 };
 
 const FIXTURE: &str = "fixtures/campaign-catalog.json";
@@ -112,6 +115,10 @@ fn run(cli: &Cli) -> Result<String, String> {
         (
             "crates/zkube-core/src/tier_weights.generated.rs",
             render_tier_weights_rust(&catalog),
+        ),
+        (
+            "chains/solana/services/src/protocolVersions.generated.ts",
+            render_protocol_constants(&catalog),
         ),
     ]);
     for (relative, content) in outputs {
@@ -313,10 +320,88 @@ fn render_tier_weights_rust(catalog: &CampaignCatalog) -> String {
     rendered
 }
 
+fn render_protocol_constants(catalog: &CampaignCatalog) -> String {
+    let catalog_version = zkube_core::CATALOG_VERSION;
+    let board_capacity = zkube_program::state::ARENA_BOARD_CAPACITY;
+    let entry_size = <zkube_program::state::ArenaBoardEntry as anchor_lang::Space>::INIT_SPACE;
+    let max_board_rent = zkube_program::state::maximum_board_rent_lamports();
+    let cadence_two_days = 2
+        * (max_board_rent
+            + anchor_lang::prelude::Rent::default().minimum_balance(
+                8 + <zkube_program::state::ArenaDaily as anchor_lang::Space>::INIT_SPACE,
+            ));
+    let close_offset = zkube_core::DAILY_RUN_CLOSE_OFFSET;
+    let recovery_seconds = zkube_core::RUN_RECOVERY_SECONDS;
+    let tier_block_weights = &catalog.difficulty_weights;
+    let rent_rate = zkube_program::state::CLUSTER_RENT_LAMPORTS_PER_BYTE;
+    let first_entry = zkube_program::state::FirstEntryAccounts::sizes();
+    let (player_space, run_space, buffer_space, record_space, metadata_space) = (
+        first_entry.arena_player,
+        first_entry.active_run,
+        first_entry.delegation_buffer,
+        first_entry.delegation_record,
+        first_entry.delegation_metadata,
+    );
+    let player_rent = first_entry.arena_player_rent();
+    let run_rent = first_entry.active_run_rent();
+    let delegation_funding = first_entry.delegation_funding();
+    let session_fee = zkube_program::state::DELEGATION_SESSION_FEE_LAMPORTS;
+    format!(
+        "\
+         export const PROTOCOL_ACCOUNT_VERSION = {PROTOCOL_ACCOUNT_VERSION} as const;\n\
+         export const PLAYER_STATE_ACCOUNT_VERSION = {PLAYER_STATE_ACCOUNT_VERSION} as const;\n\
+         export const ARENA_BOARD_CAPACITY = {board_capacity} as const;\n\
+         export const ARENA_BOARD_ENTRY_SIZE = {entry_size} as const;\n\
+         export const MAX_BOARD_RENT_LAMPORTS = {max_board_rent} as const;\n\
+         export const CADENCE_FUNDING_TWO_DAY_LAMPORTS = {cadence_two_days} as const;\n\
+         export const DAILY_RUN_CLOSE_OFFSET = {close_offset} as const;\n\
+         export const RUN_RECOVERY_SECONDS = {recovery_seconds} as const;\n\
+         export const CLUSTER_RENT_LAMPORTS_PER_BYTE = {rent_rate} as const;\n\
+         export const FIRST_ENTRY_ACCOUNT_SPACES = {{ arenaPlayer: {player_space}, activeRun: {run_space}, \
+         delegationBuffer: {buffer_space}, delegationRecord: {record_space}, delegationMetadata: {metadata_space} }} as const;\n\
+         export const ARENA_PLAYER_RENT_LAMPORTS = {player_rent} as const;\n\
+         export const ACTIVE_RUN_RENT_LAMPORTS = {run_rent} as const;\n\
+         export const DELEGATION_FUNDING_LAMPORTS = {delegation_funding} as const;\n\
+         export const DELEGATION_SESSION_FEE_LAMPORTS = {session_fee} as const;\n\
+         export const ARENA_ENTRY_LAMPORTS = {ARENA_ENTRY_LAMPORTS}n;\n\
+         export const ENTRY_DAILY_LAMPORTS = {ENTRY_DAILY_LAMPORTS}n;\n\
+         export const ENTRY_OPERATOR_LAMPORTS = {ENTRY_OPERATOR_LAMPORTS}n;\n\
+         export const SOL_PAYOUT_UNIT_LAMPORTS = {SOL_PAYOUT_UNIT_LAMPORTS}n;\n\
+         export const SECONDS_PER_DAY = {SECONDS_PER_DAY} as const;\n\
+         export const DAILY_REWARD_CLAIM_WINDOW_SECONDS = {DAILY_REWARD_CLAIM_WINDOW_SECONDS} as const;\n\
+         export const DAILY_PAIR_COUNT = {DAILY_PAIR_COUNT} as const;\n\
+         export const DAILY_MAX_MOVES = {DAILY_MAX_MOVES} as const;\n\
+         export const PRESSURE_STEP = {PRESSURE_STEP} as const;\n\
+         export const CATALOG_VERSION = {catalog_version} as const;\n\
+         export const CAMPAIGN_TARGET_LADDER = {CAMPAIGN_TARGET_LADDER:?} as const;\n\
+         export const TIER_BLOCK_WEIGHTS = {tier_block_weights:?} as const;\n"
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    #[test]
+    fn committed_catalog_validates_and_emits_protocol_constants() {
+        let source = include_str!("../../../fixtures/campaign-catalog.json");
+        let catalog: CampaignCatalog = serde_json::from_str(source).unwrap();
+        validate_catalog(&catalog).unwrap();
+        let versions = render_protocol_constants(&catalog);
+        assert!(versions.contains(&format!(
+            "PROTOCOL_ACCOUNT_VERSION = {}",
+            zkube_core::PROTOCOL_ACCOUNT_VERSION
+        )));
+        assert!(versions.contains("PLAYER_STATE_ACCOUNT_VERSION = 4"));
+        assert!(versions.contains(&format!(
+            "CATALOG_VERSION = {}",
+            zkube_core::CATALOG_VERSION
+        )));
+        assert!(versions.contains("ARENA_ENTRY_LAMPORTS = 10000000n"));
+        assert!(versions.contains("ENTRY_DAILY_LAMPORTS = 9000000n"));
+        assert!(versions.contains("PRESSURE_STEP = 15"));
+        assert!(versions.contains("TIER_BLOCK_WEIGHTS = [[25, 30, 25, 15, 5]"));
+    }
 
     #[test]
     fn a_catalogue_with_other_earn_rules_than_the_core_is_noticed() {

@@ -4,6 +4,7 @@
     "Unity.TextMeshPro",
     "Unity.ugui",
     "ZKube.Core",
+    "ZKube.Money",
     "ZKube.Presentation",
     "ZKube.Store"
   ],

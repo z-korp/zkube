@@ -214,6 +214,7 @@ namespace ZKube.Core.Generated
         public const string MapNodeDone3 = "map-node-done-3";
         public const string MapNodeGuardian = "map-node-guardian";
         public const string WordmarkRealms = "wordmark-realms";
+        public const string WordmarkArena = "wordmark-arena";
         public const int BlockWidths = 4;
         public static string Block(int width) => "block-" + width;
         public static string OnLit(string icon) => icon + "-selected";

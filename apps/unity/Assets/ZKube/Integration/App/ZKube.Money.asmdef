@@ -1,0 +1,15 @@
+{
+  "name": "ZKube.Money",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "ZKube.Chain",
+    "ZKube.Core",
+    "ZKube.Local",
+    "ZKube.Presentation"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "!ZKUBE_STORE"
+  ]
+}

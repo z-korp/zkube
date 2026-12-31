@@ -215,7 +215,7 @@ pub const REALM_NODE_SLOTS: [&str; 7] = [
     "map-node-guardian",
 ];
 
-pub const REALM_WORDMARK_SLOTS: [&str; 1] = ["wordmark-realms"];
+pub const REALM_WORDMARK_SLOTS: [&str; 2] = ["wordmark-realms", "wordmark-arena"];
 
 pub fn realm_slots() -> Vec<String> {
     let mut slots: Vec<String> = ["background", "map", "mote"]

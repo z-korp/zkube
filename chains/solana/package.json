@@ -1,0 +1,39 @@
+{
+  "name": "@zkube/solana",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc && node tools/build-node.mjs && node tools/build-worker.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build:test && vitest run",
+    "lint": "eslint . --max-warnings 0",
+    "chain": "tsx tools/chain/cli.ts",
+    "core:wasm:sync": "node services/sync-zkube-core-wasm.mjs",
+    "core:wasm:check": "node services/sync-zkube-core-wasm.mjs --check",
+    "idl:sync": "node tools/chain/sync-anchor-idl.mjs",
+    "idl:check": "node tools/chain/sync-anchor-idl.mjs --check",
+    "build:test": "pnpm build && NO_DNA=1 cargo build-sbf --manifest-path programs/solana/Cargo.toml --sbf-out-dir target/deploy -- --locked"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.0.2",
+    "@solana/web3.js": "^1.98.0",
+    "bn.js": "5.2.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/bn.js": "5.2.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "0.28.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "miniflare": "4.20260730.0",
+    "tsx": "4.20.6",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.46.4",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ZKube.Chain.Tests",
+  "references": [
+    "Unity.Newtonsoft.Json",
+    "ZKube.Chain",
+    "ZKube.Core",
+    "ZKube.Local"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll",
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "!ZKUBE_STORE"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

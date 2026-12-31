@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "chains/solana/programs/*",
     "crates/zkube-core",
     "crates/zkube-core-host",
     "crates/zkube-core-ffi",

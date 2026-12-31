@@ -1,0 +1,29 @@
+{
+  "name": "ZKube.Money.PlayTests",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "ZKube.Chain",
+    "ZKube.Chain.Tests",
+    "ZKube.Core",
+    "ZKube.Local",
+    "ZKube.Money",
+    "ZKube.Money.Tests",
+    "ZKube.Presentation",
+    "ZKube.Presentation.Tests",
+    "ZKube.Store"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll",
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "!ZKUBE_STORE",
+    "UNITY_EDITOR"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

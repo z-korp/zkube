@@ -23,7 +23,6 @@ from build import identity, abis
 PROJECT = Path(__file__).resolve().parents[1]
 ANDROID = '{http://schemas.android.com/apk/res/android}'
 MONEY_ASSEMBLIES = tuple(identity(json.loads((PROJECT / 'toolchain.json').read_text()), 'store')['excludedAssemblies'])
-
 LAUNCH_WINDOW = 'com.zkorp.zkube.launch.LaunchWindow'
 MONEY_DEX = (b'Lcom/solana/', b'Lcom/solanamobile/', b'Lcom/zkorp/zkube/unitywallet/')
 
@@ -91,6 +90,16 @@ def common_metadata_check(data):
         raise RuntimeError("Player contains a test driver or retired diagnostic")
     if re.search(rb"ZKube\.[A-Za-z0-9_.]+\.(?:Tests|PlayTests)(?:\.dll)?\x00", data):
         raise RuntimeError("Player contains managed test assemblies")
+
+
+def money_metadata_check(data):
+    common_metadata_check(data)
+    for name in identity(json.loads((PROJECT / 'toolchain.json').read_text()), 'money')['excludedAssemblies']:
+        if name.encode() + b'\x00' in data or name.encode() + b'.dll\x00' in data:
+            raise RuntimeError('Money contains store assembly: ' + name)
+    for token in (b"StoreRunClient", b"StoreCampaignPolicy"):
+        if token + b"\x00" in data:
+            raise RuntimeError("Money player contains the store Daily client or policy")
 
 
 def display_name_check(badging, expected):
@@ -163,7 +172,9 @@ def payload(path, prefix, selected_abis, native_hashes, profile):
     with open_archive(path) as archive:
         names = archive.namelist()
         data = read_member(archive, prefix + 'assets/bin/Data/Managed/Metadata/global-metadata.dat')
-        metadata_check(data)
+        (metadata_check if profile['name'] == 'store' else money_metadata_check)(data)
+        if profile['name'] == 'money' and any(token in data for token in (b'Unity.Purchasing.dll\x00', b'UnityEngine.Purchasing\x00')):
+            raise RuntimeError('Money contains billing managed code')
         for name in names:
             if name.endswith(('PerformanceTestRunInfo.json', 'PerformanceTestRunSettings.json', '.aar')):
                 raise RuntimeError('Player includes test metadata or an unprocessed Android archive')
@@ -219,10 +230,50 @@ def manifest_check(root, profile, toolchain):
             if any(any(term in value.lower() for term in ('com.solana', 'unitywallet', 'solana-wallet', 'mobilewalletadapter'))
                    for value in node.attrib.values()):
                 raise RuntimeError('Store manifest contains a Solana/wallet component or intent')
+    else:
+        if 'com.android.vending.BILLING' in permissions:
+            raise RuntimeError('Money manifest contains billing permission')
+        wallet = [node for node in app.findall('activity')
+                  if node.get(ANDROID + 'name') == 'com.zkorp.zkube.unitywallet.WalletActivity']
+        if len(wallet) != 1 or wallet[0].get(ANDROID + 'exported') != 'false':
+            raise RuntimeError('Wallet trampoline must exist and be non-exported')
     return {'package': profile['package'], 'displayName': profile['productName'], 'versionCode': int(root.get(ANDROID + 'versionCode')),
             'versionName': root.get(ANDROID + 'versionName'), 'debuggable': False, 'allowBackup': False, 'unitySplashEnabled': False, 'permissions': permissions,
             'minimumApi': toolchain['androidMinimumApi'], 'targetApi': toolchain['androidApi']}
 
+
+
+def inspect_money(apk, android_tools):
+    toolchain = json.loads((Path(__file__).resolve().parents[1] / "toolchain.json").read_text())
+    profile = identity(toolchain, 'money')
+    manifest = manifest_check(apk_manifest(apk, android_tools), profile, toolchain)
+    badging = subprocess.check_output([str(android_tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
+    display_name = display_name_check(badging, profile['productName'])
+    java_home = android_tools.parents[2] / "OpenJDK"
+    java_env = dict(os.environ, JAVA_HOME=str(java_home),
+                    PATH=str(java_home / "bin") + os.pathsep + os.environ.get("PATH", ""))
+    certificates = subprocess.check_output([str(android_tools / "apksigner"), "verify", "--print-certs", str(apk)],
+                                           text=True, env=java_env)
+    certificate_hashes = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]+)$", certificates, re.M)
+    if not certificate_hashes:
+        raise RuntimeError("APK has no verified signing certificate")
+    profile_abis = {abi['name']: abi for abi in abis(toolchain, profile)}
+    hashes = native_hashes(android_tools.parents[2], profile_abis)
+    libraries = payload(apk, '', profile_abis, hashes, profile)
+    with open_archive(apk) as archive:
+        product_name_check(read_member(archive, 'assets/bin/Data/globalgamemanagers'), display_name)
+        launch_splash_check(archive, '', profile, toolchain)
+    subprocess.run([str(android_tools / "zipalign"), "-c", "-P", "16", "4", str(apk)], check=True)
+    report = {**manifest, "apk": apk.name, "sha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
+              "allowBackup": False, "walletActivityExported": False, "unitySplashEnabled": False,
+              "signingCertificateSha256": certificate_hashes,
+              "debugSigned": debug_certificate(certificates),
+              "releaseSigningAcceptance": "pending; local build signing only",
+              "rustSourceLibrarySha256": hashes["arm64-v8a"]["source"],
+              "rustStrippedLibrarySha256": hashes["arm64-v8a"]["stripped"],
+              "nativeLibraries": libraries, "zipAlignment": 16384,
+              "physicalDeviceExecution": "not assessed"}
+    return report
 
 
 def native_hashes(android, selected):
@@ -244,6 +295,13 @@ def inspect(artifact, android_tools, name, production_version_code=None):
     profile = identity(toolchain, name)
     if artifact.suffix != '.' + profile['format']:
         raise RuntimeError('Artifact suffix does not match its identity')
+    if name == 'money':
+        report = inspect_money(artifact, android_tools)
+        destination = artifact.with_suffix('.inspection.json')
+        report.update(identity=name, format='apk')
+        production_check(report, production_version_code)
+        destination.write_text(json.dumps(report, indent=2) + '\n')
+        return
     android = android_tools.parents[2]
     java = android / 'OpenJDK/bin/java'
     bundletool = android / 'Tools' / ('bundletool-all-' + toolchain['bundletool'] + '.jar')
@@ -256,8 +314,6 @@ def inspect(artifact, android_tools, name, production_version_code=None):
         subprocess.run(command + ['validate', '--bundle=' + str(artifact)], check=True)
         manifest_xml = subprocess.check_output(command + ['dump', 'manifest', '--bundle=' + str(artifact), '--module=base'], text=True)
         manifest = manifest_check(ET.fromstring(manifest_xml), profile, toolchain)
-
-
         verification = subprocess.run([str(android / 'OpenJDK/bin/jarsigner'), '-J-Duser.language=en',
                                        '-verify', '-strict', str(artifact)], capture_output=True, text=True)
         if verification.returncode not in (0, 4) or 'jar verified' not in verification.stdout.lower():
@@ -275,8 +331,6 @@ def inspect(artifact, android_tools, name, production_version_code=None):
         with open_archive(artifact) as archive:
             product_name_check(read_member(archive, 'base/assets/bin/Data/globalgamemanagers'), profile['productName'])
             launch_splash_check(archive, 'base/', profile, toolchain)
-
-
         keystore = temp / 'inspection.p12'
         subprocess.run([str(android / 'OpenJDK/bin/keytool'), '-genkeypair', '-keystore', str(keystore),
                         '-storetype', 'PKCS12', '-storepass', 'inspection-only', '-keypass', 'inspection-only',
@@ -329,7 +383,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('artifact', type=Path)
     parser.add_argument('android_build_tools', type=Path)
-    parser.add_argument('--identity', choices=['store'], required=True)
+    parser.add_argument('--identity', choices=['money', 'store'], required=True)
     parser.add_argument('--production-version-code', type=int)
     args = parser.parse_args()
     inspect(args.artifact.resolve(), args.android_build_tools.resolve(), args.identity, args.production_version_code)

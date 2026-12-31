@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["apps/web/src", "packages/**/*.ts", "contracts/check-schema.ts"]
+  "include": ["apps/web/src", "packages/**/*.ts", "chains/athanor/**/*.ts"]
 }

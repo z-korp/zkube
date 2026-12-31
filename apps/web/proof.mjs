@@ -309,7 +309,9 @@ async function exercise(page, name, width, height) {
   await page.click("#bonus");
   const toast = await page.locator("output").boundingBox();
   assert(toast.y + toast.height < box.y);
-  const x = box.x + 1.5 * cell,
+  const bottom = (await canvas.getAttribute("data-grid")).slice(0, 8);
+  assert.equal(bottom, "01000122");
+  const x = box.x + 0.5 * cell,
     y = box.y + 9.5 * cell;
   await page.mouse.move(x, y);
   await capture("wave-target");

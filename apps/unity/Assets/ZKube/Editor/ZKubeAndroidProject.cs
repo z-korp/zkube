@@ -12,6 +12,7 @@ namespace ZKube.Editor
 {
     internal sealed class ZKubeAndroidProject : IPostGenerateGradleAndroidProject
     {
+        [Serializable] private sealed class Dependencies { public string[] runtime; }
         public int callbackOrder => 100;
         public const string LaunchTheme = "ZKubeLaunchTheme";
         public const string LaunchWindowClass = "com.zkorp.zkube.launch.LaunchWindow";
@@ -22,6 +23,24 @@ namespace ZKube.Editor
             var identity = ZKubeBuild.Identity;
             var gradlePath = Path.Combine(path, "build.gradle");
             var gradle = File.ReadAllText(gradlePath);
+            const string include = "apply from: 'zkube-wallet.gradle'";
+            var walletGradle = Path.Combine(path, "zkube-wallet.gradle");
+            if (identity.name == "money")
+            {
+                var dependencies = JsonUtility.FromJson<Dependencies>(File.ReadAllText("NativeAndroid/dependencies.json"));
+                if (dependencies.runtime == null || dependencies.runtime.Length == 0 ||
+                    dependencies.runtime.Any(value => !Regex.IsMatch(value, @"^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$")))
+                    throw new BuildFailedException("Native Android runtime dependencies must use exact Maven coordinates");
+                File.WriteAllText(walletGradle, "dependencies {\n" +
+                    string.Join("\n", dependencies.runtime.Select(value => "    implementation '" + value + "'")) + "\n}\n");
+                if (!gradle.Contains(include)) File.AppendAllText(gradlePath, "\n" + include + "\n");
+            }
+            else
+            {
+                gradle = gradle.Replace(include, "");
+                File.WriteAllText(gradlePath, gradle);
+                if (File.Exists(walletGradle)) File.Delete(walletGradle);
+            }
             const string identityInclude = "apply from: 'zkube-identity.gradle'";
             var identityGradle = Path.Combine(path, "zkube-identity.gradle");
             var own = identity.dependencies ?? Array.Empty<string>();
