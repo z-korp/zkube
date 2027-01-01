@@ -1,6 +1,14 @@
 import type { connect } from "../core/chain";
 import type { Action, Board, Trace } from "../core/engine";
-import { abilityIcon, guardian, icon, effect, ui, reduced } from "./assets";
+import {
+  art,
+  abilityIcon,
+  guardian,
+  icon,
+  effect,
+  ui,
+  reduced,
+} from "./assets";
 type Play = {
   main: HTMLElement;
   realm: number;
@@ -56,7 +64,7 @@ export function gameplay({
   <div id="pet" style="--rail:${rail * 100}%"><img id="face" src="${image("idle")}"><img src="${image("paws")}"></div>
   <aside><div id="pressure"></div>${goals.map(({ image, text }, i) => `<button class="goal" aria-label="${text}" data-goal="${i}">${image}<b></b></button>`).join("")}
   ${daily ? `<div><img src="${icon("clock")}"><time></time></div>` : ""}</aside></header>
-  <div id="field"><div class="well"></div><span>${t("board.next_row")}</span><div class="tray"></div></div>
+  <div id="field"><div class="well"><i></i><img class="ledge" src="${art(realm, "ledge")}"></div><span>${t("board.next_row")}</span><div class="tray"></div></div>
   <footer>${tool("pause", t("pause.title"))}<div id="coach">${coach}</div>
   ${tool("bonus", t("bonus." + board.bonus + ".name"), ability)}${tool("reroll", t("board.reroll.confirm"))}</footer></section>
   <dialog><h1>${t("pause.title")}</h1>

@@ -121,6 +121,12 @@ async function start() {
     );
   }
   preferences();
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || reduced()) return;
+    const sky = get("sky");
+    sky.style.setProperty("--px", 6 - (12 * e.clientX) / innerWidth + "px");
+    sky.style.setProperty("--py", 6 - (12 * e.clientY) / innerHeight + "px");
+  });
   function show(tab: string, realm: number, content: string, song = "level") {
     cleanup();
     notice("");

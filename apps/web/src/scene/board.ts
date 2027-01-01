@@ -1,6 +1,4 @@
 import {
-  Mesh,
-  MeshBasicMaterial,
   PlaneGeometry,
   OrthographicCamera,
   Scene,
@@ -13,12 +11,8 @@ import { art, effect, reduced } from "../ui/assets";
 import type { Board, Trace } from "../core/engine";
 import type { Move } from "@zkube/bridge";
 
-type Block = {
-  row: number;
-  col: number;
-  width: number;
-  mesh: Mesh<PlaneGeometry, MeshBasicMaterial>;
-};
+import { runes, tile, type Tile as Block } from "./materials";
+import { sweep } from "./motion";
 type Drag = { block: Block; x: number; min: number; max: number };
 export async function createBoard(
   host: HTMLElement,
@@ -38,62 +32,123 @@ export async function createBoard(
     camera = new OrthographicCamera(-0.1, 8.1, 10.12, -1.56, 0.1, 30);
   camera.position.z = 10;
   const plane = new PlaneGeometry();
-  const materials = textures.map(
-    (map) => new MeshBasicMaterial({ map, transparent: true }),
-  );
-  const previews = materials.map((m) => {
-    const dim = m.clone();
-    dim.opacity = 0.68;
-    return dim;
-  });
+
+  const palette: Record<string, string> = await (
+    await fetch(art(realm, "tokens", "json"))
+  ).json();
+  host.parentElement!.style.setProperty("--key", palette["light-key"]);
+  host.parentElement!.style.setProperty("--glow", palette["light-glow"]);
+  const tiles = runes(scene, plane, textures, palette);
   const previewRow =
     camera.bottom + ((camera.right - camera.left) * 0.13) / 2 - 0.5;
-  const lit = materials.map((m) => {
-    const bright = m.clone();
-    bright.color.multiplyScalar(1.7);
-    return bright;
-  });
-  const ghost = new Mesh(plane, materials[0].clone());
-  ghost.material.opacity = 0.55;
-  ghost.visible = false;
-  scene.add(ghost);
+  const ghost = tile(0, 0, 1);
+  ghost.mesh.visible = false;
   let blocks: Block[] = [],
     board = initial,
     drag: Drag | undefined,
     busy = false,
     armed = false,
     closed = false;
-  const draw = () => renderer.render(scene, camera);
-  const fx = await effects(scene, plane, draw, realm);
+
+  const fx = await effects(scene, palette);
+  let frame = 0,
+    previous = 0,
+    seconds = 0,
+    hitStopTimer = 0,
+    nap = 0;
+  const jobs = new Set<(dt: number) => void>();
+  function draw() {
+    if (!closed && !frame) {
+      clearTimeout(nap);
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function tick(now: number) {
+    const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
+    previous = now;
+    const still = reduced();
+    const frozen = hitStopTimer > 0 && !still;
+    hitStopTimer = Math.max(0, hitStopTimer - dt);
+    if (!frozen) {
+      seconds += dt;
+      for (const job of jobs) job(dt);
+    }
+    const active = fx.tick(frozen ? 0 : still ? 10 : dt);
+    tiles.render(blocks, ghost, still ? -1 : seconds);
+    renderer.render(scene, camera);
+    canvas.dataset.calls = String(
+      Math.max(Number(canvas.dataset.calls ?? 0), renderer.info.render.calls),
+    );
+    frame = 0;
+    if (jobs.size || active || frozen || (!still && (drag || armed))) draw();
+    else if (!still && !busy) {
+      const phase = seconds % 5;
+      if (phase < 3.6) draw();
+      else
+        nap = window.setTimeout(
+          () => {
+            seconds += 5 - phase;
+            previous = performance.now();
+            draw();
+          },
+          (5 - phase) * 1000,
+        );
+    }
+  }
+  function tween(ms: number, step: (t: number) => void) {
+    if (closed) return Promise.resolve();
+    if (!ms || reduced()) {
+      step(1);
+      draw();
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      let elapsed = 0;
+      function run(dt: number) {
+        elapsed += dt * 1000;
+        const t = closed || reduced() ? 1 : Math.min(1, elapsed / ms);
+        if (!closed) step(t);
+        if (t === 1) {
+          jobs.delete(run);
+          resolve();
+        }
+      }
+      jobs.add(run);
+      draw();
+    });
+  }
   const resize = new ResizeObserver(() => {
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     draw();
   });
-  function add(cells: number[], base: number) {
+  function add(cells: number[], base: number, previous: Block[] = []) {
     for (let i = 0; i < cells.length;) {
       const width = cells[i];
       if (!width) {
         i++;
         continue;
       }
-      const mesh = new Mesh(
-        plane,
-        (base < 0 ? previews : materials)[width - 1],
-      );
+
       const row = base + Math.floor(i / 8),
         col = i % 8;
+      const b =
+        previous.find(
+          (b) => b.row === row && b.col === col && b.width === width,
+        ) ?? tile(row, col, width);
+      const { mesh } = b;
+      b.lift = b.highlight = b.flash = b.dissolve = b.threat = 0;
+      mesh.rotation.set(0, 0, 0);
       mesh.position.set(col + width / 2, row + 0.5, 1);
       mesh.scale.set(width - 0.06, 0.94, 1);
-      scene.add(mesh);
-      blocks.push({ mesh, row, col, width });
+      blocks.push(b);
       i += width;
     }
   }
   function reset() {
-    for (const b of blocks) scene.remove(b.mesh);
+    const previous = blocks;
     blocks = [];
-    add(board.grid, 0);
-    add(board.preview, previewRow);
+    add(board.grid, 0, previous);
+    add(board.preview, previewRow, previous);
     canvas.dataset.grid = board.grid.join("");
     draw();
   }
@@ -125,7 +180,7 @@ export async function createBoard(
           : board.bonus === 2
             ? b.width === target.width
             : b === target);
-      b.mesh.material = (selected ? lit : materials)[b.width - 1];
+      b.highlight = selected ? 1 : 0;
     }
     draw();
   }
@@ -145,10 +200,10 @@ export async function createBoard(
     while (min > 0 && !board.grid[row * 8 + min - 1]) min--;
     while (max + width < 8 && !board.grid[row * 8 + max + width]) max++;
     drag = { x, block, min, max };
-    block.mesh.material = lit[width - 1];
+    block.lift = 1;
     block.mesh.position.y += 0.08;
-    ghost.material.map = block.mesh.material.map;
-    ghost.scale.copy(block.mesh.scale);
+    ghost.width = width;
+    ghost.mesh.scale.copy(block.mesh.scale);
     draw();
   };
   canvas.onpointermove = (e) => {
@@ -170,15 +225,16 @@ export async function createBoard(
         .some(Boolean)
     )
       row--;
-    ghost.visible = col !== b.col;
-    ghost.position.set(col + b.width / 2, row + 0.5, 0.4);
+    ghost.mesh.visible = col !== b.col;
+    ghost.mesh.position.set(col + b.width / 2, row + 0.5, 0.4);
     draw();
   };
   function release(cancel = false) {
     if (!drag) return;
     const { block: b } = drag;
+    b.lift = 0;
     drag = undefined;
-    ghost.visible = false;
+    ghost.mesh.visible = false;
     const dest = Math.round(b.mesh.position.x - b.width / 2);
     if (cancel || dest === b.col) b.mesh.position.x = b.col + b.width / 2;
     b.mesh.position.y = b.row + 0.5;
@@ -204,25 +260,6 @@ export async function createBoard(
   canvas.onpointerleave = () => {
     if (armed && !busy) highlight();
   };
-  function tween(ms: number, step: (t: number) => void) {
-    if (!ms || reduced()) {
-      step(1);
-      return Promise.resolve();
-    }
-
-    return new Promise<void>((resolve) => {
-      const start = performance.now();
-      function tick(now: number) {
-        if (closed) return resolve();
-        const t = Math.min(1, Math.max(0, (now - start) / ms));
-        step(t);
-        draw();
-        if (t < 1) requestAnimationFrame(tick);
-        else resolve();
-      }
-      requestAnimationFrame(tick);
-    });
-  }
   async function move(group: Trace[]) {
     const starts = new Map<Block, Block["mesh"]["position"]>();
     for (const { p } of group) {
@@ -275,46 +312,32 @@ export async function createBoard(
     );
     effect(line ? "explode" : "bonus-activate");
     if (!removed.length) return;
-    const still = reduced();
-    if (!still) {
-      if (line) fx.clear(removed, clears);
-      else removed.forEach(fx.release);
+
+    const rows = line ? [...new Set(removed.map((b) => b.row))] : [];
+    if (!reduced()) {
+      hitStopTimer = clears >= 2 || rows.length > 1 ? 0.065 : 0.04;
+      for (const b of removed) b.flash = 0.8;
+      fx.clear(removed, Math.max(rows.length, clears), rows);
     }
-    for (const b of removed) {
-      b.mesh.material = b.mesh.material.clone();
-      if (line && !still) {
-        b.mesh.material.alphaMap = b.mesh.material.map;
-        b.mesh.material.map = null;
-      }
-    }
-    const duration = line ? 60 : 340;
+    const duration = 220 + 35 * Math.max(0, rows.length - 1);
     await tween(duration, (t) => {
       for (const b of removed) {
-        b.mesh.material.opacity = line
-          ? 1 - 0.8 * Math.max(0, (t - 0.4) / 0.6)
-          : 1 - t * t;
-        if (!line && !still)
-          b.mesh.scale.set(
-            (b.width - 0.06) * (1 - 0.16 * t * t),
-            0.94 * (1 - 0.16 * t * t),
-            1,
-          );
+        const progress = sweep(
+          (t * duration - 35 * Math.max(0, rows.indexOf(b.row))) / 220,
+        );
+        b.flash = 0.8 * (1 - progress);
+        b.dissolve = progress;
       }
     });
-    for (const b of removed) {
-      scene.remove(b.mesh);
-      b.mesh.material.dispose();
-    }
     blocks = blocks.filter((b) => !removed.includes(b));
   }
   async function insert(row: number[]) {
-    for (const b of blocks) if (b.row < 0) scene.remove(b.mesh);
     blocks = blocks.filter((b) => b.row >= 0);
     add(row, previewRow);
     const rising = blocks.map((b) => {
       const from = b.mesh.position.y;
       b.row = b.row < 0 ? 0 : b.row + 1;
-      b.mesh.material = materials[b.width - 1];
+
       return { b, from };
     });
     host.classList.add("rising");
@@ -380,16 +403,12 @@ export async function createBoard(
       closed = true;
       resize.disconnect();
       fx.dispose();
-      for (const resource of [
-        ...textures,
-        ...materials,
-        ...previews,
-        plane,
-        ...lit,
-        ghost.material,
-        renderer,
-      ])
-        resource.dispose();
+
+      clearTimeout(nap);
+      cancelAnimationFrame(frame);
+      for (const job of jobs) job(0);
+      tiles.dispose();
+      for (const resource of [...textures, plane, renderer]) resource.dispose();
       canvas.remove();
     },
   };

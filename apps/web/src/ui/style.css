@@ -865,6 +865,7 @@ body:has(.play) output {
   width: 130%;
   aspect-ratio: 1;
   background: url(/assets/skins/lumen/ui/fx-glow.webp) center/contain;
+  mix-blend-mode: screen;
   opacity: 0.38;
   animation: aura 3s ease-in-out infinite;
 }
@@ -923,18 +924,19 @@ body:has(.play) output {
 }
 .well {
   height: 125cqw;
-  background: #030d1bee;
-  border: 2px solid #d5eeff;
+  background: #030d1bee url(/assets/skins/lumen/ui/grid-well.webp) center/100%
+    100%;
+  border: 2px solid var(--key);
   box-shadow:
-    0 0 6px #bce2ff,
-    inset 0 0 14px #76adff70;
+    0 0 6px var(--glow),
+    inset 0 0 14px color-mix(in srgb, var(--glow) 45%, transparent);
 }
 .well:after {
   content: "";
   position: absolute;
   inset: -3px;
   background: url(/assets/skins/lumen/ui/board-frame.webp) center/100% 100%;
-  opacity: 0.28;
+  opacity: 0.86;
 }
 .tray {
   bottom: 0;
@@ -1275,4 +1277,32 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
 .still :after {
   animation-duration: 1ms !important;
   animation-iteration-count: 1 !important;
+}
+
+.well i {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/skins/lumen/ui/grid-cell.webp) 0 0/12.5% 10%;
+  opacity: 0.08;
+}
+.well .ledge {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: -2cqw;
+  width: 100%;
+  aspect-ratio: auto;
+}
+#pet img + img {
+  filter: drop-shadow(0 3px 2px #00111ec9);
+}
+#motes i:nth-child(3n) {
+  filter: blur(3px);
+  scale: 2;
+  opacity: 0.32;
+}
+@media (pointer: fine) {
+  body:not(.still) #sky {
+    object-position: calc(50% + var(--px, 0px)) calc(36% + var(--py, 0px));
+  }
 }
