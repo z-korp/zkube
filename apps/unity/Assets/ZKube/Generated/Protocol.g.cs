@@ -58,9 +58,9 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(1, new byte[] { 18, 2, 6 }, new byte[] { 12, 0, 9 }),
                 new LevelDefinition(2, new byte[] { 6, 0, 7 }, new byte[] { 11, 1, 5 }),
                 new LevelDefinition(2, new byte[] { 1, 2, 8 }, new byte[] { 12, 0, 10 }),
-                new LevelDefinition(3, new byte[] { 8, 0, 20 }, new byte[] { 16, 0, 1 }),
+                new LevelDefinition(3, new byte[] { 8, 0, 20 }, new byte[] { 11, 1, 3 }),
             }),
-            new RealmDefinition(2, new ushort[] { 1, 2, 6, 6 }, new LevelDefinition[]
+            new RealmDefinition(2, new ushort[] { 1, 2, 6, 4 }, new LevelDefinition[]
             {
                 new LevelDefinition(1, new byte[] { 17, 5, 2 }, new byte[] { 11, 1, 3 }),
                 new LevelDefinition(1, new byte[] { 8, 0, 3 }, new byte[] { 9, 2, 1 }),
@@ -73,7 +73,7 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(4, new byte[] { 17, 8, 5 }, new byte[] { 16, 0, 1 }),
                 new LevelDefinition(4, new byte[] { 8, 0, 8 }, new byte[] { 11, 1, 5 }),
             }),
-            new RealmDefinition(3, new ushort[] { 2, 8, 10, 4 }, new LevelDefinition[]
+            new RealmDefinition(3, new ushort[] { 2, 8, 7, 4 }, new LevelDefinition[]
             {
                 new LevelDefinition(1, new byte[] { 2, 2, 12 }, new byte[] { 11, 1, 3 }),
                 new LevelDefinition(1, new byte[] { 8, 0, 4 }, new byte[] { 9, 2, 1 }),
@@ -86,7 +86,7 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(4, new byte[] { 8, 0, 10 }, new byte[] { 12, 0, 12 }),
                 new LevelDefinition(5, new byte[] { 6, 0, 2 }, new byte[] { 12, 3, 3 }),
             }),
-            new RealmDefinition(4, new ushort[] { 1, 9, 3, 6 }, new LevelDefinition[]
+            new RealmDefinition(4, new ushort[] { 1, 9, 3, 5 }, new LevelDefinition[]
             {
                 new LevelDefinition(2, new byte[] { 18, 4, 2 }, new byte[] { 12, 0, 7 }),
                 new LevelDefinition(2, new byte[] { 6, 0, 2 }, new byte[] { 9, 2, 1 }),
@@ -105,14 +105,14 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(2, new byte[] { 5, 3, 2 }, new byte[] { 12, 2, 4 }),
                 new LevelDefinition(3, new byte[] { 1, 2, 3 }, new byte[] { 12, 0, 8 }),
                 new LevelDefinition(3, new byte[] { 6, 0, 2 }, new byte[] { 15, 1, 1 }),
-                new LevelDefinition(3, new byte[] { 5, 3, 4 }, new byte[] { 13, 0, 1 }),
-                new LevelDefinition(5, new byte[] { 1, 2, 4 }, new byte[] { 14, 6, 1 }),
-                new LevelDefinition(5, new byte[] { 8, 0, 6 }, new byte[] { 11, 2, 2 }),
+                new LevelDefinition(4, new byte[] { 5, 3, 4 }, new byte[] { 13, 0, 1 }),
+                new LevelDefinition(4, new byte[] { 1, 2, 4 }, new byte[] { 14, 6, 1 }),
+                new LevelDefinition(4, new byte[] { 8, 0, 6 }, new byte[] { 11, 2, 2 }),
                 new LevelDefinition(5, new byte[] { 6, 0, 2 }, new byte[] { 9, 3, 1 }),
                 new LevelDefinition(5, new byte[] { 1, 3, 2 }, new byte[] { 16, 0, 1 }),
                 new LevelDefinition(6, new byte[] { 1, 2, 3 }, new byte[] { 15, 1, 1 }),
             }),
-            new RealmDefinition(6, new ushort[] { 2, 6, 0, 4 }, new LevelDefinition[]
+            new RealmDefinition(6, new ushort[] { 2, 6, 0, 5 }, new LevelDefinition[]
             {
                 new LevelDefinition(3, new byte[] { 2, 1, 13 }, new byte[] { 12, 2, 3 }),
                 new LevelDefinition(3, new byte[] { 2, 2, 12 }, new byte[] { 9, 2, 1 }),
@@ -125,7 +125,7 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(6, new byte[] { 8, 0, 12 }, new byte[] { 11, 2, 2 }),
                 new LevelDefinition(6, new byte[] { 6, 0, 3 }, new byte[] { 15, 1, 1 }),
             }),
-            new RealmDefinition(7, new ushort[] { 1, 8, 8, 4 }, new LevelDefinition[]
+            new RealmDefinition(7, new ushort[] { 1, 8, 10, 5 }, new LevelDefinition[]
             {
                 new LevelDefinition(3, new byte[] { 18, 3, 2 }, new byte[] { 10, 2, 1 }),
                 new LevelDefinition(3, new byte[] { 4, 2, 2 }, new byte[] { 12, 3, 2 }),
@@ -151,7 +151,7 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(6, new byte[] { 8, 0, 8 }, new byte[] { 14, 6, 1 }),
                 new LevelDefinition(7, new byte[] { 6, 0, 2 }, new byte[] { 16, 0, 1 }),
             }),
-            new RealmDefinition(9, new ushort[] { 2, 2, 8, 4 }, new LevelDefinition[]
+            new RealmDefinition(9, new ushort[] { 2, 2, 8, 6 }, new LevelDefinition[]
             {
                 new LevelDefinition(4, new byte[] { 1, 2, 2 }, new byte[] { 12, 0, 7 }),
                 new LevelDefinition(4, new byte[] { 1, 2, 3 }, new byte[] { 13, 0, 1 }),
@@ -164,7 +164,7 @@ namespace ZKube.Core.Generated
                 new LevelDefinition(7, new byte[] { 6, 0, 3 }, new byte[] { 11, 1, 5 }),
                 new LevelDefinition(7, new byte[] { 1, 2, 5 }, new byte[] { 16, 0, 1 }),
             }),
-            new RealmDefinition(10, new ushort[] { 1, 7, 3, 4 }, new LevelDefinition[]
+            new RealmDefinition(10, new ushort[] { 1, 7, 3, 6 }, new LevelDefinition[]
             {
                 new LevelDefinition(5, new byte[] { 2, 4, 3 }, new byte[] { 10, 2, 1 }),
                 new LevelDefinition(5, new byte[] { 17, 6, 2 }, new byte[] { 12, 4, 2 }),

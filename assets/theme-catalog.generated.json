@@ -707,9 +707,9 @@
     },
     {
       "bonus": 2,
-      "chip": "×10",
+      "chip": "×7",
       "pictogram": "goal-burst-break-any",
-      "threshold": 10,
+      "threshold": 7,
       "trigger": 8,
       "words": {
         "description": 669,
@@ -759,9 +759,9 @@
     },
     {
       "bonus": 1,
-      "chip": "×8",
+      "chip": "×10",
       "pictogram": "goal-burst-break-any",
-      "threshold": 8,
+      "threshold": 10,
       "trigger": 8,
       "words": {
         "description": 677,
