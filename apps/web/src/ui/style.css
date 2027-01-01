@@ -1306,3 +1306,93 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
     object-position: calc(50% + var(--px, 0px)) calc(36% + var(--py, 0px));
   }
 }
+.game #cancel {
+  width: auto;
+  margin-right: auto;
+  padding-inline: 3cqw;
+  border-radius: 6cqw;
+}
+.game #coach[hidden],
+.game #cancel[hidden] {
+  display: none;
+}
+.armed .well:after {
+  background-image: url(/assets/skins/lumen/ui/tablet-armed.webp);
+  animation: aura 0.8s infinite;
+}
+.guides {
+  position: absolute;
+  inset: 1.46cqw 1.22cqw auto;
+  height: 122cqw;
+  pointer-events: none;
+}
+.guides i {
+  position: absolute;
+  border-radius: 1.6cqw;
+}
+.rail,
+.ribbon {
+  background: color-mix(in srgb, var(--glow) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent);
+}
+.ribbon {
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--glow) 14%, transparent)
+  );
+}
+.wave,
+.complete,
+.reticle {
+  border: 2px solid var(--key);
+  box-shadow:
+    0 0 3cqw var(--glow),
+    inset 0 0 2cqw var(--glow);
+  animation: anticipate 0.65s infinite alternate;
+}
+.wave {
+  background: linear-gradient(110deg, transparent 35%, #fff8, transparent 65%)
+    100% 0/250% 100%;
+  animation: crest 1s linear infinite;
+}
+.wave:before,
+.wave:after {
+  position: absolute;
+  content: "";
+  top: 30%;
+  left: 0;
+  width: 4cqw;
+  height: 4cqw;
+  border: solid var(--key);
+  border-width: 1cqw 1cqw 0 0;
+  rotate: 45deg;
+}
+.wave:after {
+  left: auto;
+  right: 0;
+  rotate: 225deg;
+}
+.guides .reticle {
+  border-radius: 50%;
+  outline: 1px solid white;
+  outline-offset: 3px;
+}
+.link {
+  background: #ffdf78;
+  box-shadow: 0 0 1cqw #ffa529;
+  transform-origin: left center;
+  animation: anticipate 0.6s infinite alternate;
+}
+@keyframes anticipate {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes crest {
+  to {
+    background-position: 0 0;
+  }
+}

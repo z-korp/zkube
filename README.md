@@ -31,7 +31,7 @@ and licenses. Keep the whole checkout available during the build.
 
 | At / | How to play |
 | --- | --- |
-| Daily | Choose today's challenge. Tap to finish a Guardian line, advance or skip. Drag a block sideways, tap a goal for its rules, activate Wave and tap any cell in an occupied row or reroll the next row. |
+| Daily | Choose today's challenge. Tap to finish a Guardian line, advance or skip. Drag sideways to preview a landing and any full row. Tap a goal for its rules or reroll the next row. Arm a bonus and slide to aim. Release on a block (any occupied row for Wave) to commit. Release outside, tap outside, tap the bonus again, use the cancel pill, right-click or press Escape to cancel. |
 | Pause | Resume, retry local play, end the run or go Home. Ending a signed Daily submits the moves. Retry from the results if submission fails. |
 | Campaign | Switch Realms with the arrows and choose an unlocked trial. Results show stars and offer Retry, Map or the next unlocked level. |
 | Profile | Connect a Realms account, review progress and confirm an earned emblem or frame. |

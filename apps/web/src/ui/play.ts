@@ -2,6 +2,7 @@ import type { connect } from "../core/chain";
 import type { Action, Board, Trace } from "../core/engine";
 import {
   art,
+  preload,
   abilityIcon,
   guardian,
   icon,
@@ -52,6 +53,7 @@ export function gameplay({
   remote,
   advance,
 }: Play) {
+  preload();
   const ability = abilityIcon(board.bonus);
   const image = (name: string) => guardian(realm, name);
   const daily = index === undefined;
@@ -65,7 +67,7 @@ export function gameplay({
   <aside><div id="pressure"></div>${goals.map(({ image, text }, i) => `<button class="goal" aria-label="${text}" data-goal="${i}">${image}<b></b></button>`).join("")}
   ${daily ? `<div><img src="${icon("clock")}"><time></time></div>` : ""}</aside></header>
   <div id="field"><div class="well"><i></i><img class="ledge" src="${art(realm, "ledge")}"></div><span>${t("board.next_row")}</span><div class="tray"></div></div>
-  <footer>${tool("pause", t("pause.title"))}<div id="coach">${coach}</div>
+  <footer>${tool("pause", t("pause.title"))}<button id="cancel" hidden>${t("action.not_now")}</button><div id="coach">${coach}</div>
   ${tool("bonus", t("bonus." + board.bonus + ".name"), ability)}${tool("reroll", t("board.reroll.confirm"))}</footer></section>
   <dialog><h1>${t("pause.title")}</h1>
   <button id="resume" class="cta">${t("action.resume")}</button>
@@ -174,6 +176,8 @@ export function gameplay({
   function arm(value: boolean) {
     if (armed === value) return;
     armed = value;
+    button("cancel").hidden = !value;
+    button("coach").hidden = value;
     scene?.arm(armed);
     bonus.setAttribute("aria-pressed", String(armed));
     notice(armed ? t("board.notice." + ability) : "");
@@ -252,6 +256,40 @@ export function gameplay({
     if (e.animationName === "reward") field.classList.remove("earned");
   };
 
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  button("cancel").onclick = () => arm(false);
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape") arm(false);
+    },
+    options,
+  );
+  document.addEventListener(
+    "contextmenu",
+    (e) => {
+      if (armed) {
+        e.preventDefault();
+        arm(false);
+      }
+    },
+    options,
+  );
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (
+        armed &&
+        e.target instanceof Node &&
+        ![field, bonus, button("cancel")].some((n) =>
+          e.composedPath().includes(n),
+        )
+      )
+        arm(false);
+    },
+    options,
+  );
   bonus.onclick = () => arm(!armed);
   reroll.onclick = () => submit({ type: "Reroll" });
   if (!daily && index % 10 === 9) {
@@ -261,7 +299,7 @@ export function gameplay({
   update();
   void import("../scene/board").then(async ({ createBoard }) => {
     if (closed) return;
-    scene = await createBoard(field, realm, board, submit);
+    scene = await createBoard(field, realm, board, submit, () => arm(false));
     if (closed) scene.dispose();
     else if (board.phase >= 3) {
       scene.lock(true);
@@ -270,6 +308,7 @@ export function gameplay({
   });
   return () => {
     closed = true;
+    listeners.abort();
     clearInterval(clock);
     clearInterval(beat);
     clearTimeout(timeout);

@@ -7,18 +7,19 @@ import {
   WebGLRenderer,
 } from "three";
 import { effects } from "./effects";
-import { art, effect, reduced } from "../ui/assets";
+import { art, effect, reduced, tone } from "../ui/assets";
 import type { Board, Trace } from "../core/engine";
 import type { Move } from "@zkube/bridge";
 
 import { runes, tile, type Tile as Block } from "./materials";
-import { sweep } from "./motion";
-type Drag = { block: Block; x: number; min: number; max: number };
+import { sweep, clamp, landing, out, backOut } from "./motion";
+type Drag = { block: Block; x: number; min: number; max: number; dest: number };
 export async function createBoard(
   host: HTMLElement,
   realm: number,
   initial: Board,
   submit: (move: Move) => void,
+  cancelAim: () => void,
 ) {
   const loader = new TextureLoader();
   const textures = await Promise.all(
@@ -74,6 +75,9 @@ export async function createBoard(
       for (const job of jobs) job(dt);
     }
     const active = fx.tick(frozen ? 0 : still ? 10 : dt);
+    if (aim && board.bonus === 1 && !still)
+      aim.mesh.position.x =
+        aim.col + aim.width / 2 + 0.025 * Math.sin(seconds * 60);
     tiles.render(blocks, ghost, still ? -1 : seconds);
     renderer.render(scene, camera);
     canvas.dataset.calls = String(
@@ -170,9 +174,29 @@ export async function createBoard(
       ),
     };
   }
+
+  const guides = document.createElement("div");
+  guides.className = "guides";
+  function mark(
+    name: string,
+    x: number,
+    row: number,
+    width: number,
+    height = 1,
+  ) {
+    const el = document.createElement("i");
+    el.className = name;
+    el.style.cssText = `left:${x * 12.5}%;bottom:${row * 10}%;width:${width * 12.5}%;height:${height * 10}%`;
+    guides.append(el);
+    return el;
+  }
+  let aim: Block | undefined;
   function highlight(target?: Block) {
+    aim = target;
+    guides.replaceChildren();
     for (const b of blocks) {
       if (b.row < 0) continue;
+      b.mesh.position.x = b.col + b.width / 2;
       const selected =
         target &&
         (board.bonus === 3
@@ -181,69 +205,151 @@ export async function createBoard(
             ? b.width === target.width
             : b === target);
       b.highlight = selected ? 1 : 0;
+      b.threat = armed && !selected ? 0.7 : 0;
+      if (selected && target && board.bonus === 2 && b !== target) {
+        const dx = b.col - target.col,
+          dy = target.row - b.row;
+        const link = mark(
+          "link",
+          target.col + target.width / 2,
+          target.row + 0.5,
+          Math.hypot(dx, dy),
+          0.04,
+        );
+        link.style.rotate = Math.atan2(dy, dx) + "rad";
+      }
+    }
+    if (target) {
+      if (board.bonus === 3) mark("wave", 0, target.row, 8);
+      if (board.bonus === 1)
+        mark("reticle", target.col + (target.width - 1) / 2, target.row, 1);
     }
     draw();
   }
+  function feedback(ms: number, col: number) {
+    tone("tick", col, col + 0.5);
+    if (!reduced() && navigator.userActivation?.hasBeenActive)
+      navigator.vibrate?.(ms);
+  }
+  const settling = new WeakSet<Block>();
+  function settle(b: Block, cancel: boolean) {
+    settling.add(b);
+    const m = b.mesh,
+      start = m.position.clone(),
+      scale = m.scale.clone(),
+      lift = b.lift;
+    const dx = b.col + b.width / 2 - start.x;
+    const duration = cancel ? 110 : clamp(55 + 45 * Math.abs(dx), 65, 115);
+    return tween(duration, (t) => {
+      if (!settling.has(b)) return;
+      const f = backOut(t, cancel ? 1.6 : 1.35);
+      m.position.set(
+        start.x + dx * f,
+        start.y + (b.row + 0.5 - start.y) * f,
+        t === 1 ? 1 : 1.5,
+      );
+      m.scale.set(
+        scale.x + (b.width - 0.06 - scale.x) * f,
+        scale.y + (0.94 - scale.y) * f,
+        1,
+      );
+      b.lift = lift * (1 - t);
+      if (t === 1) settling.delete(b);
+    });
+  }
   canvas.onpointerdown = (e) => {
-    if (busy || drag || !e.isPrimary) return;
+    if (busy || drag || !e.isPrimary || e.button !== 0) return;
     const { x, block } = pointer(e);
-    if (!block) return;
-    const { row, col, width } = block;
+    if (!armed && !block) return;
+    canvas.setPointerCapture(e.pointerId);
     if (armed) {
-      canvas.setPointerCapture(e.pointerId);
       highlight(block);
       return;
     }
-    canvas.setPointerCapture(e.pointerId);
+    if (!block) return;
+    const { row, col, width, mesh } = block;
+    settling.delete(block);
     let min = col,
       max = col;
     while (min > 0 && !board.grid[row * 8 + min - 1]) min--;
     while (max + width < 8 && !board.grid[row * 8 + max + width]) max++;
-    drag = { x, block, min, max };
-    block.lift = 1;
-    block.mesh.position.y += 0.08;
+    const held = (drag = { x, block, min, max, dest: col });
+    mark("rail", min, row, max + width - min);
+    feedback(8, col);
+    mesh.position.z = 1.5;
     ghost.width = width;
-    ghost.mesh.scale.copy(block.mesh.scale);
-    draw();
+    ghost.mesh.scale.set(width - 0.06, 0.94, 1);
+    ghost.mesh.position.copy(mesh.position);
+    void tween(85, (t) => {
+      if (drag !== held) return;
+      const f = out(t);
+      block.lift = f;
+      mesh.position.y = row + 0.5 + 0.1 * f;
+      mesh.scale.set(
+        (width - 0.06) * (1.06 - 0.015 * f),
+        0.94 * (0.95 + 0.095 * f),
+        1,
+      );
+    });
   };
   canvas.onpointermove = (e) => {
     if (busy || !e.isPrimary) return;
     const { x, block } = pointer(e);
     if (!drag) {
-      if (armed) highlight(block);
+      if (armed && aim !== block) highlight(block);
       return;
     }
-    const { block: b, min, max } = drag;
-    const left = Math.max(min, Math.min(max, b.col + x - drag.x));
-    b.mesh.position.x = left + b.width / 2;
-    let row = b.row;
-    const col = Math.round(left);
-    while (
-      row &&
-      !board.grid
-        .slice((row - 1) * 8 + col, (row - 1) * 8 + col + b.width)
-        .some(Boolean)
-    )
-      row--;
-    ghost.mesh.visible = col !== b.col;
-    ghost.mesh.position.set(col + b.width / 2, row + 0.5, 0.4);
+    const held = drag,
+      { block: b, min, max } = held;
+    const raw = b.col + x - held.x,
+      left = clamp(raw, min, max);
+    b.mesh.position.x =
+      left + b.width / 2 + 0.14 * Math.tanh((raw - left) / 0.6);
     draw();
+    const dest = Math.round(left);
+    if (dest === held.dest) return;
+    const direction = Math.sign(dest - held.dest);
+    while (held.dest !== dest) {
+      held.dest += direction;
+      feedback(4, held.dest);
+    }
+    const { row, complete } = landing(board.grid, b, dest);
+    guides.replaceChildren();
+    mark("rail", min, b.row, max + b.width - min);
+    ghost.mesh.visible = dest !== b.col;
+    if (row < b.row) mark("ribbon", dest, row, b.width, b.row - row + 1);
+    if (complete) mark("complete", 0, row, 8);
+    for (const other of blocks)
+      if (other !== b) {
+        other.highlight = complete && other.row === row ? 0.85 : 0;
+        other.mesh.position.y = other.row + 0.5 + 0.05 * other.highlight;
+      }
+    const start = ghost.mesh.position.clone();
+    void tween(50, (t) => {
+      if (drag !== held || held.dest !== dest) return;
+      ghost.mesh.position.set(
+        start.x + (dest + b.width / 2 - start.x) * out(t),
+        start.y + (row + 0.5 - start.y) * out(t),
+        0.4,
+      );
+    });
   };
   function release(cancel = false) {
     if (!drag) return;
-    const { block: b } = drag;
-    b.lift = 0;
+    const { block: b, dest } = drag;
     drag = undefined;
+    guides.replaceChildren();
     ghost.mesh.visible = false;
-    const dest = Math.round(b.mesh.position.x - b.width / 2);
-    if (cancel || dest === b.col) b.mesh.position.x = b.col + b.width / 2;
-    b.mesh.position.y = b.row + 0.5;
-    highlight();
-    if (!cancel && dest !== b.col)
-      submit({ type: "Slide", row: b.row, start: b.col, dest });
+    for (const other of blocks)
+      if (other.highlight) {
+        other.highlight = 0;
+        other.mesh.position.y = other.row + 0.5;
+      }
+    if (cancel || dest === b.col) void settle(b, true);
+    else submit({ type: "Slide", row: b.row, start: b.col, dest });
   }
   canvas.onpointerup = (e) => {
-    if (!e.isPrimary || busy) return;
+    if (!e.isPrimary || busy || e.button !== 0) return;
     if (armed && canvas.hasPointerCapture(e.pointerId)) {
       const { block } = pointer(e);
       highlight();
@@ -254,9 +360,10 @@ export async function createBoard(
           row: block.row,
           col: block.col,
         });
+      else cancelAim();
     } else release();
   };
-  canvas.onpointercancel = () => (armed ? highlight() : release(true));
+  canvas.onpointercancel = () => (armed ? cancelAim() : release(true));
   canvas.onpointerleave = () => {
     if (armed && !busy) highlight();
   };
@@ -270,12 +377,9 @@ export async function createBoard(
     }
     const fall = group[0].p[0] === 1;
     if (!fall) {
-      effect("swipe");
-      await tween(100, (t) => {
-        for (const [b, start] of starts)
-          b.mesh.position.x =
-            start.x + (b.col + b.width / 2 - start.x) * t * t * (3 - 2 * t);
-      });
+      const b = group[0].p;
+      effect("swipe", 0, b[4] + b[5] / 2);
+      await Promise.all([...starts.keys()].map((b) => settle(b, false)));
       return;
     }
     const distance = Math.max(
@@ -384,7 +488,7 @@ export async function createBoard(
     reset();
     return combo;
   }
-  host.append(canvas);
+  host.append(canvas, guides);
   resize.observe(host);
   reset();
   return {
@@ -392,6 +496,7 @@ export async function createBoard(
     arm(value: boolean) {
       if (drag) release(true);
       armed = value;
+      host.classList.toggle("armed", value);
       canvas.style.cursor = value ? "crosshair" : "";
       highlight();
     },
@@ -410,6 +515,7 @@ export async function createBoard(
       tiles.dispose();
       for (const resource of [...textures, plane, renderer]) resource.dispose();
       canvas.remove();
+      guides.remove();
     },
   };
 }

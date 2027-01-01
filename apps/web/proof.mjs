@@ -141,6 +141,10 @@ async function exercise(page, name, width, height) {
   assert(size >= 11 && (await fontSize("#field > span")) >= 11);
 
   await capture("play");
+  assert(
+    await page.locator(".well .ledge").evaluate((i) => i.naturalWidth > 0),
+  );
+
   assert(audio.has("menu.mp3") && audio.has("level.mp3"));
   const pet = await page.locator("#pet").boundingBox();
   const well = await page.locator(".well").boundingBox();
@@ -260,6 +264,9 @@ async function exercise(page, name, width, height) {
   await page.mouse.down();
   await page.mouse.move(dragX + 2 * cell, dragY);
   await capture("drag");
+  assert.equal(await page.locator(".guides .rail").count(), 1);
+  assert.equal(await page.locator(".guides .ribbon").count(), 1);
+
   const block = box.width / 8.2;
   const pixels = await page.screenshot({
     clip: {
@@ -307,6 +314,15 @@ async function exercise(page, name, width, height) {
   const moves = page.locator(".moves b");
   assert.equal(await moves.innerText(), "14");
   await page.click("#bonus");
+  await page.keyboard.press("Escape");
+  assert.equal(
+    await page.locator("#bonus").getAttribute("aria-pressed"),
+    "false",
+  );
+  await page.click("#bonus");
+  await page.click("#cancel");
+  await page.click("#bonus");
+
   const toast = await page.locator("output").boundingBox();
   assert(toast.y + toast.height < box.y);
   const bottom = (await canvas.getAttribute("data-grid")).slice(0, 8);
@@ -315,6 +331,8 @@ async function exercise(page, name, width, height) {
     y = box.y + 9.5 * cell;
   await page.mouse.move(x, y);
   await capture("wave-target");
+  assert.equal(await page.locator(".armed .wave").count(), 1);
+
   await page.mouse.click(x, y);
   await page.waitForSelector("#pause:enabled");
   assert.equal(
@@ -322,6 +340,10 @@ async function exercise(page, name, width, height) {
     "2200444400000100" + "0".repeat(64),
   );
   await capture("wave");
+  const calls = Number(await canvas.getAttribute("data-calls"));
+  console.log(name, "peak draw calls", calls);
+  assert(calls > 0 && calls <= 12);
+
   await page.click("#reroll");
   await page.waitForSelector("#pause:enabled");
   assert.equal(await moves.innerText(), "14");
