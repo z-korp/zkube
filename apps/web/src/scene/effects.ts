@@ -35,7 +35,12 @@ type Particle = {
 const jitter = (i: number) => ((i * 37) % 11) / 11;
 const mix = (from: number, to: number, t: number) => from + (to - from) * t;
 
-type Active = Particle & { age: number; index: number; color: Color };
+type Active = Particle & {
+  born: number;
+  age: number;
+  index: number;
+  color: Color;
+};
 const capacity = 512;
 export async function effects(scene: Scene, palette: Record<string, string>) {
   const names = [
@@ -73,7 +78,13 @@ export async function effects(scene: Scene, palette: Record<string, string>) {
   const texture = new CanvasTexture(sheet);
   texture.colorSpace = SRGBColorSpace;
   const glow = palette["light-glow"];
-  const live: Active[] = [];
+  const live = Array<Active | undefined>(capacity);
+  let cursor = 0,
+    count = 0,
+    serial = 0;
+  const firstLight = names.indexOf("burst"),
+    firstAmbient = names.indexOf("mote"),
+    sweepIndex = names.indexOf("sweep");
   function batch(solid: boolean) {
     const geometry = new PlaneGeometry();
     const sprite = new InstancedBufferAttribute(
@@ -112,14 +123,16 @@ void main(){gl_FragColor=texture2D(atlas,coord)*tint;
   const quad = new Object3D();
   function tick(dt: number) {
     for (const m of pools) m.count = 0;
-    for (let i = live.length - 1; i >= 0; i--) {
-      const p = live[i],
-        solid = p.index < 4;
+    for (let i = 0; count && i < capacity; i++) {
+      const p = live[i];
+      if (!p) continue;
+      const solid = p.index < firstLight;
       p.age += dt;
       if (p.age < 0) continue;
       const t = p.age / p.life;
       if (t >= 1) {
-        live.splice(i, 1);
+        live[i] = undefined;
+        count--;
         continue;
       }
       const step = Math.min(p.age, dt);
@@ -131,7 +144,7 @@ void main(){gl_FragColor=texture2D(atlas,coord)*tint;
         p.y = 0.08;
         p.vy = -p.vy * 0.34;
       }
-      if (p.index === names.indexOf("sweep")) p.x = 8 * sweep(t);
+      if (p.index === sweepIndex) p.x = 8 * sweep(t);
       const size = mix(p.size, p.end, t),
         stretch = p.stretch ?? 1;
       quad.position.set(p.x, p.y, 2);
@@ -153,21 +166,30 @@ void main(){gl_FragColor=texture2D(atlas,coord)*tint;
       m.instanceMatrix.needsUpdate = true;
       m.instanceColor!.needsUpdate = true;
     }
-    return live.length > 0;
+    return count > 0;
   }
   function spawn(name: string, p: Particle) {
     const index = names.indexOf(name);
-    if (live.length >= capacity) {
-      const oldest = live.findIndex((q) => q.index >= 8);
-      if (oldest < 0 && index >= 4) return;
-      live.splice(oldest < 0 ? 0 : oldest, 1);
+    if (count === capacity) {
+      let oldest = -1;
+      for (const [i, q] of live.entries()) {
+        if (!q || q.index < firstAmbient) continue;
+        if (oldest < 0 || q.born < live[oldest]!.born) oldest = i;
+      }
+      if (oldest < 0 && index >= firstLight) return;
+      if (oldest >= 0) cursor = oldest;
+    } else {
+      while (live[cursor]) cursor = (cursor + 1) % capacity;
+      count++;
     }
-    live.push({
+    live[cursor] = {
       ...p,
       index,
+      born: serial++,
       age: -(p.delay ?? 0),
       color: new Color(p.tint ?? "#ffffff"),
-    });
+    };
+    cursor = (cursor + 1) % capacity;
   }
   function burst(x: number, y: number, size: number, tint = glow) {
     spawn("burst", {
@@ -338,7 +360,7 @@ void main(){gl_FragColor=texture2D(atlas,coord)*tint;
 
   function clear(pieces: Piece[], combo: number, rows: number[]) {
     for (const [i, row] of rows.entries()) beam(row, i * 0.035);
-    const budget = Math.floor((capacity - live.length) / pieces.length);
+    const budget = Math.floor((capacity - count) / pieces.length);
     for (const piece of pieces) {
       const delay = Math.max(0, rows.indexOf(piece.row)) * 0.035;
       const x = (piece.col + piece.width / 2) / 8;

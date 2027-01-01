@@ -92,9 +92,8 @@ export async function createBoard(
         aim.col + aim.width / 2 + 0.025 * Math.sin(seconds * 60);
     tiles.render(blocks, ghost, still ? -1 : seconds);
     renderer.render(scene, camera);
-    canvas.dataset.calls = String(
-      Math.max(Number(canvas.dataset.calls ?? 0), renderer.info.render.calls),
-    );
+    if (renderer.info.render.calls > Number(canvas.dataset.calls ?? 0))
+      canvas.dataset.calls = String(renderer.info.render.calls);
     frame = 0;
     if (trauma || jobs.size || active || frozen || (!still && (drag || armed)))
       draw();
@@ -203,6 +202,14 @@ export async function createBoard(
     guides.append(el);
     return el;
   }
+  let hovered: Block | undefined;
+  function hover(block?: Block) {
+    if (hovered === block) return;
+    if (hovered) hovered.highlight = 0;
+    hovered = block;
+    if (block) block.highlight = 0.45;
+    draw();
+  }
   let aim: Block | undefined;
   function highlight(target?: Block) {
     aim = target;
@@ -244,9 +251,10 @@ export async function createBoard(
     if (!reduced() && navigator.userActivation?.hasBeenActive)
       navigator.vibrate?.(ms);
   }
-  const settling = new WeakSet<Block>();
+  const settling = new WeakMap<Block, symbol>();
   function settle(b: Block, cancel: boolean) {
-    settling.add(b);
+    const snap = Symbol();
+    settling.set(b, snap);
     const m = b.mesh,
       start = m.position.clone(),
       scale = m.scale.clone(),
@@ -254,7 +262,7 @@ export async function createBoard(
     const dx = b.col + b.width / 2 - start.x;
     const duration = cancel ? 110 : clamp(55 + 45 * Math.abs(dx), 65, 115);
     return tween(duration, (t) => {
-      if (!settling.has(b)) return;
+      if (settling.get(b) !== snap) return;
       const f = backOut(t, cancel ? 1.6 : 1.35);
       m.position.set(
         start.x + dx * f,
@@ -280,6 +288,7 @@ export async function createBoard(
       return;
     }
     if (!block) return;
+    hover();
     const { row, col, width, mesh } = block;
     settling.delete(block);
     let min = col,
@@ -309,7 +318,9 @@ export async function createBoard(
     if (busy || !e.isPrimary) return;
     const { x, block } = pointer(e);
     if (!drag) {
-      if (armed && aim !== block) highlight(block);
+      if (armed) {
+        if (aim !== block) highlight(block);
+      } else if (e.pointerType === "mouse") hover(block);
       return;
     }
     const held = drag,
@@ -378,6 +389,7 @@ export async function createBoard(
   };
   canvas.onpointercancel = () => (armed ? cancelAim() : release(true));
   canvas.onpointerleave = () => {
+    hover();
     if (armed && !busy) highlight();
   };
   async function move(group: Trace[], removed: Block[] = []) {
@@ -612,6 +624,7 @@ export async function createBoard(
           break;
         case 7:
           busy = true;
+          hover();
           break;
         case 8:
           host.classList.add("earned");
@@ -635,12 +648,14 @@ export async function createBoard(
     celebrate,
     arm(value: boolean) {
       if (drag) release(true);
+      hover();
       armed = value;
       host.classList.toggle("armed", value);
       canvas.style.cursor = value ? "crosshair" : "";
       highlight();
     },
     lock(value: boolean) {
+      hover();
       busy = value;
       if (!value) reset();
     },
