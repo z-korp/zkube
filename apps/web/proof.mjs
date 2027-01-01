@@ -95,6 +95,15 @@ async function exercise(page, name, width, height) {
       }),
     );
     assert.deepEqual(errors, []);
+    assert.deepEqual(
+      await page
+        .locator(".cta:visible")
+        .evaluateAll((nodes) =>
+          nodes.filter((n) => n.scrollWidth > n.clientWidth).map((n) => n.id),
+        ),
+      [],
+      view,
+    );
     await page.screenshot({ path: join(out, view + "-" + name + ".png") });
     const bytes = await page.evaluate(() =>
       performance
@@ -166,8 +175,34 @@ async function exercise(page, name, width, height) {
     Math.abs(pet.x + pet.width / 2 - well.x - well.width / 2) < 1 &&
       Math.abs(pet.y - well.y) < 1,
   );
+  assert.equal(
+    await page.locator("#pause").getAttribute("aria-label"),
+    "Pause",
+  );
+  const frame = await page.locator("main").boundingBox();
+  for (const node of [".moves", "#pressure", ".goal"]) {
+    const hud = await page.locator(node).first().boundingBox();
+    assert(
+      hud.x >= frame.x + 8 && hud.x + hud.width <= frame.x + frame.width - 8,
+    );
+  }
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("dialog[open]");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("dialog", { state: "hidden" });
   await page.click("#pause");
   await capture("pause");
+  const resume = await page.locator("#resume").boundingBox();
+  for (const id of ["restart", "end", "back"]) {
+    const btn = page.locator("#" + id);
+    const b = await btn.boundingBox();
+    assert(b.height >= 44 && Math.abs(b.width - resume.width) < 1);
+    assert.equal(
+      await btn.evaluate((n) => getComputedStyle(n).borderTopWidth),
+      "0px",
+    );
+  }
+
   await page.click("#resume");
   const grid = await canvas.getAttribute("data-grid");
   const box = await canvas.boundingBox();
@@ -178,7 +213,7 @@ async function exercise(page, name, width, height) {
       box.y + box.height <= height + 1,
   );
   const cell = box.width / 8;
-  async function slide(col, row, step) {
+  async function slide(col, row, step, preview = false) {
     const x = box.x + (col + 0.5) * cell,
       y = box.y + (9.5 - row) * cell;
     if (name === "phone") {
@@ -190,14 +225,21 @@ async function exercise(page, name, width, height) {
         });
       await touch("touchStart", x);
       await touch("touchMove", x + step * cell);
+      if (preview) await completedRow();
       await touch("touchEnd");
       await cdp.detach();
     } else {
       await page.mouse.move(x, y);
       await page.mouse.down();
       await page.mouse.move(x + step * cell, y, { steps: 8 });
+      if (preview) await completedRow();
       await page.mouse.up();
     }
+  }
+  async function completedRow() {
+    await page.waitForSelector(".guides .complete");
+    assert.equal(await page.locator(".guides .ribbon").count(), 1);
+    await capture("row-preview");
   }
   let moved = false;
   for (let i = 0; i < 80 && !moved;) {
@@ -261,6 +303,26 @@ async function exercise(page, name, width, height) {
   await page.click("#continue");
   assert.equal(await page.locator(".locked small").count(), 0);
   await capture("campaign");
+  assert.equal(
+    await page.locator('[data-index="9"]').getAttribute("aria-label"),
+    "Level 10 · Locked",
+  );
+  if (name === "desktop") {
+    await page.click("#next");
+    assert(
+      await page.evaluate(
+        () =>
+          Number(getComputedStyle(document.querySelector("#backdrop")).zIndex) <
+            0 &&
+          getComputedStyle(document.querySelector(".campaign header"))
+            .opacity === "1",
+      ),
+    );
+    await page.screenshot({ path: join(out, "realm-transition.png") });
+    await capture("realm-two");
+    await page.click("#prev");
+  }
+
   const widths = await page
     .locator(".guardian small img")
     .evaluateAll((images) => images.map((i) => i.width));
@@ -272,10 +334,25 @@ async function exercise(page, name, width, height) {
   await capture("level");
   assert.equal(await page.locator(".pips img").count(), 3);
 
+  await page.click(".goal:first-of-type");
+  const hint = await page.locator("output").boundingBox(),
+    pill = await page.locator(".score").boundingBox();
+  assert(hint.y >= pill.y + pill.height);
+  await capture("objective");
   const score = page.locator(".score b");
   const before = await score.innerText();
   const dragX = box.x + 5.5 * cell,
     dragY = box.y + 6.5 * cell;
+  await canvas.dispatchEvent("pointerdown", {
+    pointerId: 9999,
+    pointerType: "touch",
+    isPrimary: true,
+    button: 0,
+    clientX: dragX,
+    clientY: dragY,
+  });
+  assert.equal(await page.locator(".guides .rail").count(), 0);
+
   await page.mouse.move(dragX, dragY);
   await page.mouse.down();
   await page.mouse.move(dragX + 2 * cell, dragY);
@@ -317,7 +394,28 @@ async function exercise(page, name, width, height) {
   await page.mouse.move(dragX, dragY);
   await page.mouse.up();
 
+  if (name === "desktop") {
+    const cdp = await page.context().newCDPSession(page);
+    const mouse = (type, x) =>
+      cdp.send("Input.dispatchMouseEvent", {
+        type,
+        x,
+        y: dragY,
+        button: "left",
+        buttons: type === "mouseReleased" ? 0 : 1,
+        clickCount: 1,
+      });
+    await mouse("mousePressed", dragX);
+    await mouse("mouseMoved", box.x + box.width + cell);
+    await capture("wall");
+    await mouse("mouseReleased", dragX);
+    await cdp.detach();
+    assert.equal(await page.locator(".moves b").innerText(), "16");
+    assert.equal(await page.locator("#pause").isEnabled(), true);
+  }
   await slide(3, 0, 1);
+  assert.equal(await page.locator(".moves b").innerText(), "15");
+
   if (!(await page.locator("body.still").count())) {
     await page.waitForSelector("#field .orb", { state: "attached" });
     await page.screenshot({ path: join(out, name + "-impact.png") });
@@ -327,6 +425,10 @@ async function exercise(page, name, width, height) {
   await page.waitForSelector("#pause:enabled");
   assert.notEqual(await score.innerText(), before);
   assert.equal(await score.innerText(), "3 / 10");
+  if (!(await page.locator("body.still").count()))
+    await page.waitForSelector('#face[src$="/celebrate.webp"]', {
+      timeout: 2000,
+    });
 
   assert(audio.has("explode.mp3"));
   console.log(name, "line clear", before, await score.innerText());
@@ -335,6 +437,15 @@ async function exercise(page, name, width, height) {
   await page.waitForSelector("#pause:enabled");
   const moves = page.locator(".moves b");
   assert.equal(await moves.innerText(), "14");
+  assert.deepEqual(
+    await page
+      .locator(".pips img")
+      .evaluateAll((nodes) =>
+        nodes.map((i) => i.src.endsWith("/star-lit.webp")),
+      ),
+    [true, false, false],
+  );
+  assert.equal(await page.locator(".goal.done b").innerText(), "2/2");
   await page.click("#bonus");
   await page.keyboard.press("Escape");
   assert.equal(
@@ -389,15 +500,15 @@ async function exercise(page, name, width, height) {
   await page.click("#reroll");
   await page.waitForSelector("#pause:enabled");
   assert.equal(await moves.innerText(), "14");
-  for (const [col, row, step] of [
+  for (const [col, row, step, preview] of [
     [0, 0, 1],
     [1, 0, -1],
     [3, 1, -1],
     [1, 0, -1],
     [2, 1, 2],
-    [5, 3, -2],
+    [5, 3, -2, true],
   ]) {
-    await slide(col, row, step);
+    await slide(col, row, step, preview);
     await page.waitForSelector("#pause:enabled,.results");
   }
   await page.waitForSelector(".results #next");
@@ -418,6 +529,17 @@ async function exercise(page, name, width, height) {
     .evaluate((el) =>
       Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
     );
+  if (!(await page.locator("body.still").count())) {
+    assert(
+      await page
+        .locator(".canopy")
+        .evaluate(
+          (n) =>
+            Number(getComputedStyle(n).zIndex) < 0 &&
+            new Set(Array.from(n.children, (i) => i.style.top)).size > 1,
+        ),
+    );
+  } else assert.equal(await page.locator(".canopy").count(), 0);
   await capture("victory");
   await page.click("#next");
   await page.waitForSelector('.game[data-level="2"] canvas');
@@ -425,6 +547,11 @@ async function exercise(page, name, width, height) {
   await page.click("#end");
   await page.waitForSelector(".results #retry");
   await capture("defeat");
+  assert.equal(
+    await page.locator('.results header img[src$="/surprised.webp"]').count(),
+    1,
+  );
+
   await page.click("#retry");
   await page.waitForSelector('.game[data-level="2"] canvas');
   await page.click("#pause");
@@ -437,6 +564,16 @@ async function exercise(page, name, width, height) {
   await page.click('[data-tab="settings"]');
   assert.equal(await page.locator("#lang option").count(), 12);
   await capture("settings");
+  for (const [code, label] of [
+    ["fr", "Paramètres"],
+    ["en", "Settings"],
+  ]) {
+    await page.selectOption("#lang", code);
+    await page.waitForSelector('html[lang="' + code + '"] .settings #lang');
+    assert.equal(await page.locator(".settings h1").innerText(), label);
+    assert.equal(await page.inputValue("#lang"), code);
+  }
+
   assert(
     await page.locator("#still").evaluate((input) => {
       const style = getComputedStyle(input),
@@ -485,6 +622,13 @@ async function exercise(page, name, width, height) {
   await page.click("#login");
   await page.waitForSelector("output:visible");
   assert.match(await page.locator("output").innerText(), /progress is saved/);
+  const message = await page.locator("output").boundingBox();
+  assert(
+    message.x >= frame.x + 16 &&
+      message.x + message.width <= frame.x + frame.width - 16,
+  );
+  await capture("account-notice");
+
   await page.click('[data-tab="home"]');
   await page.click("#daily");
   await canvas.waitFor();

@@ -75,7 +75,8 @@ const { themes, skins, guardianRules, constraintCaptions, wordCount } =
 const words = read(join(generated, "Words.g.cs"));
 const webWords = JSON.parse(read(new URL("./web-words.json", import.meta.url)));
 for (const code of languages) {
-  const [account, unavailable, next, moves] = webWords[code];
+  const [account, unavailable, next, moves, pause] = webWords[code];
+  if (!pause) throw Error("Missing pause action for " + code);
   const id = code.replace("-", "");
   const table = Array.from(
     words.matchAll(
@@ -99,6 +100,7 @@ for (const code of languages) {
       "profile.unavailable": unavailable,
       "result.next": next,
       "result.moves": moves,
+      "action.pause": pause,
     }),
   );
 }

@@ -50,8 +50,7 @@ body.large {
   font-size: 120%;
   --hud: 1.2;
 }
-#sky,
-.previousSky,
+#backdrop,
 body:before,
 #motes {
   position: fixed;
@@ -62,8 +61,19 @@ body:before,
   z-index: -3;
   pointer-events: none;
 }
+#sky {
+  z-index: -2;
+}
+.previousSky {
+  z-index: -1;
+}
 #sky,
 .previousSky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center 36%;
 }
 body:before {
@@ -642,7 +652,7 @@ dialog::backdrop {
 dialog button {
   display: flex;
   margin: 12px auto 0;
-  width: 80%;
+  width: min(78%, 296px);
 }
 dialog h1 {
   margin-bottom: 20px;
@@ -754,7 +764,7 @@ output {
   left: 50%;
   translate: -50%;
   width: max-content;
-  max-width: 92vw;
+  max-width: calc(min(100%, var(--stage)) - 32px);
   z-index: 6;
   border-radius: 18px;
   background: #041825ed;
@@ -763,7 +773,7 @@ output {
   pointer-events: none;
 }
 .play {
-  padding: 0;
+  padding: 0 9px;
   gap: 0;
   justify-content: center;
   overflow: hidden;
@@ -785,12 +795,11 @@ output {
 body:has(.play) output {
   bottom: auto;
   top: calc(env(safe-area-inset-top) + 2px);
-  max-width: var(--panel);
-  padding: 6px 12px;
+  padding: 4px 12px;
 }
 #end {
   color: #ffaf9f;
-  border-color: #c87365;
+
   margin-top: 22px;
 }
 .game {
@@ -1158,10 +1167,12 @@ canvas:active {
     margin: auto;
     width: var(--stage);
     border-radius: 26px;
-    border: 1px solid #ffffff26;
+    border: 1px solid #06182ecd;
     box-shadow:
-      0 6px 28px #00122066,
-      0 0 0 100vmax #03112155;
+      inset 0 0 0 3px #01112480,
+      inset 0 0 16px #01112452,
+      0 8px 38px #000b1bcc,
+      0 0 0 100vmax #03112185;
     pointer-events: none;
     z-index: 5;
   }
@@ -1256,13 +1267,12 @@ canvas:active {
 }
 .results footer {
   justify-content: center;
-  width: 100%;
+  width: min(78%, 296px);
 }
 .results footer button {
-  min-width: 32%;
-}
-.results footer .cta {
-  width: 55%;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0.35em;
 }
 .crown {
   width: 100%;
@@ -1324,13 +1334,21 @@ body:not(.still) .crown span:has([src$="star-lit.webp"]):after {
     opacity: 0;
   }
 }
-.confetti {
+.canopy {
   position: fixed;
-  top: 10%;
-  width: 7px;
-  height: 12px;
+  inset: 0;
+  margin-inline: auto;
+  width: var(--stage);
+  overflow: hidden;
   pointer-events: none;
-  z-index: 5;
+  z-index: -1;
+}
+.canopy i {
+  position: absolute;
+  border-radius: 1px;
+}
+.results {
+  isolation: isolate;
 }
 .still #motes {
   display: none;
@@ -1405,8 +1423,12 @@ body:not(.still) .crown span:has([src$="star-lit.webp"]):after {
 .ribbon {
   background: linear-gradient(
     transparent,
-    color-mix(in srgb, var(--glow) 14%, transparent)
+    color-mix(in srgb, var(--glow) 20%, transparent)
   );
+  border-inline: 2px solid var(--glow);
+  box-shadow:
+    inset 0 0 1.4cqw var(--glow),
+    0 0 1cqw var(--glow);
 }
 .wave,
 .complete,
@@ -1416,6 +1438,13 @@ body:not(.still) .crown span:has([src$="star-lit.webp"]):after {
     0 0 3cqw var(--glow),
     inset 0 0 2cqw var(--glow);
   animation: anticipate 0.65s infinite alternate;
+}
+.complete {
+  background: color-mix(in srgb, var(--key) 22%, transparent);
+  box-shadow:
+    0 0 4cqw var(--key),
+    inset 0 0 3cqw var(--glow);
+  border-width: 3px;
 }
 .wave {
   background: linear-gradient(110deg, transparent 35%, #fff8, transparent 65%)
@@ -1474,16 +1503,40 @@ body:not(.still) .crown span:has([src$="star-lit.webp"]):after {
 }
 .orb {
   position: absolute;
-  z-index: 5;
+  z-index: 3;
   pointer-events: none;
-  width: 3cqw;
+  width: 4cqw;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: white;
-  box-shadow:
-    0 0 1cqw 1cqw var(--key),
-    0 0 3cqw 2cqw var(--glow);
-  margin: -1.5cqw;
+  margin: -2cqw;
+  opacity: 0;
+  background:
+    url(/assets/skins/lumen/ui/fx-star-flare.webp) center/contain no-repeat,
+    radial-gradient(circle, #fff6ca 5%, #ffc958 18%, transparent 55%);
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 1px 3px var(--glow));
+}
+.orb:before {
+  content: "";
+  position: absolute;
+  inset: 30% 37% -80%;
+  background: linear-gradient(#ffdd8077, transparent);
+  border-radius: 100%;
+}
+.orb:after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: #ffe27d;
+  clip-path: polygon(
+    50% 0,
+    62% 36%,
+    100% 50%,
+    62% 64%,
+    50% 100%,
+    38% 64%,
+    0 50%,
+    38% 36%
+  );
 }
 .game .goal .flare {
   position: absolute;
@@ -1624,6 +1677,9 @@ button {
 dialog button:not(.cta, #continue, #skip),
 .results footer button:not(.cta),
 .game #cancel {
+  border: 0;
+  box-shadow: none;
+  min-height: 44px;
   background: url(/assets/skins/lumen/ui/button-secondary.webp) center/100% 100%;
 }
 dialog button:not(.cta, #continue, #skip):active,
@@ -1639,30 +1695,64 @@ dialog button:not(.cta, #continue, #skip):active,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(110deg, transparent 42%, #fff7, transparent 58%);
+  background: linear-gradient(
+      110deg,
+      transparent 36%,
+      rgba(255, 255, 255, 0.28),
+      transparent 64%
+    )
+    100% 0/320% 100% no-repeat;
   animation: shine 5s infinite;
 }
 @keyframes shine {
   0%,
   76% {
-    translate: -100%;
+    background-position: 100% 0;
   }
   100% {
-    translate: 100%;
+    background-position: 0 0;
   }
 }
-body:not(.still) main > :not(dialog) {
+body:not(.still) main.enter > :not(dialog, .canopy) {
   animation: enter 0.26s backwards;
 }
-body:not(.still) main > :nth-child(2):not(dialog) {
+body:not(.still) main.enter > :nth-child(2):not(dialog) {
   animation-delay: 0.045s;
 }
-body:not(.still) main > :nth-child(3):not(dialog) {
+body:not(.still) main.enter > :nth-child(3):not(dialog) {
   animation-delay: 0.09s;
 }
 @keyframes enter {
   from {
     opacity: 0.35;
     translate: 0 6px;
+  }
+}
+
+.game aside .goal.done {
+  border-color: #85f3bd;
+  box-shadow:
+    0 0 1.4cqw #50ffaf66,
+    inset 0 0 2cqw #28a36e75;
+  color: #ffdf89;
+}
+.goal.done:after {
+  position: absolute;
+  right: -1cqw;
+  top: -1cqw;
+  content: "✓";
+  width: 3.5cqw;
+  line-height: 3.5cqw;
+  background: #08734c;
+  border-radius: 50%;
+  font: 900 2.8cqw/3.5cqw Nunito;
+  color: #fff4b1;
+}
+@media (min-width: 541px) {
+  .game #coach {
+    gap: 1cqw;
+    padding: 0.7cqw;
+    font-size: calc(max(11px, 2.8cqw) * var(--hud));
+    text-wrap: balance;
   }
 }

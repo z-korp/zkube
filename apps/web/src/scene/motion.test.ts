@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { backOut, chunks, landing, pitch, sweep, triad } from "./motion";
+import { slide, backOut, chunks, landing, pitch, sweep, triad } from "./motion";
 
 it("previews the first supported row and excludes the vacated cells", () => {
   const grid = Array<number>(80).fill(0);
@@ -29,4 +29,16 @@ it("caps sequential clears and resolves three victory stamps", () => {
     0, 2, 4, 7, 9, 12, 14, 16, 16,
   ]);
   expect(triad).toEqual([0, 4, 7]);
+});
+it("takes the release column from the last coordinate and compresses at either wall", () => {
+  const held = slide(7, 3, 7, 1, 1);
+  expect(held.dest).toBe(7);
+  expect(slide(5, 3, 7, 1, 1).dest).toBe(5);
+  for (const width of [1, 2, 3, 4]) {
+    for (const raw of [-1, 9]) {
+      const { x, sx } = slide(raw, 0, 8 - width, width, 1);
+      expect(x).toBe(raw < 0 ? width / 2 : 8 - width / 2);
+      expect(sx).toBeLessThan(width - 0.06);
+    }
+  }
 });

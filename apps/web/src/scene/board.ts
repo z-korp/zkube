@@ -12,8 +12,24 @@ import type { Board, Trace } from "../core/engine";
 import type { Move } from "@zkube/bridge";
 
 import { runes, tile, type Tile as Block } from "./materials";
-import { pitch, triad, sweep, clamp, landing, out, backOut } from "./motion";
-type Drag = { block: Block; x: number; min: number; max: number; dest: number };
+import {
+  slide,
+  pitch,
+  triad,
+  sweep,
+  clamp,
+  landing,
+  out,
+  backOut,
+} from "./motion";
+type Drag = {
+  raw: number;
+  block: Block;
+  x: number;
+  min: number;
+  max: number;
+  dest: number;
+};
 export async function createBoard(
   host: HTMLElement,
   realm: number,
@@ -278,11 +294,33 @@ export async function createBoard(
       if (t === 1) settling.delete(b);
     });
   }
+  let pointerId: number | undefined;
+  function capture(id: number, active: boolean) {
+    try {
+      if (active) canvas.setPointerCapture(id);
+      else if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "NotFoundError"))
+        throw error;
+      return false;
+    }
+    return true;
+  }
+  function position(held: Drag) {
+    const { block: b, min, max, raw } = held;
+    const { x, dest, sx, sy } = slide(raw, min, max, b.width, b.lift);
+    b.mesh.position.x = x;
+    b.mesh.scale.set(sx, sy, 1);
+    draw();
+    return dest;
+  }
   canvas.onpointerdown = (e) => {
-    if (busy || drag || !e.isPrimary || e.button !== 0) return;
+    if (busy || pointerId !== undefined || !e.isPrimary || e.button !== 0)
+      return;
     const { x, block } = pointer(e);
     if (!armed && !block) return;
-    canvas.setPointerCapture(e.pointerId);
+    if (!capture(e.pointerId, true)) return;
+    pointerId = e.pointerId;
     if (armed) {
       highlight(block);
       return;
@@ -295,7 +333,7 @@ export async function createBoard(
       max = col;
     while (min > 0 && !board.grid[row * 8 + min - 1]) min--;
     while (max + width < 8 && !board.grid[row * 8 + max + width]) max++;
-    const held = (drag = { x, block, min, max, dest: col });
+    const held = (drag = { x, block, min, max, dest: col, raw: col });
     mark("rail", min, row, max + width - min);
     feedback(8, col);
     mesh.position.z = 1.5;
@@ -307,11 +345,7 @@ export async function createBoard(
       const f = out(t);
       block.lift = f;
       mesh.position.y = row + 0.5 + 0.1 * f;
-      mesh.scale.set(
-        (width - 0.06) * (1.06 - 0.015 * f),
-        0.94 * (0.95 + 0.095 * f),
-        1,
-      );
+      position(held);
     });
   };
   canvas.onpointermove = (e) => {
@@ -325,12 +359,9 @@ export async function createBoard(
     }
     const held = drag,
       { block: b, min, max } = held;
-    const raw = b.col + x - held.x,
-      left = clamp(raw, min, max);
-    b.mesh.position.x =
-      left + b.width / 2 + 0.14 * Math.tanh((raw - left) / 0.6);
-    draw();
-    const dest = Math.round(left);
+    if (pointerId !== e.pointerId) return;
+    held.raw = b.col + x - held.x;
+    const dest = position(held);
     if (dest === held.dest) return;
     const direction = Math.sign(dest - held.dest);
     while (held.dest !== dest) {
@@ -373,8 +404,15 @@ export async function createBoard(
     else submit({ type: "Slide", row: b.row, start: b.col, dest });
   }
   canvas.onpointerup = (e) => {
-    if (!e.isPrimary || busy || e.button !== 0) return;
-    if (armed && canvas.hasPointerCapture(e.pointerId)) {
+    if (!e.isPrimary || busy || e.button !== 0 || pointerId !== e.pointerId)
+      return;
+    if (drag) {
+      drag.raw = drag.block.col + pointer(e).x - drag.x;
+      drag.dest = position(drag);
+    }
+    pointerId = undefined;
+    capture(e.pointerId, false);
+    if (armed) {
       const { block } = pointer(e);
       highlight();
       if (block)
@@ -387,7 +425,19 @@ export async function createBoard(
       else cancelAim();
     } else release();
   };
-  canvas.onpointercancel = () => (armed ? cancelAim() : release(true));
+  function cancelPointer() {
+    if (pointerId === undefined) return;
+    const id = pointerId;
+    pointerId = undefined;
+    capture(id, false);
+    release(true);
+  }
+  canvas.onlostpointercapture = canvas.onpointercancel = (e: PointerEvent) => {
+    if (pointerId !== e.pointerId) return;
+    cancelPointer();
+    if (armed) cancelAim();
+  };
+
   canvas.onpointerleave = () => {
     hover();
     if (armed && !busy) highlight();
@@ -646,8 +696,9 @@ export async function createBoard(
   return {
     present,
     celebrate,
+    cancelPointer,
     arm(value: boolean) {
-      if (drag) release(true);
+      cancelPointer();
       hover();
       armed = value;
       host.classList.toggle("armed", value);

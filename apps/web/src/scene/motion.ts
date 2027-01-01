@@ -36,3 +36,23 @@ const pentatonic = [0, 2, 4, 7, 9, 12, 14, 16];
 export const pitch = (chain: number) =>
   pentatonic[clamp(chain - 1, 0, pentatonic.length - 1)];
 export const triad = [0, 4, 7];
+export function slide(
+  raw: number,
+  min: number,
+  max: number,
+  width: number,
+  lift: number,
+) {
+  const left = clamp(raw, min, max);
+  const squeeze = 0.12 * Math.tanh(Math.abs(raw - left) / 0.6);
+  const span = Math.min(
+    width + 2 * Math.min(left - min, max - left) - 0.06,
+    (width - 0.06) * (1.06 - 0.015 * lift),
+  );
+  return {
+    x: left + width / 2,
+    dest: Math.round(left),
+    sx: span * (1 - squeeze),
+    sy: 0.94 * (0.95 + 0.095 * lift + 0.5 * squeeze),
+  };
+}

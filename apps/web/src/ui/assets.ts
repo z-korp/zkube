@@ -1,6 +1,8 @@
 const skin = "/assets/skins/lumen/";
 export const art = (realm: number, name: string, extension = "webp") =>
   skin + "realm-" + realm + "/" + name + "." + extension;
+export const starCount = (mask: number) =>
+  [1, 2, 4].filter((bit) => mask & bit).length;
 export const abilityIcon = (bonus: number) =>
   ["", "hammer", "totem", "wave"][bonus];
 export const guardian = (realm: number, name: string) =>

@@ -5,6 +5,7 @@ import {
   preload,
   tone,
   abilityIcon,
+  starCount,
   guardian,
   icon,
   effect,
@@ -27,7 +28,7 @@ type Play = {
   limit: number;
   pressure: number;
   t: (key: string, value?: number | string) => string;
-  notice: (text: string) => void;
+  notice: (text: string, anchor?: HTMLElement) => void;
   home: () => void;
   remote?: Awaited<ReturnType<Awaited<ReturnType<typeof connect>>["daily"]>>;
   advance: (move: Action) => { board: Board; events: Trace[] };
@@ -55,6 +56,7 @@ export function gameplay({
   advance,
 }: Play) {
   preload();
+  new Image().src = ui("button-secondary");
   const ability = abilityIcon(board.bonus);
   const image = (name: string) => guardian(realm, name);
   const daily = index === undefined;
@@ -84,14 +86,14 @@ export function gameplay({
   <aside><div id="pressure"></div>${goals.map(({ image, text }, i) => `<button class="goal" aria-label="${text}" data-goal="${i}">${image}<b></b></button>`).join("")}
   ${daily ? `<div><img src="${icon("clock")}"><time></time></div>` : ""}</aside></header>
   <div id="field"><div class="well"><i></i><img class="ledge" src="${art(realm, "ledge")}"></div><span>${t("board.next_row")}</span><div class="tray"></div></div>
-  <footer>${tool("pause", t("pause.title"))}<button id="cancel" hidden>${t("action.not_now")}</button><div id="coach">${coach}</div>
+  <footer>${tool("pause", t("action.pause"))}<button id="cancel" hidden>${t("action.not_now")}</button><div id="coach">${coach}</div>
   ${tool("bonus", t("bonus." + board.bonus + ".name"), ability)}${tool("reroll", t("board.reroll.confirm"))}</footer></section>
   <dialog><h1>${t("pause.title")}</h1>
   <button id="resume" class="cta">${t("action.resume")}</button>
   ${remote ? "" : `<button id="restart">${t("action.retry")}</button>`}
   <button id="end">${t("action.end_run")}</button>
   <button id="back">${t("tab.home")}</button></dialog>`;
-  for (const pose of ["celebrate", "defeated"]) new Image().src = image(pose);
+  for (const pose of ["celebrate", "surprised"]) new Image().src = image(pose);
   const sheet = main.querySelector("dialog")!;
   function tick() {
     const left = Math.max(0, resetAt - Math.floor(Date.now() / 1000));
@@ -196,6 +198,10 @@ export function gameplay({
         const dest = pill.getBoundingClientRect();
         const dx = dest.x + dest.width / 2 - box.x - left,
           dy = dest.y + dest.height / 2 - box.y - top;
+        const side = i || left > box.width / 2 ? 0.94 : 0.06;
+        const edge = box.width * side - left;
+        const shoulder = dy - box.width * 0.12;
+
         const orb = document.createElement("i");
         orb.className = "orb";
         orb.style.left = left + "px";
@@ -206,14 +212,19 @@ export function gameplay({
           ms = 480 + 70 * order;
         await animate(ms + delay, (t) => {
           const f = Math.max(0, (t * (ms + delay) - delay) / ms);
-          orb.style.opacity = f > 0 ? "1" : "0";
-          orb.style.translate = `${dx * f + (order % 2 ? -1 : 1) * box.width * 0.6 * f * (1 - f)}px ${dy * f - box.height * 0.35 * f * (1 - f)}px`;
+          orb.style.opacity = String(Math.min(1, f * 12, (1 - f) * 9));
+          const u = 1 - f;
+          const px = 3 * u * f * edge + f ** 3 * dx;
+          const py = 3 * u * f * f * (i ? dy : shoulder) + f ** 3 * dy;
+          orb.style.translate = `${px}px ${py}px`;
         });
         orb.remove();
         if (closed) return;
         pill.animate([{ scale: 1 }, { scale: 1.26 }, { scale: 1 }], {
           duration: 270,
         });
+        if (i && goals[i - 1].count && end >= goals[i - 1].count)
+          pill.classList.add("done");
         if (i && next.stars & ~board.stars & (1 << i)) {
           const flare = new Image();
           flare.src = ui(goals[i - 1].burst);
@@ -228,23 +239,11 @@ export function gameplay({
       }),
     );
   }
-  function update() {
-    pills.forEach((_, i) => counter(i, value(board, i)));
-
-    main
-      .querySelectorAll<HTMLImageElement>(".pips img")
-      .forEach(
-        (el, i) =>
-          (el.src = ui(board.stars & (1 << i) ? "star-lit" : "star-off")),
-      );
-    const remaining = limit - board.moves;
+  function moves(state: Board) {
+    const remaining = limit - state.moves;
     main
       .querySelector(".moves")!
       .classList.toggle("warm", remaining > 3 && remaining <= 6);
-    button("pressure").style.setProperty(
-      "--progress",
-      ((board.pressure % pressure) / pressure) * 100 + "%",
-    );
     main
       .querySelector(".moves")!
       .classList.toggle("urgent", remaining > 0 && remaining <= 3);
@@ -252,10 +251,27 @@ export function gameplay({
     main
       .querySelector(".moves")!
       .setAttribute("aria-label", t("level.moves", remaining));
+  }
+  function update() {
+    pills.forEach((_, i) => counter(i, value(board, i)));
+
+    const earned = starCount(board.stars);
+    main
+      .querySelectorAll<HTMLImageElement>(".pips img")
+      .forEach((el, i) => (el.src = ui(i < earned ? "star-lit" : "star-off")));
+    moves(board);
+    button("pressure").style.setProperty(
+      "--progress",
+      ((board.pressure % pressure) / pressure) * 100 + "%",
+    );
     main.querySelectorAll<HTMLButtonElement>(".goal").forEach((el, i) => {
       const goal = goals[i];
-      el.classList.toggle("done", !!(board.stars & (2 << i)));
-      el.onclick = () => notice(goal.text);
+      el.classList.toggle(
+        "done",
+        !!(board.stars & (2 << i)) ||
+          (goal.count > 0 && value(board, i + 1) >= goal.count),
+      );
+      el.onclick = () => notice(goal.text, el.parentElement!);
     });
     button("pressure").textContent =
       "×" + (1 + Math.floor(board.pressure / pressure) * 0.5);
@@ -294,7 +310,10 @@ export function gameplay({
     button("coach").hidden = value;
     scene?.arm(armed);
     bonus.setAttribute("aria-pressed", String(armed));
-    notice(armed ? t("board.notice." + ability) : "");
+    notice(
+      armed ? t("board.notice." + ability) : "",
+      armed ? pills[0] : undefined,
+    );
   }
   async function submit(move: Action) {
     if (!scene || busy || board.phase !== 1) return;
@@ -312,6 +331,8 @@ export function gameplay({
         remote && move.type !== "Finish"
           ? { board: await remote.board(move), events: [] }
           : advance(move);
+      if (closed) return;
+      moves(next.board);
       if (remote) {
         if (move.type === "Slide") effect("swipe");
         if (move.type === "Bonus") effect("bonus-activate");
@@ -331,7 +352,8 @@ export function gameplay({
       }
       board = next.board;
       if (board.phase >= 3) finish(move.type === "Finish");
-      else pose(combo > 1 ? "celebrate" : combo ? "satisfied" : "idle");
+      else if (combo || earned || perfect) pose("celebrate", 550);
+      else pose("idle");
     } catch {
       notice(t("board.notice.unavailable"));
     } finally {
@@ -349,7 +371,7 @@ export function gameplay({
       scene?.celebrate();
       hop(true);
     }
-    pose(won ? "celebrate" : "defeated");
+    pose(won ? "celebrate" : "surprised");
     effect(
       !won
         ? "over"
@@ -364,7 +386,10 @@ export function gameplay({
     );
   }
   back.onclick = home;
-  button("pause").onclick = () => sheet.showModal();
+  button("pause").onclick = () => {
+    scene?.cancelPointer();
+    sheet.showModal();
+  };
   button("resume").onclick = () => sheet.close();
   if (!remote) button("restart").onclick = restart;
 
@@ -382,7 +407,12 @@ export function gameplay({
   document.addEventListener(
     "keydown",
     (e) => {
-      if (e.key === "Escape") arm(false);
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (e.repeat) return;
+      if (armed) arm(false);
+      else if (sheet.open) sheet.close();
+      else button("pause").click();
     },
     options,
   );
@@ -399,6 +429,7 @@ export function gameplay({
   document.addEventListener(
     "pointerdown",
     (e) => {
+      if (!armed && e.composedPath().includes(field)) notice("");
       if (
         armed &&
         e.target instanceof Node &&
