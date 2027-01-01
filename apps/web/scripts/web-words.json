@@ -3,72 +3,84 @@
     "Realms Account",
     "Realms sign-in is unavailable. Your progress is saved on this device.",
     "Next level",
-    "Moves used"
+    "Moves used",
+    "Pause"
   ],
   "de": [
     "Realms-Konto",
     "Die Realms-Anmeldung ist nicht verfügbar. Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
     "Nächstes Level",
-    "Verbrauchte Züge"
+    "Verbrauchte Züge",
+    "Pausieren"
   ],
   "es": [
     "Cuenta de Realms",
     "No puedes iniciar sesión en Realms ahora. Tu progreso se guarda en este dispositivo.",
     "Siguiente nivel",
-    "Movimientos usados"
+    "Movimientos usados",
+    "Pausar"
   ],
   "fr": [
     "Compte Realms",
     "Connexion à Realms indisponible. Ta progression est enregistrée sur cet appareil.",
     "Niveau suivant",
-    "Coups joués"
+    "Coups joués",
+    "Mettre en pause"
   ],
   "id": [
     "Akun Realms",
     "Saat ini kamu tidak bisa masuk ke Realms. Progres tersimpan di perangkat ini.",
     "Level berikutnya",
-    "Langkah terpakai"
+    "Langkah terpakai",
+    "Jeda"
   ],
   "ja": [
     "Realms アカウント",
     "Realms にログインできません。進行状況はこの端末に保存されています。",
     "次のレベル",
-    "使用した手数"
+    "使用した手数",
+    "一時停止"
   ],
   "ko": [
     "Realms 계정",
     "Realms에 로그인할 수 없습니다. 진행 상황은 이 기기에 저장됩니다.",
     "다음 레벨",
-    "사용한 이동 횟수"
+    "사용한 이동 횟수",
+    "일시 정지"
   ],
   "pt-BR": [
     "Conta Realms",
     "Não é possível entrar no Realms agora. Seu progresso está salvo neste dispositivo.",
     "Próximo nível",
-    "Jogadas usadas"
+    "Jogadas usadas",
+    "Pausar"
   ],
   "ru": [
     "Аккаунт Realms",
     "Вход в Realms недоступен. Прогресс сохранён на этом устройстве.",
     "Следующий уровень",
-    "Ходов сделано"
+    "Ходов сделано",
+    "Приостановить"
   ],
   "tr": [
     "Realms hesabı",
     "Realms oturumu açılamıyor. İlerlemen bu cihaza kaydedildi.",
     "Sonraki seviye",
-    "Kullanılan hamle"
+    "Kullanılan hamle",
+    "Duraklat"
   ],
   "vi": [
     "Tài khoản Realms",
     "Hiện không thể đăng nhập Realms. Tiến trình đã được lưu trên thiết bị này.",
     "Màn tiếp theo",
-    "Số lượt đã dùng"
+    "Số lượt đã dùng",
+    "Tạm dừng"
   ],
   "zh-Hans": [
     "Realms 账号",
     "暂时无法登录 Realms。进度已保存在此设备上。",
     "下一关",
-    "已用步数"
+    "已用步数",
+    "暂停"
   ]
 }

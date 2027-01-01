@@ -3,6 +3,7 @@ import { engine, type Board, type Catalog } from "./core/engine";
 import {
   art,
   abilityIcon,
+  starCount,
   volume,
   guardian,
   icon,
@@ -14,7 +15,8 @@ import {
 import { packStars, unpackStars } from "@zkube/bridge";
 import { zkube } from "@zkube/bridge/deployments.json";
 import type { connect } from "./core/chain";
-import { gameplay } from "./ui/play";
+import { triad, out } from "./scene/motion";
+import { gameplay, goalValue, type NoticeAnchor } from "./ui/play";
 
 type Account = Awaited<ReturnType<typeof connect>>;
 type Words = Record<string, string | Record<string, string>>;
@@ -28,7 +30,13 @@ const main = document.querySelector("main")!,
   toast = document.querySelector("output")!;
 const get = (id: string) => document.getElementById(id)!;
 let messageTimer = 0;
-function notice(text: string) {
+function notice(text: string, anchor?: NoticeAnchor) {
+  toast.classList.toggle("above", !!anchor && "above" in anchor);
+  toast.style.top = !anchor
+    ? ""
+    : "above" in anchor
+      ? anchor.above.getBoundingClientRect().top + "px"
+      : anchor.below.getBoundingClientRect().bottom + 6 + "px";
   toast.hidden = !text;
   toast.textContent = text;
   clearTimeout(messageTimer);
@@ -37,7 +45,7 @@ function notice(text: string) {
 }
 
 async function start() {
-  const lang = localStorage.getItem("lang") ?? "en";
+  let lang = localStorage.getItem("lang") ?? "en";
   document.documentElement.lang = lang;
   const [{ instance }, catalog, en, translation] = await Promise.all([
     WebAssembly.instantiateStreaming(fetch("/zkube_core_ffi.wasm")),
@@ -45,10 +53,10 @@ async function start() {
     json<Words>("words/en"),
     lang === "en" ? {} : json<Words>("words/" + lang),
   ]);
-  const words: Words = { ...en, ...translation };
+  let words: Words = { ...en, ...translation };
   const core = engine(instance, catalog);
   document.body.dataset.abi = String(core.version);
-  const plural = new Intl.PluralRules(lang);
+  let plural = new Intl.PluralRules(lang);
   function t(key: string, value: number | string = "") {
     const entry = words[key];
     const text =
@@ -121,14 +129,39 @@ async function start() {
     );
   }
   preferences();
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || reduced()) return;
+    const sky = get("sky");
+    sky.style.setProperty("--px", 6 - (12 * e.clientX) / innerWidth + "px");
+    sky.style.setProperty("--py", 6 - (12 * e.clientY) / innerHeight + "px");
+  });
   function show(tab: string, realm: number, content: string, song = "level") {
     cleanup();
     notice("");
     cleanup = () => {};
     clearInterval(clock);
+    const entering = view !== tab;
     view = tab;
     const sky = get("sky") as HTMLImageElement;
-    sky.src = art(realm, tab === "campaign" ? "map" : "background");
+    const path = art(realm, tab === "campaign" ? "map" : "background");
+    if (sky.getAttribute("src") !== path) {
+      document.querySelector(".previousSky")?.remove();
+      sky.onload = null;
+      if (sky.naturalWidth && !reduced()) {
+        const old = sky.cloneNode() as HTMLImageElement;
+        old.removeAttribute("id");
+        old.className = "previousSky";
+        sky.after(old);
+        sky.onload = () => {
+          const fade = old.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 420,
+            fill: "forwards",
+          });
+          fade.onfinish = () => old.remove();
+        };
+      }
+      sky.src = path;
+    }
     const { source, shafts, moteDp, moteDrift } = catalog.lights[realm - 1];
     const skyFx = get("motes");
     skyFx.style.cssText = `--source-x:${source[0] * 100}%;--source-y:${source[1] * 100}%;--drift:${moteDrift};--mote:url('${art(realm, "mote")}')`;
@@ -147,7 +180,7 @@ async function start() {
         (_, i) =>
           `<i style="left:${(i * 37) % 100}%;width:${moteDp * (0.75 + (i % 5) / 8)}px;animation-delay:-${i * 7}s;animation-duration:${innerHeight / (8 + (i % 11))}s"></i>`,
       ).join("");
-    main.className = tab;
+    main.className = tab + (entering ? " enter" : "");
     main.innerHTML = content;
     nav.hidden = tab === "play" || tab === "results";
     nav.replaceChildren();
@@ -176,10 +209,11 @@ async function start() {
       .replace("{#realm}", String(r))
       .replace("{#total}", String(catalog.guardians.length));
   const levelLabel = (i: number) => t("level.play", (i % 10) + 1);
-  function starStrip(count: number) {
-    return Array.from({ length: 3 }, (_, i) =>
-      img(ui(i < count ? "star-lit" : "star-off")),
-    ).join("");
+  function starStrip(count: number, seats = false) {
+    return Array.from({ length: 3 }, (_, i) => {
+      const star = img(ui(i < count ? "star-lit" : "star-off"));
+      return seats ? `<span style="--i:${i}">${star}</span>` : star;
+    }).join("");
   }
   function stars(r: number) {
     const levels = progress.stars.slice((r - 1) * 10, r * 10);
@@ -357,7 +391,7 @@ async function start() {
               : "open";
       const { x, y } = path[i];
       const pips = starStrip(count);
-      return `<button aria-label="${levelLabel(index)}" class="${node}" style="left:${x * 100}%;top:${y * 100}%;background-image:url('${art(r, "map-node-" + node)}')" ${open ? "" : "disabled"} data-index="${index}">${final ? img(portrait(r)) : open ? i + 1 : ""}${!open ? img(icon("lock")) : ""}${open || final ? `<small>${pips}</small>` : ""}</button>`;
+      return `<button aria-label="${open ? levelLabel(index) : t("level.title", (index % 10) + 1) + " · " + t("arena.profile.locked")}" class="${node}" style="left:${x * 100}%;top:${y * 100}%;background-image:url('${art(r, "map-node-" + node)}')" ${open ? "" : "disabled"} data-index="${index}">${final ? img(portrait(r)) : open ? i + 1 : ""}${!open ? img(icon("lock")) : ""}${open || final ? `<small>${pips}</small>` : ""}</button>`;
     });
     const next = Math.min(first + 9, resume());
     show(
@@ -411,14 +445,28 @@ async function start() {
     for (const input of main.querySelectorAll<
       HTMLInputElement | HTMLSelectElement
     >("select,input[type=checkbox]"))
-      input.onchange = () => {
+      input.onchange = async () => {
+        if (input.id === "lang") {
+          const chosen = input.value;
+          const next =
+            chosen === "en" ? {} : await json<Words>("words/" + chosen);
+          if (!input.isConnected || input.value !== chosen) return;
+          lang = chosen;
+          document.documentElement.lang = lang;
+          plural = new Intl.PluralRules(lang);
+          words = { ...en, ...next };
+          localStorage.setItem("lang", lang);
+          settings();
+          get("lang").focus();
+          return;
+        }
         localStorage.setItem(
           input.id,
           input instanceof HTMLInputElement
             ? String(input.checked)
             : input.value,
         );
-        if (input.id === "lang") location.reload();
+
         preferences();
       };
   }
@@ -538,12 +586,14 @@ async function start() {
           c.value === value &&
           (!c.count || c.count === count),
       )!;
+      const sprite =
+        caption.pictograms[catalog.guardians[realm - 1][0] - 1] ?? "goal-score";
+      const burst = sprite.startsWith("goal-burst-")
+        ? sprite
+        : sprite.replace("goal-", "goal-burst-");
       return {
-        image: pictogram(
-          caption.pictograms[catalog.guardians[realm - 1][0] - 1] ??
-            "goal-score",
-          caption.chip,
-        ),
+        image: pictogram(sprite, caption.chip),
+        burst: catalog.bursts.includes(burst) ? burst : "goal-burst-spark",
         text: t(String(caption.words)),
         count,
       };
@@ -589,7 +639,7 @@ async function start() {
     const previous = index === undefined ? best : progress.stars[index];
     function results(final: Board, ended: boolean) {
       const daily = index === undefined;
-      const stars = [1, 2, 4].filter((bit) => final.stars & bit).length;
+      const stars = starCount(final.stars);
       const next = !daily && stars > 0 && progress.unlocked[index + 1];
       const improved = (daily ? final.dailyScore : stars) > previous;
       const cleared = final.phase === 3;
@@ -609,11 +659,11 @@ async function start() {
       }
       const pose = (daily ? final.dailyScore > 0 : cleared)
         ? "celebrate"
-        : "defeated";
+        : "surprised";
 
       function row(label: string, value: number, count = 0, bit = 0) {
         const met = !!(final.stars & bit);
-        return `<div><span>${label}</span><b>${met ? "✓ " : ""}${met ? Math.max(count, value) : value}${count ? " / " + count : ""}</b></div>`;
+        return `<div><span>${label}</span><b>${met ? "✓ " : ""}${value}${count ? " / " + count : ""}</b></div>`;
       }
       const rows = daily
         ? row(t("goal.score"), final.dailyScore) +
@@ -623,7 +673,12 @@ async function start() {
         : row(t("goal.score"), final.score, local!.target, 1) +
           goals
             .map((goal, i) =>
-              row(goal.text, final.progress[i], goal.count, 2 << i),
+              row(
+                goal.text,
+                goalValue(final, i, goal.count),
+                goal.count,
+                2 << i,
+              ),
             )
             .join("");
       const actions = daily
@@ -635,13 +690,32 @@ async function start() {
         `
         <section><h2>${daily ? t("daily.today") : name(realm) + " · " + t("level.title", (index % 10) + 1)}</h2>
         <h1>${t("result." + title())}</h1>
-        ${daily ? "" : `<div class="crown">${starStrip(stars)}</div>`}
+        ${daily ? "" : `<div class="crown">${starStrip(stars, true)}</div>`}
         <article><header>${img(guardian(realm, pose))}<p>${t("guardian." + realm + "." + guardianLine())}</p></header>
         ${rows}${improved ? `<h2>${t("result.new_best")}</h2>` : ""}</article>
         ${remote ? '<div id="settlement"></div>' : ""}
         ${actions}</section>`,
       );
 
+      const score = main.querySelector<HTMLElement>(".results b")!;
+      const text = score.innerText;
+      const number = Number(text.match(/\d+/)?.[0]);
+      if (!reduced() && number) {
+        const start = performance.now();
+        score.setAttribute("aria-label", text);
+        score.setAttribute("aria-busy", "true");
+        clock = window.setInterval(() => {
+          const t = Math.min(1, (performance.now() - start) / 700);
+          score.textContent = text.replace(
+            /\d+/,
+            String(Math.round(number * out(t))),
+          );
+          if (t === 1) {
+            clearInterval(clock);
+            score.removeAttribute("aria-busy");
+          }
+        }, 30);
+      }
       if (daily) {
         get("home").onclick = home;
         if (remote) void settle(remote.finish);
@@ -649,7 +723,63 @@ async function start() {
         return;
       }
       const sockets = main.querySelector(".crown")!;
-      main.querySelector("section")!.onclick = () =>
+      const section = main.querySelector("section")!;
+      if (!reduced()) {
+        const lit = sockets.querySelectorAll<HTMLImageElement>(
+          'img[src$="star-lit.webp"]',
+        );
+        lit.forEach((star, i) => {
+          star.addEventListener(
+            "animationstart",
+            () => {
+              if (!star.isConnected) return;
+              effect("star", triad[i]);
+              const size = 2 + i * 2;
+              section.animate(
+                [
+                  { transform: "translateY(0)" },
+                  { transform: `translateY(${size}px)` },
+                  { transform: `translateY(${-size / 2}px)` },
+                  { transform: "translateY(0)" },
+                ],
+                { duration: 170, delay: 180 },
+              );
+              if (i === 2) {
+                const canopy = document.createElement("div");
+                canopy.className = "canopy";
+                canopy.setAttribute("aria-hidden", "true");
+                main.prepend(canopy);
+                for (let k = 0; k < 36; k++) {
+                  const spark = document.createElement("i");
+                  const side = k % 2 ? -1 : 1;
+                  const angle = (k * 137) % 360;
+                  const size = 4 + ((k * 7) % 5);
+                  spark.style.cssText = `left:${(k * 37) % 100}%;top:-${3 + ((k * 11) % 26)}%;width:${size}px;height:${size * 1.6}px;background:${["#ffcb55", "#6effeb", "#ff8966"][k % 3]}`;
+                  canopy.append(spark);
+                  const fall = spark.animate(
+                    Array.from({ length: 6 }, (_, j) => ({
+                      transform: `translate(${side * 18 * Math.sin(j * 1.6)}px,${j * 22}dvh) rotate(${angle + j * side * 85}deg)`,
+                      opacity: j === 5 ? 0 : 1,
+                    })),
+                    {
+                      delay: (k * 71) % 480,
+                      duration: 1600 + ((k * 43) % 650),
+                      easing: "ease-in",
+                      fill: "backwards",
+                    },
+                  );
+                  fall.onfinish = () => {
+                    spark.remove();
+                    if (!canopy.childElementCount) canopy.remove();
+                  };
+                }
+              }
+            },
+            { once: true },
+          );
+        });
+      }
+      section.onclick = () =>
         sockets.getAnimations({ subtree: true }).forEach((a) => a.finish());
       if (next) get("next").onclick = () => play(index + 1);
       get("retry").onclick = () => play(index);

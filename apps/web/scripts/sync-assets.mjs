@@ -75,7 +75,8 @@ const { themes, skins, guardianRules, constraintCaptions, wordCount } =
 const words = read(join(generated, "Words.g.cs"));
 const webWords = JSON.parse(read(new URL("./web-words.json", import.meta.url)));
 for (const code of languages) {
-  const [account, unavailable, next, moves] = webWords[code];
+  const [account, unavailable, next, moves, pause] = webWords[code];
+  if (!pause) throw Error("Missing pause action for " + code);
   const id = code.replace("-", "");
   const table = Array.from(
     words.matchAll(
@@ -99,6 +100,7 @@ for (const code of languages) {
       "profile.unavailable": unavailable,
       "result.next": next,
       "result.moves": moves,
+      "action.pause": pause,
     }),
   );
 }
@@ -108,12 +110,23 @@ const colors = themes.map((t) =>
 writeFileSync(
   join(out, "assets/game.json"),
   JSON.stringify({
+    bursts: readdirSync(join(assets, "skins/lumen/ui"))
+      .filter((f) => f.startsWith("goal-burst-") && f.endsWith(".png"))
+      .map((f) => f.slice(0, -4)),
     languages,
     levels,
     guardians,
     colors,
     lights: skins.find((s) => s.id === "lumen").realms.map((r) => r.light),
-    rails: themes.map((t) => t.guardian.railY),
+    rails: themes.map((t, i) => {
+      const contact = JSON.parse(
+        read(join(assets, "theme-" + (i + 1), "boss/contact.json")),
+      );
+      const rail = contact.rail_y_px / contact.canvas_px[1];
+      if (rail !== t.guardian.railY)
+        throw Error("Guardian rail mismatch for realm " + (i + 1));
+      return rail;
+    }),
     rules: guardians.map(([bonus, trigger, threshold]) => {
       const rule = guardianRules.find(
         (r) =>
