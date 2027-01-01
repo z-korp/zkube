@@ -565,11 +565,11 @@ async function exercise(page, name, width, height) {
   await page.click("#pause");
   await page.click("#end");
   await page.waitForSelector(".results #retry");
+  await capture("defeat");
   const retry = await page.locator("#retry").boundingBox();
   const mapBack = await page.locator("#mapBack").boundingBox();
   assert.equal(retry.y, mapBack.y);
   assert.equal(retry.height, mapBack.height);
-  await capture("defeat");
   assert.equal(
     await page.locator('.results header img[src$="/surprised.webp"]').count(),
     1,
