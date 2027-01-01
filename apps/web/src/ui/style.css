@@ -1052,12 +1052,14 @@ canvas:active {
   pointer-events: none;
 }
 #field strong {
+  flex-direction: column;
+  gap: 1cqw;
   z-index: 4;
   font-family: var(--display);
   white-space: nowrap;
   paint-order: stroke fill;
   -webkit-text-stroke: 0.9cqw #351804;
-  translate: -50%;
+  translate: -50% -50%;
   font-size: 7cqw;
   color: var(--gold);
 
@@ -1091,8 +1093,11 @@ canvas:active {
   50% {
     scale: 1;
   }
+  70% {
+    opacity: 1;
+  }
   to {
-    translate: -50% -16cqw;
+    translate: -50% calc(-50% - 16cqw);
     opacity: 0;
   }
 }
