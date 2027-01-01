@@ -8,6 +8,7 @@ type Native = WebAssembly.Exports & {
   zkube_core_call(...args: number[]): number;
 };
 export type Catalog = {
+  bursts: string[];
   paths: { x: number; y: number }[][];
   captions: {
     kind: number;

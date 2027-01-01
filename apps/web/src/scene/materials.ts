@@ -147,7 +147,8 @@ export function runes(
         b.threat,
         0,
       );
-      if (b === ghost) return;
+      if (b === ghost || b.dissolve >= (b.col + b.width) / 8 || m.scale.y < 0.1)
+        return;
       shadow.position.set(
         m.position.x + 0.06 * b.lift,
         m.position.y - 0.05 - 0.09 * b.lift,

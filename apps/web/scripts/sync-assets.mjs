@@ -108,6 +108,9 @@ const colors = themes.map((t) =>
 writeFileSync(
   join(out, "assets/game.json"),
   JSON.stringify({
+    bursts: readdirSync(join(assets, "skins/lumen/ui"))
+      .filter((f) => f.startsWith("goal-burst-") && f.endsWith(".png"))
+      .map((f) => f.slice(0, -4)),
     languages,
     levels,
     guardians,

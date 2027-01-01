@@ -544,12 +544,14 @@ async function start() {
           c.value === value &&
           (!c.count || c.count === count),
       )!;
+      const sprite =
+        caption.pictograms[catalog.guardians[realm - 1][0] - 1] ?? "goal-score";
+      const burst = sprite.startsWith("goal-burst-")
+        ? sprite
+        : sprite.replace("goal-", "goal-burst-");
       return {
-        image: pictogram(
-          caption.pictograms[catalog.guardians[realm - 1][0] - 1] ??
-            "goal-score",
-          caption.chip,
-        ),
+        image: pictogram(sprite, caption.chip),
+        burst: catalog.bursts.includes(burst) ? burst : "goal-burst-spark",
         text: t(String(caption.words)),
         count,
       };

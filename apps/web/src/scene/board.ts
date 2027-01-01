@@ -12,7 +12,7 @@ import type { Board, Trace } from "../core/engine";
 import type { Move } from "@zkube/bridge";
 
 import { runes, tile, type Tile as Block } from "./materials";
-import { sweep, clamp, landing, out, backOut } from "./motion";
+import { pitch, triad, sweep, clamp, landing, out, backOut } from "./motion";
 type Drag = { block: Block; x: number; min: number; max: number; dest: number };
 export async function createBoard(
   host: HTMLElement,
@@ -57,6 +57,14 @@ export async function createBoard(
     seconds = 0,
     hitStopTimer = 0,
     nap = 0;
+  let trauma = 0,
+    impact = 0;
+  function shake(px: number) {
+    if (reduced()) return;
+    trauma = 1;
+    impact = px;
+    draw();
+  }
   const jobs = new Set<(dt: number) => void>();
   function draw() {
     if (!closed && !frame) {
@@ -74,6 +82,10 @@ export async function createBoard(
       seconds += dt;
       for (const job of jobs) job(dt);
     }
+    trauma = still ? 0 : Math.max(0, trauma - dt / (0.16 + impact * 0.009));
+    const offset = (trauma ** 2 * impact * 8.2) / Math.max(1, host.clientWidth);
+    camera.position.x = offset * Math.sin(now * 0.14);
+    camera.position.y = offset * Math.cos(now * 0.11);
     const active = fx.tick(frozen ? 0 : still ? 10 : dt);
     if (aim && board.bonus === 1 && !still)
       aim.mesh.position.x =
@@ -84,7 +96,8 @@ export async function createBoard(
       Math.max(Number(canvas.dataset.calls ?? 0), renderer.info.render.calls),
     );
     frame = 0;
-    if (jobs.size || active || frozen || (!still && (drag || armed))) draw();
+    if (trauma || jobs.size || active || frozen || (!still && (drag || armed)))
+      draw();
     else if (!still && !busy) {
       const phase = seconds % 5;
       if (phase < 3.6) draw();
@@ -367,10 +380,12 @@ export async function createBoard(
   canvas.onpointerleave = () => {
     if (armed && !busy) highlight();
   };
-  async function move(group: Trace[]) {
+  async function move(group: Trace[], removed: Block[] = []) {
     const starts = new Map<Block, Block["mesh"]["position"]>();
     for (const { p } of group) {
-      const b = blocks.find((b) => b.row === p[1] && b.col === p[2])!;
+      const b = blocks.find(
+        (b) => !removed.includes(b) && b.row === p[1] && b.col === p[2],
+      )!;
       if (!starts.has(b)) starts.set(b, b.mesh.position.clone());
       b.row = p[3];
       b.col = p[4];
@@ -387,26 +402,43 @@ export async function createBoard(
       ...Array.from(starts, ([b, start]) => start.y - b.row - 0.5),
     );
     const drop = Math.min(280, Math.max(80, 110 * Math.sqrt(distance)));
-    const duration = drop + 140;
+    const landed = new Set<Block>();
+    const duration =
+      drop +
+      140 +
+      Math.min(90, Math.max(...Array.from(starts.keys(), (b) => b.col * 18)));
     await tween(duration, (t) => {
       for (const [b, start] of starts) {
         const dy = start.y - b.row - 0.5,
           land = drop * Math.sqrt(Math.max(0, dy) / distance);
-        const elapsed = t * duration;
+        const elapsed = Math.max(0, t * duration - Math.min(90, b.col * 18));
+        if (!reduced() && elapsed >= land && !landed.has(b)) {
+          landed.add(b);
+          fx.dust(b.mesh.position.x, b.row);
+          tone("land", dy, b.mesh.position.x);
+        }
         const progress = land ? Math.min(1, elapsed / land) : 1;
         const bounce = Math.max(0, Math.min(1, (elapsed - land) / 140));
         const squash = 0.14 * Math.sin(2 * Math.PI * bounce) * (1 - bounce);
         b.mesh.position.y = start.y - dy * progress ** 2 - 0.47 * squash;
         b.mesh.scale.set(
           (b.width - 0.06) * (1 + 0.6 * squash),
-          0.94 * (1 - squash),
+          0.94 * (1 - squash + (progress < 1 ? 0.06 * progress : 0)),
           1,
         );
       }
     });
   }
-  async function clear({ kind, p }: Trace, clears: number) {
-    const line = kind === 2;
+  async function clear(
+    { kind, p }: Trace,
+    clears: number,
+    fall: Trace[],
+    reward: (x: number, y: number) => void,
+  ) {
+    const line = kind === 2,
+      hammer = !line && p[0] === 1,
+      totem = !line && p[0] === 2,
+      wave = !line && p[0] === 3;
     const removed = blocks.filter(
       (b) =>
         b.row >= 0 &&
@@ -414,76 +446,183 @@ export async function createBoard(
           ? (p[0] + 256 * p[1]) & (1 << b.row)
           : p[1 + b.row] & (1 << b.col)),
     );
-    effect(line ? "explode" : "bonus-activate");
-    if (!removed.length) return;
 
-    const rows = line ? [...new Set(removed.map((b) => b.row))] : [];
-    if (!reduced()) {
-      hitStopTimer = clears >= 2 || rows.length > 1 ? 0.065 : 0.04;
-      for (const b of removed) b.flash = 0.8;
-      fx.clear(removed, Math.max(rows.length, clears), rows);
+    if (!removed.length) return;
+    const rows = line || wave ? [...new Set(removed.map((b) => b.row))] : [];
+    const strength = Math.max(rows.length, clears);
+    const area = removed.reduce((n, b) => n + b.width, 0);
+    const x =
+      removed.reduce((n, b) => n + b.width * (b.col + b.width / 2), 0) / area;
+    const y = removed.reduce((n, b) => n + b.width * (b.row + 0.5), 0) / area;
+    if (totem || hammer) {
+      if (totem) highlight(removed[0]);
+      await tween(hammer ? 160 : 230, (t) => {
+        for (const b of removed) {
+          b.highlight = t;
+          if (hammer) b.mesh.position.y = y + 0.4 * Math.sin(Math.PI * t);
+        }
+      });
+      highlight();
     }
+    effect(line ? "explode" : "bonus-activate", pitch(clears), x);
+    if (totem) triad.forEach((n) => tone("chime", n));
+    if (!reduced()) {
+      hitStopTimer = hammer || strength >= 2 ? 0.065 : 0.04;
+      shake(hammer || wave || strength >= 3 ? 7 : strength >= 2 ? 4.5 : 2.5);
+      if (hammer) fx.burst(x, y, 5);
+      if (totem) fx.pulse("#ffda74");
+      for (const b of removed) b.flash = 0.8;
+      fx.clear(removed, strength, rows);
+    }
+    reward(x, y);
     const duration = 220 + 35 * Math.max(0, rows.length - 1);
-    await tween(duration, (t) => {
+    const wipe = tween(duration, (t) => {
       for (const b of removed) {
-        const progress = sweep(
+        const f = clamp(
           (t * duration - 35 * Math.max(0, rows.indexOf(b.row))) / 220,
         );
-        b.flash = 0.8 * (1 - progress);
-        b.dissolve = progress;
+        b.flash = 0.8 * (1 - sweep(f));
+        b.dissolve = rows.length ? sweep(f) : 0;
+        if (!rows.length)
+          b.mesh.scale.set(
+            (b.width - 0.06) * (1 - f * f),
+            0.94 * (1 - f * f),
+            1,
+          );
       }
     });
+    if (fall.length) {
+      await tween(duration * 0.65, () => {});
+      if (!closed) await move(fall, removed);
+    }
+    await wipe;
     blocks = blocks.filter((b) => !removed.includes(b));
   }
   async function insert(row: number[]) {
+    host.classList.add("rising");
+    await tween(70, () => {});
+    const previous = blocks;
     blocks = blocks.filter((b) => b.row >= 0);
-    add(row, previewRow);
+    add(row, previewRow, previous);
     const rising = blocks.map((b) => {
       const from = b.mesh.position.y;
       b.row = b.row < 0 ? 0 : b.row + 1;
 
       return { b, from };
     });
-    host.classList.add("rising");
+
     await tween(260, (t) => {
-      const f = 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+      const f = backOut(t, 1.5);
       for (const { b, from } of rising)
         b.mesh.position.y = from + (b.row + 0.5 - from) * f;
     });
     host.classList.remove("rising");
+    if (!reduced())
+      for (const { b } of rising) if (!b.row) fx.dust(b.mesh.position.x, 0);
   }
-  async function present(next: Board, events: Trace[], points: number) {
+
+  async function preview(row: number[], inserted: boolean) {
+    const old = blocks.filter((b) => b.row < 0);
+    async function flip(list: Block[], incoming: boolean) {
+      const ms = 120 + 22 * Math.max(0, list.length - 1);
+      await tween(ms, (t) =>
+        list.forEach((b, i) => {
+          const f = clamp((t * ms - i * 22) / 120);
+          b.mesh.rotation.y = (Math.PI / 2) * (incoming ? 1 - f : f);
+          b.highlight = Math.sin(Math.PI * f);
+        }),
+      );
+    }
+    if (!inserted) {
+      tone("chime", 7);
+      await flip(old, false);
+    }
+    blocks = blocks.filter((b) => b.row >= 0);
+    add(row, previewRow);
+    const fresh = blocks.filter((b) => b.row < 0);
+    if (inserted)
+      await tween(180, (t) => {
+        for (const b of fresh)
+          b.mesh.position.y = previewRow + 0.5 + out(t) - 1;
+      });
+    else {
+      if (!reduced()) fresh.forEach(fx.release);
+      await flip(fresh, true);
+    }
+  }
+  function celebrate() {
+    if (reduced()) return;
+    fx.celebrate();
+    shake(9);
+  }
+  async function present(
+    next: Board,
+    events: Trace[],
+    reward: (
+      x: number,
+      y: number,
+      combo: number,
+      animate: typeof tween,
+    ) => Promise<void>,
+  ) {
     let combo = 0,
-      clears = 0;
+      clears = 0,
+      inserted = false;
+    let flight = Promise.resolve();
+    const last = events.findLastIndex((e) => e.kind === 2 || e.kind === 4);
+    function group(i: number, gravity: number) {
+      const list: Trace[] = [];
+      while (events[i]?.kind === 1 && events[i].p[0] === gravity)
+        list.push(events[i++]);
+      return list;
+    }
     for (let i = 0; i < events.length && !closed; i++) {
       const event = events[i];
-      if (event.kind === 1) {
-        const group = [event];
-        while (events[i + 1]?.kind === 1 && events[i + 1].p[0] === event.p[0])
-          group.push(events[++i]);
-        await move(group);
-      } else if (event.kind === 2 || event.kind === 4) {
-        if (event.kind === 2)
-          combo +=
-            (event.p[0] + 256 * event.p[1]).toString(2).split("1").length - 1;
-        if (event.kind === 2) clears++;
-        await clear(event, clears);
-      } else if (event.kind === 3) {
-        await insert(event.p);
-      } else if (event.kind === 8 && !reduced()) {
-        fx.burst(4, 5, 10.4);
-      } else if (event.kind === 5) {
-        board = { ...board, grid: event.p };
-        reset();
+      switch (event.kind) {
+        case 1: {
+          const moves = group(i, event.p[0]);
+          i += moves.length - 1;
+          await move(moves);
+          break;
+        }
+        case 2:
+        case 4: {
+          if (event.kind === 2) {
+            combo +=
+              (event.p[0] + 256 * event.p[1]).toString(2).split("1").length - 1;
+            clears++;
+          }
+          const fall = group(i + 1, 1);
+          await clear(event, clears, fall, (x, y) => {
+            if (i === last) flight = reward(x, y, combo, tween);
+          });
+          i += fall.length;
+          break;
+        }
+        case 3:
+          inserted = true;
+          await insert(event.p);
+          break;
+        case 5:
+          board = { ...board, grid: event.p };
+          reset();
+          break;
+        case 6:
+          await preview(event.p.slice(1), inserted);
+          break;
+        case 7:
+          busy = true;
+          break;
+        case 8:
+          host.classList.add("earned");
+          celebrate();
+          [...triad, 12].forEach((n, i) => tone("chime", n, 4, i * 0.09));
+          break;
       }
     }
+    if (last < 0 && !closed) flight = reward(4, 5, combo, tween);
+    await flight;
     if (closed) return 0;
-    if (points > 0 && !reduced()) {
-      const pop = document.createElement("strong");
-      pop.textContent = "+" + points + (combo > 1 ? " ×" + combo : "");
-      pop.onanimationend = () => pop.remove();
-      host.append(pop);
-    }
     board = next;
     reset();
     return combo;
@@ -493,6 +632,7 @@ export async function createBoard(
   reset();
   return {
     present,
+    celebrate,
     arm(value: boolean) {
       if (drag) release(true);
       armed = value;

@@ -1048,12 +1048,15 @@ canvas:active {
   pointer-events: none;
 }
 #field strong {
-  left: 50%;
-  top: 45%;
+  z-index: 4;
+  font-family: var(--display);
+  white-space: nowrap;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.9cqw #351804;
   translate: -50%;
   font-size: 7cqw;
   color: var(--gold);
-  background: url(/assets/skins/lumen/ui/fx-trail.webp) center/contain no-repeat;
+
   animation: points 0.8s both;
 }
 #field.earned:after {
@@ -1075,6 +1078,15 @@ canvas:active {
   }
 }
 @keyframes points {
+  from {
+    scale: 0.5;
+  }
+  25% {
+    scale: 1.25;
+  }
+  50% {
+    scale: 1;
+  }
   to {
     translate: -50% -16cqw;
     opacity: 0;
@@ -1395,4 +1407,37 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
   to {
     background-position: 0 0;
   }
+}
+
+#field strong em {
+  display: block;
+  font-style: normal;
+  color: #fff4ab;
+  rotate: calc(-2deg * var(--tier));
+  font-size: calc(4cqw + var(--tier) * 1cqw);
+  text-shadow: 0 0 calc(var(--tier) * 0.5cqw) #ffa71c;
+}
+.orb {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  width: 3cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 1cqw 1cqw var(--key),
+    0 0 3cqw 2cqw var(--glow);
+  margin: -1.5cqw;
+}
+.game .goal .flare {
+  position: absolute;
+  width: 15cqw;
+  animation: reward 0.55s both;
+  mix-blend-mode: screen;
+}
+.rising .tray {
+  box-shadow:
+    0 0 4cqw var(--glow),
+    inset 0 1cqw 2cqw var(--key);
 }

@@ -3,6 +3,7 @@ import type { Action, Board, Trace } from "../core/engine";
 import {
   art,
   preload,
+  tone,
   abilityIcon,
   guardian,
   icon,
@@ -21,7 +22,7 @@ type Play = {
   restart: () => void;
   best: number;
   results: (board: Board, ended: boolean) => void;
-  goals: { image: string; text: string; count: number }[];
+  goals: { image: string; burst: string; text: string; count: number }[];
   target: number;
   limit: number;
   pressure: number;
@@ -125,9 +126,95 @@ export function gameplay({
   function heartbeat() {
     if (!sheet.open && !document.hidden) effect("heartbeat");
   }
+
+  const pills = Array.from(main.querySelectorAll<HTMLElement>(".score,.goal"));
+  function value(state: Board, i: number) {
+    return i === 0
+      ? score(state)
+      : daily
+        ? state.objective
+        : state.progress[i - 1];
+  }
+  function counter(i: number, n: number) {
+    const pill = pills[i],
+      count = i === 0 ? target : goals[i - 1].count;
+    pill.querySelector("b")!.textContent =
+      String(n) + (count ? (i ? "/" : " / ") + count : "");
+    pill.style.setProperty(
+      "--fill",
+      count ? Math.min(100, (n * 100) / count) + "%" : "0%",
+    );
+  }
+  async function reward(
+    next: Board,
+    x: number,
+    y: number,
+    combo: number,
+    animate: (ms: number, step: (t: number) => void) => Promise<void>,
+  ) {
+    if (reduced()) return;
+    const points = score(next) - score(board);
+    const box = field.getBoundingClientRect();
+    const left = ((x + 0.1) * box.width) / 8.2,
+      top = ((10.12 - y) * box.height) / 11.68;
+    if (points > 0) {
+      const pop = document.createElement("strong");
+      pop.textContent = "+" + points;
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+      if (combo > 1) {
+        const banner = document.createElement("em");
+        banner.textContent = t("board.combo", combo);
+        banner.style.setProperty("--tier", String(Math.min(combo, 4)));
+        pop.prepend(banner);
+      }
+      pop.onanimationend = () => pop.remove();
+      field.append(pop);
+    }
+    let index = 0;
+    await Promise.all(
+      pills.map(async (pill, i) => {
+        const start = value(board, i),
+          end = value(next, i);
+        if (start === end) return;
+        const dest = pill.getBoundingClientRect();
+        const dx = dest.x + dest.width / 2 - box.x - left,
+          dy = dest.y + dest.height / 2 - box.y - top;
+        const orb = document.createElement("i");
+        orb.className = "orb";
+        orb.style.left = left + "px";
+        orb.style.top = top + "px";
+        field.append(orb);
+        const order = index++,
+          delay = 65 * order,
+          ms = 480 + 70 * order;
+        await animate(ms + delay, (t) => {
+          const f = Math.max(0, (t * (ms + delay) - delay) / ms);
+          orb.style.opacity = f > 0 ? "1" : "0";
+          orb.style.translate = `${dx * f + (order % 2 ? -1 : 1) * box.width * 0.6 * f * (1 - f)}px ${dy * f - box.height * 0.35 * f * (1 - f)}px`;
+        });
+        orb.remove();
+        if (closed) return;
+        pill.animate([{ scale: 1 }, { scale: 1.26 }, { scale: 1 }], {
+          duration: 270,
+        });
+        if (i && next.stars & ~board.stars & (1 << i)) {
+          const flare = new Image();
+          flare.src = ui(goals[i - 1].burst);
+          flare.className = "flare";
+          flare.onanimationend = () => flare.remove();
+          pill.append(flare);
+        }
+        await animate(200, (t) => {
+          counter(i, Math.round(start + (end - start) * (1 - (1 - t) ** 3)));
+          tone("roll");
+        });
+      }),
+    );
+  }
   function update() {
-    main.querySelector(".score b")!.textContent =
-      score(board) + (target ? " / " + target : "");
+    pills.forEach((_, i) => counter(i, value(board, i)));
+
     const remaining = limit - board.moves;
     main
       .querySelector(".moves")!
@@ -138,9 +225,6 @@ export function gameplay({
       .setAttribute("aria-label", t("level.moves", remaining));
     main.querySelectorAll<HTMLButtonElement>(".goal").forEach((el, i) => {
       const goal = goals[i];
-      el.querySelector("b")!.textContent =
-        String(daily ? board.objective : board.progress[i]) +
-        (goal.count ? "/" + goal.count : "");
       el.onclick = () => notice(goal.text);
     });
     button("pressure").textContent =
@@ -206,7 +290,7 @@ export function gameplay({
       const combo = await scene.present(
         next.board,
         next.events,
-        score(next.board) - score(board),
+        (x, y, combo, animate) => reward(next.board, x, y, combo, animate),
       );
       if (closed) return;
       if (!daily && next.board.stars & ~board.stars) {
@@ -229,6 +313,7 @@ export function gameplay({
   function finish(ended: boolean) {
     const won = daily ? board.dailyScore > 0 : board.phase === 3;
     update();
+    if (won) scene?.celebrate();
     pose(won ? "celebrate" : "defeated");
     effect(
       !won

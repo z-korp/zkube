@@ -32,3 +32,7 @@ export function landing(
     );
   return { row, complete };
 }
+const pentatonic = [0, 2, 4, 7, 9, 12, 14, 16];
+export const pitch = (chain: number) =>
+  pentatonic[clamp(chain - 1, 0, pentatonic.length - 1)];
+export const triad = [0, 4, 7];
