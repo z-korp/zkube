@@ -226,6 +226,13 @@ img {
   gap: 0.3em;
   filter: drop-shadow(0 3px 4px #05131e66);
 }
+.cta:focus:not(:focus-visible) {
+  outline: none;
+}
+.cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
 .cta img {
   width: 1.15em;
 }
@@ -797,6 +804,10 @@ body:has(.play) output {
   top: calc(env(safe-area-inset-top) + 2px);
   padding: 4px 12px;
 }
+output.above {
+  translate: -50% calc(-100% - 3px);
+  font-size: 13px;
+}
 #end {
   color: #ffaf9f;
 
@@ -1266,6 +1277,7 @@ canvas:active {
   font: 1.25em var(--display);
 }
 .results footer {
+  align-items: stretch;
   justify-content: center;
   width: min(78%, 296px);
 }
@@ -1688,6 +1700,7 @@ dialog button:not(.cta, #continue, #skip):active,
   background-image: url(/assets/skins/lumen/ui/button-secondary-pressed.webp);
 }
 .cta {
+  border-radius: 999px;
   overflow: hidden;
 }
 .cta:before {

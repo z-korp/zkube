@@ -16,7 +16,7 @@ import { packStars, unpackStars } from "@zkube/bridge";
 import { zkube } from "@zkube/bridge/deployments.json";
 import type { connect } from "./core/chain";
 import { triad, out } from "./scene/motion";
-import { gameplay, goalValue } from "./ui/play";
+import { gameplay, goalValue, type NoticeAnchor } from "./ui/play";
 
 type Account = Awaited<ReturnType<typeof connect>>;
 type Words = Record<string, string | Record<string, string>>;
@@ -30,10 +30,13 @@ const main = document.querySelector("main")!,
   toast = document.querySelector("output")!;
 const get = (id: string) => document.getElementById(id)!;
 let messageTimer = 0;
-function notice(text: string, anchor?: HTMLElement) {
-  toast.style.top = anchor
-    ? anchor.getBoundingClientRect().bottom + 6 + "px"
-    : "";
+function notice(text: string, anchor?: NoticeAnchor) {
+  toast.classList.toggle("above", !!anchor && "above" in anchor);
+  toast.style.top = !anchor
+    ? ""
+    : "above" in anchor
+      ? anchor.above.getBoundingClientRect().top + "px"
+      : anchor.below.getBoundingClientRect().bottom + 6 + "px";
   toast.hidden = !text;
   toast.textContent = text;
   clearTimeout(messageTimer);

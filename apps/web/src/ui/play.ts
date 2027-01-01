@@ -16,6 +16,7 @@ export function goalValue(board: Board, index: number, count: number) {
   const progress = board.progress[index];
   return board.stars & (2 << index) ? Math.max(count, progress) : progress;
 }
+export type NoticeAnchor = { above: HTMLElement } | { below: HTMLElement };
 type Play = {
   main: HTMLElement;
   realm: number;
@@ -32,7 +33,7 @@ type Play = {
   limit: number;
   pressure: number;
   t: (key: string, value?: number | string) => string;
-  notice: (text: string, anchor?: HTMLElement) => void;
+  notice: (text: string, anchor?: NoticeAnchor) => void;
   home: () => void;
   remote?: Awaited<ReturnType<Awaited<ReturnType<typeof connect>>["daily"]>>;
   advance: (move: Action) => { board: Board; events: Trace[] };
@@ -274,7 +275,7 @@ export function gameplay({
         "done",
         goal.count > 0 && value(board, i + 1) >= goal.count,
       );
-      el.onclick = () => notice(goal.text, el.parentElement!);
+      el.onclick = () => notice(goal.text, { below: el.parentElement! });
     });
     button("pressure").textContent =
       "×" + (1 + Math.floor(board.pressure / pressure) * 0.5);
@@ -315,7 +316,7 @@ export function gameplay({
     bonus.setAttribute("aria-pressed", String(armed));
     notice(
       armed ? t("board.notice." + ability) : "",
-      armed ? pills[0] : undefined,
+      armed ? { above: field } : undefined,
     );
   }
   async function submit(move: Action) {

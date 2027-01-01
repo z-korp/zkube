@@ -188,9 +188,23 @@ async function exercise(page, name, width, height) {
   }
   await page.keyboard.press("Escape");
   await page.waitForSelector("dialog[open]");
+  assert.deepEqual(
+    await page.locator("#resume").evaluate((n) => {
+      const css = getComputedStyle(n);
+      return [n.matches(":focus-visible"), css.borderRadius, css.outlineStyle];
+    }),
+    [true, "999px", "solid"],
+  );
+  await capture("pause-keyboard");
   await page.keyboard.press("Escape");
   await page.waitForSelector("dialog", { state: "hidden" });
   await page.click("#pause");
+  assert.equal(
+    await page
+      .locator("#resume")
+      .evaluate((n) => getComputedStyle(n).outlineStyle),
+    "none",
+  );
   await capture("pause");
   const resume = await page.locator("#resume").boundingBox();
   for (const id of ["restart", "end", "back"]) {
@@ -462,6 +476,7 @@ async function exercise(page, name, width, height) {
 
   const toast = await page.locator("output").boundingBox();
   assert(toast.y + toast.height < box.y);
+  assert(Math.abs(box.y - toast.y - toast.height - 3) < 1);
   const bottom = (await canvas.getAttribute("data-grid")).slice(0, 8);
   assert.equal(bottom, "01000122");
   const x = box.x + 0.5 * cell,
@@ -550,6 +565,10 @@ async function exercise(page, name, width, height) {
   await page.click("#pause");
   await page.click("#end");
   await page.waitForSelector(".results #retry");
+  const retry = await page.locator("#retry").boundingBox();
+  const mapBack = await page.locator("#mapBack").boundingBox();
+  assert.equal(retry.y, mapBack.y);
+  assert.equal(retry.height, mapBack.height);
   await capture("defeat");
   assert.equal(
     await page.locator('.results header img[src$="/surprised.webp"]').count(),
