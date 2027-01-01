@@ -1,22 +1,67 @@
 {
   "_platform": {
-    "registry": "0x3e63a9988208e750e1160a49e17b6c8eb23939295173b1b21f5b694eeb8d49a",
+    "registry": "0x327aafc20f3e2a55d47eb2091d4032d6960b15db8623f9ad9d4d74cdf08fa77",
     "accountClassHash": "0xebf6d52c727213931782c0c7c1501fd4bed74a0256911aa5e40866439e1054"
+  },
+  "frontier": {
+    "slug": "frontier",
+    "env": "devnet",
+    "commit": "6a070c5df60b312f127c756911d44f9b20702b2c",
+    "chainId": "0x5245414c4d535f4445565f32",
+    "rpcUrl": "https://rpc.dev-realms.party/rpc/v0_10_2",
+    "heraldUrl": "https://herald.dev-realms.party",
+    "address": "0x5d3693eb752a9de4d3784d7310072f429d433b9e78d0a3ae8d2f4704009f622",
+    "target": "Games",
+    "classes": [
+      {
+        "name": "Games",
+        "classHash": "0x5311dde85f91bad23b73f90d596089977030e8f60d17a1f5d6a9c1a05d7e4f9",
+        "compiledClassHash": "0x0"
+      }
+    ],
+    "entrypoints": {
+      "vrf": ["play"],
+      "open": [
+        "create_game",
+        "record_roster",
+        "apply_release",
+        "open_release",
+        "register_release",
+        "set_launcher",
+        "set_ledger_operator",
+        "credit_fragments",
+        "credit_pack",
+        "credit_boon_pack",
+        "credit_seal",
+        "carry_glory",
+        "grant_skin",
+        "register_entitlement",
+        "register_village_pass",
+        "join"
+      ]
+    },
+    "gasBound": 1200000000,
+    "vrfPublicKey": {
+      "x": "0x00aa270c958a0dabbbcf9ae4a9a32f988d8934c92abdebc9028c5eadf71ae486",
+      "y": "0x0133600c45f89ac13f38951abc9e1186ee7dbf9626e8331d55466da5030ed3b8"
+    },
+    "deployTx": "0x0",
+    "status": "deployed"
   },
   "zkube": {
     "slug": "zkube",
     "env": "devnet",
-    "commit": "22e82dc4d83318b35e78c8b13630f78365ff8b76",
+    "commit": "c26432f01a68b307387d1053615eda4d0c89a386",
     "chainId": "0x5245414c4d535f4445565f32",
     "rpcUrl": "https://rpc.dev-realms.party/rpc/v0_10_2",
     "heraldUrl": "https://herald.dev-realms.party",
-    "address": "0x651809c6c8f6adb8bc2ed6665874c263ccec5dba8ea8019393b86186a5c4741",
+    "address": "0x192a35f9e27cfd69ea9439f4addff1f53e0f8751fd8a467b148f285b7ea113",
     "target": "ZkubeAthanor",
     "classes": [
       {
         "name": "Verifier",
         "classHash": "0x15880dcf6fa98cbf225c2dc74ec3ca82722e569382745fd79004aa44c25acaf",
-        "compiledClassHash": "0x14d81951404e79bf475f5b3aa586df6bc9f8be680d0044b9ab1262cc57d6ff9"
+        "compiledClassHash": "0x1386fb8f652ed9054b4a403e467baa08914bca06e237b092ade41a7ad87fd89"
       },
       {
         "name": "ZkubeAthanor",
@@ -30,10 +75,10 @@
     },
     "gasBound": 1200000000,
     "vrfPublicKey": {
-      "x": "0x3779aa6aa5fe5065d75fa457befc34dbf6ad3c1eb3d656c3ea970aea7a1f8c4",
-      "y": "0x1e2328f3b5b225273286944cb77d5ece22ae6aa075fd7440a761c4e5ad8cdc"
+      "x": "0x00aa270c958a0dabbbcf9ae4a9a32f988d8934c92abdebc9028c5eadf71ae486",
+      "y": "0x0133600c45f89ac13f38951abc9e1186ee7dbf9626e8331d55466da5030ed3b8"
     },
-    "deployTx": "0x56352e4d19b9d6819213da6b4e1a0a6871520866c66e15523d2aa6a4cfd2689",
+    "deployTx": "0xd4cb3e37e45a8ac03f96b6020eb4cf666e0d0d2353d720b91a6f48c415952",
     "status": "deployed"
   }
 }
