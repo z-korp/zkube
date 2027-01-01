@@ -16,7 +16,7 @@ import { packStars, unpackStars } from "@zkube/bridge";
 import { zkube } from "@zkube/bridge/deployments.json";
 import type { connect } from "./core/chain";
 import { triad, out } from "./scene/motion";
-import { gameplay } from "./ui/play";
+import { gameplay, goalValue } from "./ui/play";
 
 type Account = Awaited<ReturnType<typeof connect>>;
 type Words = Record<string, string | Record<string, string>>;
@@ -660,7 +660,7 @@ async function start() {
 
       function row(label: string, value: number, count = 0, bit = 0) {
         const met = !!(final.stars & bit);
-        return `<div><span>${label}</span><b>${met ? "✓ " : ""}${met ? Math.max(count, value) : value}${count ? " / " + count : ""}</b></div>`;
+        return `<div><span>${label}</span><b>${met ? "✓ " : ""}${value}${count ? " / " + count : ""}</b></div>`;
       }
       const rows = daily
         ? row(t("goal.score"), final.dailyScore) +
@@ -670,7 +670,12 @@ async function start() {
         : row(t("goal.score"), final.score, local!.target, 1) +
           goals
             .map((goal, i) =>
-              row(goal.text, final.progress[i], goal.count, 2 << i),
+              row(
+                goal.text,
+                goalValue(final, i, goal.count),
+                goal.count,
+                2 << i,
+              ),
             )
             .join("");
       const actions = daily

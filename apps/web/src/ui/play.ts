@@ -12,6 +12,10 @@ import {
   ui,
   reduced,
 } from "./assets";
+export function goalValue(board: Board, index: number, count: number) {
+  const progress = board.progress[index];
+  return board.stars & (2 << index) ? Math.max(count, progress) : progress;
+}
 type Play = {
   main: HTMLElement;
   realm: number;
@@ -151,7 +155,7 @@ export function gameplay({
       ? score(state)
       : daily
         ? state.objective
-        : state.progress[i - 1];
+        : goalValue(state, i - 1, goals[i - 1].count);
   }
   function counter(i: number, n: number) {
     const pill = pills[i],
@@ -268,8 +272,7 @@ export function gameplay({
       const goal = goals[i];
       el.classList.toggle(
         "done",
-        !!(board.stars & (2 << i)) ||
-          (goal.count > 0 && value(board, i + 1) >= goal.count),
+        goal.count > 0 && value(board, i + 1) >= goal.count,
       );
       el.onclick = () => notice(goal.text, el.parentElement!);
     });

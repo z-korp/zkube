@@ -239,6 +239,10 @@ async function exercise(page, name, width, height) {
   async function completedRow() {
     await page.waitForSelector(".guides .complete");
     assert.equal(await page.locator(".guides .ribbon").count(), 1);
+    assert.deepEqual(await page.locator(".goal.done b").allInnerTexts(), [
+      "3/3",
+      "2/2",
+    ]);
     await capture("row-preview");
   }
   let moved = false;
