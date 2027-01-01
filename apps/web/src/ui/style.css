@@ -51,6 +51,7 @@ body.large {
   --hud: 1.2;
 }
 #sky,
+.previousSky,
 body:before,
 #motes {
   position: fixed;
@@ -61,7 +62,8 @@ body:before,
   z-index: -3;
   pointer-events: none;
 }
-#sky {
+#sky,
+.previousSky {
   object-position: center 36%;
 }
 body:before {
@@ -181,7 +183,9 @@ button[aria-pressed="true"] {
   border-color: var(--gold);
 }
 button:active:enabled {
-  scale: 0.97;
+  scale: 0.95;
+  translate: 0 2px;
+  box-shadow: inset 0 2px 3px #04132090;
 }
 button:active:enabled:after {
   content: "";
@@ -838,12 +842,12 @@ body:has(.play) output {
   gap: 1cqw;
 }
 .game header .moves.urgent {
-  background: #942f18;
-  animation: urgent 1s infinite;
+  animation: urgent 0.72s infinite;
 }
 @keyframes urgent {
   50% {
     box-shadow: 0 0 15px #ff753c;
+    scale: 1.06;
   }
 }
 .moves b {
@@ -918,8 +922,8 @@ body:has(.play) output {
   left: 0;
   right: 0;
   box-shadow:
-    inset 0 0 5cqw #78a8ff35,
-    0 0 2cqw #97caff96;
+    inset 0 0 5cqw color-mix(in srgb, var(--key) 20%, transparent),
+    0 0 2cqw color-mix(in srgb, var(--glow) 55%, transparent);
   border-radius: 2.6cqw;
 }
 .well {
@@ -1258,28 +1262,70 @@ canvas:active {
 .crown {
   width: 100%;
 }
-.crown img {
+
+.crown span {
+  position: relative;
+  display: inline-block;
   width: min(8dvh, 23%);
-  --i: 0;
+  background: url(/assets/skins/lumen/ui/star-socket.webp) center/contain
+    no-repeat;
 }
-.crown img:nth-child(2) {
-  --i: 1;
-  translate: 0 -10%;
+.crown span:nth-child(2) {
   width: min(9dvh, 26%);
+  translate: 0 -10%;
 }
-.crown img:nth-child(3) {
-  --i: 2;
+.crown img {
+  width: 100%;
+}
+body:not(.still) .crown span:has([src$="star-lit.webp"]) {
+  --delay: calc(0.12s + var(--i) * 0.36s);
 }
 body:not(.still) .crown img[src$="star-lit.webp"] {
-  animation: ignite 0.4s calc(0.3s + var(--i) * 0.45s) backwards;
+  animation: stamp 0.4s var(--delay) backwards;
 }
-@keyframes ignite {
+body:not(.still) .crown span:has([src$="star-lit.webp"]):after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    url(/assets/skins/lumen/ui/fx-ring-soft.webp) center/contain no-repeat,
+    url(/assets/skins/lumen/ui/fx-star-flare.webp) center/contain no-repeat;
+  animation: flare 0.45s calc(var(--delay) + 0.18s) both;
+}
+@keyframes stamp {
   from {
-    filter: brightness(0.25) grayscale(1);
+    transform: translateY(-85%) scale(2) rotate(-18deg);
+    opacity: 0;
   }
-  60% {
-    scale: 1.25;
+  48% {
+    transform: scale(0.75);
   }
+  72% {
+    transform: scale(1.16);
+  }
+}
+@keyframes flare {
+  from {
+    scale: 0.45;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    scale: 1.55;
+    opacity: 0;
+  }
+}
+.confetti {
+  position: fixed;
+  top: 10%;
+  width: 7px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 5;
 }
 .still #motes {
   display: none;
@@ -1287,6 +1333,8 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
 .still *,
 .still :before,
 .still :after {
+  animation-delay: 0s !important;
+  transition: none !important;
   animation-duration: 1ms !important;
   animation-iteration-count: 1 !important;
 }
@@ -1329,7 +1377,9 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
   display: none;
 }
 .armed .well:after {
-  background-image: url(/assets/skins/lumen/ui/tablet-armed.webp);
+  background: none;
+  border: 1.5cqw solid transparent;
+  border-image: url(/assets/skins/lumen/ui/tablet-armed.webp) 14% stretch;
   animation: aura 0.8s infinite;
 }
 .guides {
@@ -1440,4 +1490,174 @@ body:not(.still) .crown img[src$="star-lit.webp"] {
   box-shadow:
     0 0 4cqw var(--glow),
     inset 0 1cqw 2cqw var(--key);
+}
+
+#face {
+  transform-origin: 50% var(--rail);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    scale: 1 1.028;
+  }
+}
+.game:has(.warning) #face {
+  animation-duration: 1.6s;
+}
+.game:has(.critical) #face {
+  animation:
+    breathe 1.2s ease-in-out infinite,
+    tremble 0.72s infinite;
+}
+@keyframes tremble {
+  10%,
+  35% {
+    transform: translateX(1px);
+  }
+  15%,
+  40% {
+    transform: translateX(-1px);
+  }
+}
+.game:has(.rising) #pet img + img {
+  transform: translateY(0.6cqw);
+}
+#pet img + img {
+  transition: transform 0.12s;
+}
+.critical .well i:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 15cqw 1cqw #fa2525;
+  animation: beat 0.72s infinite;
+}
+.critical .well i {
+  opacity: 0.42;
+}
+.game .score .pips {
+  display: flex;
+  gap: 0.1cqw;
+}
+.pips img {
+  width: 3.3cqw;
+}
+.game .score:has(.pips) {
+  font-size: calc(4.4cqw * var(--hud)) !important;
+  white-space: nowrap;
+}
+.game header .moves:not(#pet) {
+  background: url(/assets/skins/lumen/ui/moves-calm.webp) center/100% 100%;
+  isolation: isolate;
+  border: 0;
+}
+.moves:before,
+.moves:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.32s;
+  background:
+    url(/assets/skins/lumen/ui/moves-warm-glow.webp) center/100% 100%,
+    url(/assets/skins/lumen/ui/moves-warm.webp) center/100% 100%;
+}
+.moves:after {
+  background-image:
+    url(/assets/skins/lumen/ui/moves-ember-glow.webp),
+    url(/assets/skins/lumen/ui/moves-ember.webp);
+}
+.moves.warm:before,
+.moves.urgent:after {
+  opacity: 1;
+}
+
+.game #pressure {
+  background: url(/assets/skins/lumen/ui/multiplier-ring.webp) center/100% 100%
+    no-repeat;
+  border: 0;
+}
+#pressure:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/assets/skins/lumen/ui/multiplier-ring-fill.webp) center/100%
+    100% no-repeat;
+  mask: conic-gradient(white var(--progress), transparent 0);
+  mix-blend-mode: screen;
+}
+.game aside .goal {
+  background: url(/assets/skins/lumen/ui/goal-plate.webp) center/100% 100%;
+  padding-bottom: 0.5cqw;
+}
+.goal:before {
+  content: "";
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  height: 0.8cqw;
+  width: calc(var(--fill) * 0.86);
+  background: url(/assets/skins/lumen/ui/counter-fill.webp) center/100% 100%;
+  transition: width 0.2s;
+}
+.goal.done:before {
+  background-image: url(/assets/skins/lumen/ui/counter-fill-done.webp);
+}
+button {
+  transition:
+    scale 0.18s cubic-bezier(0.15, 1.7, 0.45, 1),
+    translate 0.15s;
+}
+.game footer button:not(#cancel) {
+  background: url(/assets/skins/lumen/ui/button-icon.webp) center/100% 100%;
+}
+.game footer button:not(#cancel):active,
+.campaign footer button:not(.cta):active {
+  background-image: url(/assets/skins/lumen/ui/button-icon-pressed.webp);
+}
+dialog button:not(.cta, #continue, #skip),
+.results footer button:not(.cta),
+.game #cancel {
+  background: url(/assets/skins/lumen/ui/button-secondary.webp) center/100% 100%;
+}
+dialog button:not(.cta, #continue, #skip):active,
+.results footer button:not(.cta):active,
+.game #cancel:active {
+  background-image: url(/assets/skins/lumen/ui/button-secondary-pressed.webp);
+}
+.cta {
+  overflow: hidden;
+}
+.cta:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 42%, #fff7, transparent 58%);
+  animation: shine 5s infinite;
+}
+@keyframes shine {
+  0%,
+  76% {
+    translate: -100%;
+  }
+  100% {
+    translate: 100%;
+  }
+}
+body:not(.still) main > :not(dialog) {
+  animation: enter 0.26s backwards;
+}
+body:not(.still) main > :nth-child(2):not(dialog) {
+  animation-delay: 0.045s;
+}
+body:not(.still) main > :nth-child(3):not(dialog) {
+  animation-delay: 0.09s;
+}
+@keyframes enter {
+  from {
+    opacity: 0.35;
+    translate: 0 6px;
+  }
 }

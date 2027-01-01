@@ -59,10 +59,26 @@ export function gameplay({
   const image = (name: string) => guardian(realm, name);
   const daily = index === undefined;
   const score = (state: Board) => (daily ? state.dailyScore : state.score);
+  function hop(double: boolean) {
+    if (reduced()) return;
+    face.animate(
+      [
+        { translate: "0 calc(-1 * var(--rail))" },
+        { translate: `0 calc(-1 * var(--rail) - ${double ? 3 : 1.6}cqw)` },
+        { translate: "0 calc(-1 * var(--rail))" },
+      ],
+      {
+        duration: double ? 280 : 350,
+        iterations: double ? 2 : 1,
+        easing: "ease-in-out",
+      },
+    );
+    if (double) button("field").classList.add("earned");
+  }
   const tool = (id: string, label: string, sprite = id) =>
     `<button id="${id}" aria-label="${label}"><img src="${icon(sprite)}" alt="">${id === "pause" ? "" : "<b></b>"}</button>`;
   main.innerHTML = `<section class="game" data-level="${daily ? "daily" : index + 1}">
-  <header><div class="score">${daily ? "<span>✦</span>" : `<img src="${ui("star-lit")}">`}<b></b></div>
+  <header><div class="score">${daily ? "<span>✦</span>" : `<span class="pips">${[1, 2, 4].map(() => `<img alt="" src="${ui("star-off")}">`).join("")}</span>`}<b></b></div>
   <div class="moves"><img src="${icon("hourglass")}"><b></b></div>
   <div id="pet" style="--rail:${rail * 100}%"><img id="face" src="${image("idle")}"><img src="${image("paws")}"></div>
   <aside><div id="pressure"></div>${goals.map(({ image, text }, i) => `<button class="goal" aria-label="${text}" data-goal="${i}">${image}<b></b></button>`).join("")}
@@ -215,7 +231,20 @@ export function gameplay({
   function update() {
     pills.forEach((_, i) => counter(i, value(board, i)));
 
+    main
+      .querySelectorAll<HTMLImageElement>(".pips img")
+      .forEach(
+        (el, i) =>
+          (el.src = ui(board.stars & (1 << i) ? "star-lit" : "star-off")),
+      );
     const remaining = limit - board.moves;
+    main
+      .querySelector(".moves")!
+      .classList.toggle("warm", remaining > 3 && remaining <= 6);
+    button("pressure").style.setProperty(
+      "--progress",
+      ((board.pressure % pressure) / pressure) * 100 + "%",
+    );
     main
       .querySelector(".moves")!
       .classList.toggle("urgent", remaining > 0 && remaining <= 3);
@@ -225,6 +254,7 @@ export function gameplay({
       .setAttribute("aria-label", t("level.moves", remaining));
     main.querySelectorAll<HTMLButtonElement>(".goal").forEach((el, i) => {
       const goal = goals[i];
+      el.classList.toggle("done", !!(board.stars & (2 << i)));
       el.onclick = () => notice(goal.text);
     });
     button("pressure").textContent =
@@ -293,9 +323,11 @@ export function gameplay({
         (x, y, combo, animate) => reward(next.board, x, y, combo, animate),
       );
       if (closed) return;
-      if (!daily && next.board.stars & ~board.stars) {
+      const earned = !daily && (next.board.stars & ~board.stars) !== 0;
+      const perfect = next.events.some((e) => e.kind === 8);
+      if (combo || earned || perfect) hop(combo > 1 || earned || perfect);
+      if (earned) {
         effect("star");
-        button("field").classList.add("earned");
       }
       board = next.board;
       if (board.phase >= 3) finish(move.type === "Finish");
@@ -313,7 +345,10 @@ export function gameplay({
   function finish(ended: boolean) {
     const won = daily ? board.dailyScore > 0 : board.phase === 3;
     update();
-    if (won) scene?.celebrate();
+    if (won) {
+      scene?.celebrate();
+      hop(true);
+    }
     pose(won ? "celebrate" : "defeated");
     effect(
       !won

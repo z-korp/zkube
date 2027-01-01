@@ -14,6 +14,7 @@ import {
 import { packStars, unpackStars } from "@zkube/bridge";
 import { zkube } from "@zkube/bridge/deployments.json";
 import type { connect } from "./core/chain";
+import { triad, out } from "./scene/motion";
 import { gameplay } from "./ui/play";
 
 type Account = Awaited<ReturnType<typeof connect>>;
@@ -134,7 +135,25 @@ async function start() {
     clearInterval(clock);
     view = tab;
     const sky = get("sky") as HTMLImageElement;
-    sky.src = art(realm, tab === "campaign" ? "map" : "background");
+    const path = art(realm, tab === "campaign" ? "map" : "background");
+    if (sky.getAttribute("src") !== path) {
+      document.querySelector(".previousSky")?.remove();
+      sky.onload = null;
+      if (sky.naturalWidth && !reduced()) {
+        const old = sky.cloneNode() as HTMLImageElement;
+        old.removeAttribute("id");
+        old.className = "previousSky";
+        sky.after(old);
+        sky.onload = () => {
+          const fade = old.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 420,
+            fill: "forwards",
+          });
+          fade.onfinish = () => old.remove();
+        };
+      }
+      sky.src = path;
+    }
     const { source, shafts, moteDp, moteDrift } = catalog.lights[realm - 1];
     const skyFx = get("motes");
     skyFx.style.cssText = `--source-x:${source[0] * 100}%;--source-y:${source[1] * 100}%;--drift:${moteDrift};--mote:url('${art(realm, "mote")}')`;
@@ -182,10 +201,11 @@ async function start() {
       .replace("{#realm}", String(r))
       .replace("{#total}", String(catalog.guardians.length));
   const levelLabel = (i: number) => t("level.play", (i % 10) + 1);
-  function starStrip(count: number) {
-    return Array.from({ length: 3 }, (_, i) =>
-      img(ui(i < count ? "star-lit" : "star-off")),
-    ).join("");
+  function starStrip(count: number, seats = false) {
+    return Array.from({ length: 3 }, (_, i) => {
+      const star = img(ui(i < count ? "star-lit" : "star-off"));
+      return seats ? `<span style="--i:${i}">${star}</span>` : star;
+    }).join("");
   }
   function stars(r: number) {
     const levels = progress.stars.slice((r - 1) * 10, r * 10);
@@ -643,13 +663,32 @@ async function start() {
         `
         <section><h2>${daily ? t("daily.today") : name(realm) + " · " + t("level.title", (index % 10) + 1)}</h2>
         <h1>${t("result." + title())}</h1>
-        ${daily ? "" : `<div class="crown">${starStrip(stars)}</div>`}
+        ${daily ? "" : `<div class="crown">${starStrip(stars, true)}</div>`}
         <article><header>${img(guardian(realm, pose))}<p>${t("guardian." + realm + "." + guardianLine())}</p></header>
         ${rows}${improved ? `<h2>${t("result.new_best")}</h2>` : ""}</article>
         ${remote ? '<div id="settlement"></div>' : ""}
         ${actions}</section>`,
       );
 
+      const score = main.querySelector<HTMLElement>(".results b")!;
+      const text = score.innerText;
+      const number = Number(text.match(/\d+/)?.[0]);
+      if (!reduced() && number) {
+        const start = performance.now();
+        score.setAttribute("aria-label", text);
+        score.setAttribute("aria-busy", "true");
+        clock = window.setInterval(() => {
+          const t = Math.min(1, (performance.now() - start) / 700);
+          score.textContent = text.replace(
+            /\d+/,
+            String(Math.round(number * out(t))),
+          );
+          if (t === 1) {
+            clearInterval(clock);
+            score.removeAttribute("aria-busy");
+          }
+        }, 30);
+      }
       if (daily) {
         get("home").onclick = home;
         if (remote) void settle(remote.finish);
@@ -657,7 +696,61 @@ async function start() {
         return;
       }
       const sockets = main.querySelector(".crown")!;
-      main.querySelector("section")!.onclick = () =>
+      const section = main.querySelector("section")!;
+      if (!reduced()) {
+        const lit = sockets.querySelectorAll<HTMLImageElement>(
+          'img[src$="star-lit.webp"]',
+        );
+        lit.forEach((star, i) => {
+          star.addEventListener(
+            "animationstart",
+            () => {
+              if (!star.isConnected) return;
+              effect("star", triad[i]);
+              const size = 2 + i * 2;
+              section.animate(
+                [
+                  { transform: "translateY(0)" },
+                  { transform: `translateY(${size}px)` },
+                  { transform: `translateY(${-size / 2}px)` },
+                  { transform: "translateY(0)" },
+                ],
+                { duration: 170, delay: 180 },
+              );
+              if (i === 2)
+                for (let k = 0; k < 36; k++) {
+                  const spark = document.createElement("i");
+                  spark.className = "confetti";
+                  spark.style.left = ((k * 37) % 100) + "%";
+                  spark.style.backgroundColor = [
+                    "#ffcb55",
+                    "#6effeb",
+                    "#ff8966",
+                  ][k % 3];
+                  section.append(spark);
+                  const fall = spark.animate(
+                    [
+                      { transform: "translateY(0) rotate(0)", opacity: 1 },
+                      {
+                        transform: `translateY(65dvh) rotate(${360 + k * 20}deg)`,
+                        opacity: 0,
+                      },
+                    ],
+                    {
+                      delay: 160 + k * 12,
+                      duration: 900 + (k % 4) * 120,
+                      fill: "both",
+                      easing: "ease-in",
+                    },
+                  );
+                  fall.onfinish = () => spark.remove();
+                }
+            },
+            { once: true },
+          );
+        });
+      }
+      section.onclick = () =>
         sockets.getAnimations({ subtree: true }).forEach((a) => a.finish());
       if (next) get("next").onclick = () => play(index + 1);
       get("retry").onclick = () => play(index);

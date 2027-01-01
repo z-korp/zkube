@@ -116,7 +116,15 @@ writeFileSync(
     guardians,
     colors,
     lights: skins.find((s) => s.id === "lumen").realms.map((r) => r.light),
-    rails: themes.map((t) => t.guardian.railY),
+    rails: themes.map((t, i) => {
+      const contact = JSON.parse(
+        read(join(assets, "theme-" + (i + 1), "boss/contact.json")),
+      );
+      const rail = contact.rail_y_px / contact.canvas_px[1];
+      if (rail !== t.guardian.railY)
+        throw Error("Guardian rail mismatch for realm " + (i + 1));
+      return rail;
+    }),
     rules: guardians.map(([bonus, trigger, threshold]) => {
       const rule = guardianRules.find(
         (r) =>

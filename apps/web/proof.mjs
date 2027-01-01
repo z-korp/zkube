@@ -67,6 +67,20 @@ async function exercise(page, name, width, height) {
       height,
     });
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter(
+            (a) =>
+              a.animationName === "enter" ||
+              a.effect.target?.classList?.contains("previousSky"),
+          )
+          .map((a) => a.finished),
+      ),
+    );
+    if (view === "home") assert(await page.locator("#daily").isVisible());
+
     assert(
       await page.evaluate(() => {
         const fonts = [...document.fonts]
@@ -256,6 +270,8 @@ async function exercise(page, name, width, height) {
   await page.click('[data-index="0"]');
   await canvas.waitFor();
   await capture("level");
+  assert.equal(await page.locator(".pips img").count(), 3);
+
   const score = page.locator(".score b");
   const before = await score.innerText();
   const dragX = box.x + 5.5 * cell,
@@ -302,10 +318,16 @@ async function exercise(page, name, width, height) {
   await page.mouse.up();
 
   await slide(3, 0, 1);
+  if (!(await page.locator("body.still").count())) {
+    await page.waitForSelector("#field .orb", { state: "attached" });
+    await page.screenshot({ path: join(out, name + "-impact.png") });
+  }
 
   await page.screenshot({ path: join(out, name + "-clear.png") });
   await page.waitForSelector("#pause:enabled");
   assert.notEqual(await score.innerText(), before);
+  assert.equal(await score.innerText(), "3 / 10");
+
   assert(audio.has("explode.mp3"));
   console.log(name, "line clear", before, await score.innerText());
 
@@ -333,6 +355,26 @@ async function exercise(page, name, width, height) {
   await capture("wave-target");
   assert.equal(await page.locator(".armed .wave").count(), 1);
 
+  if (name === "phone") {
+    const cdp = await page.context().newCDPSession(page);
+    const touch = async (type, y) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    await touch("touchStart", y - cell);
+    await touch("touchMove", y);
+    await page.waitForSelector(".armed .wave");
+    await touch("touchMove", box.y - 10);
+    await touch("touchEnd", 0);
+    await cdp.detach();
+    assert.equal(
+      await page.locator("#bonus").getAttribute("aria-pressed"),
+      "false",
+    );
+    assert.equal((await canvas.getAttribute("data-grid")).slice(0, 8), bottom);
+    await page.click("#bonus");
+  }
   await page.mouse.click(x, y);
   await page.waitForSelector("#pause:enabled");
   assert.equal(
@@ -359,6 +401,9 @@ async function exercise(page, name, width, height) {
     await page.waitForSelector("#pause:enabled,.results");
   }
   await page.waitForSelector(".results #next");
+  await page.waitForSelector(".results b[aria-busy]", { state: "detached" });
+  assert.equal(await page.locator(".crown span").count(), 3);
+
   assert.deepEqual(await page.locator(".results b").allInnerTexts(), [
     "✓ 10 / 10",
     "✓ 3 / 3",
