@@ -1115,6 +1115,67 @@ mod tests {
     }
 
     #[test]
+    fn campaign_difficulty_ramps_within_and_across_realms() {
+        let fixture: Value =
+            serde_json::from_str(include_str!("../../../fixtures/campaign-catalog.json")).unwrap();
+        let maps = fixture["maps"].as_array().unwrap();
+        let realms = &crate::REALM_RULES;
+        assert_eq!(maps.len(), realms.len());
+        assert_eq!(
+            realms.map(|realm| realm.starting_height),
+            [4, 4, 4, 5, 5, 5, 5, 6, 6, 6]
+        );
+        for (realm, threshold) in [(3, 7), (7, 10)] {
+            let guardian = realms[realm - 1].guardian;
+            assert_eq!((guardian.trigger, guardian.threshold), (8, threshold));
+        }
+        let boss = &maps[0]["levels"][crate::CAMPAIGN_LEVELS_PER_MAP - 1];
+        assert_ne!(
+            campaign_v3_constraint(&boss[1]).kind,
+            ConstraintKind::PerfectClear
+        );
+        assert_eq!(
+            campaign_v3_constraint(&boss[2]),
+            Constraint {
+                kind: ConstraintKind::Streak,
+                value: 1,
+                required_count: 3,
+            }
+        );
+        for (map, realm) in maps.iter().zip(realms) {
+            let levels = map["levels"].as_array().unwrap();
+            assert_eq!(levels.len(), crate::CAMPAIGN_LEVELS_PER_MAP);
+            let mut previous = None;
+            for (index, level) in levels.iter().enumerate() {
+                let tier = u8::try_from(level[0].as_u64().unwrap()).unwrap();
+                let rules = crate::RunRules::campaign(
+                    *realm,
+                    u8::try_from(index + 1).unwrap(),
+                    tier,
+                    campaign_v3_constraint(&level[1]),
+                    campaign_v3_constraint(&level[2]),
+                )
+                .unwrap();
+                if let Some((last_tier, last_moves)) = previous {
+                    assert!(
+                        (last_tier..=last_tier + 1).contains(&tier),
+                        "realm {} level {}",
+                        map["mapId"],
+                        index + 1
+                    );
+                    assert!(
+                        rules.max_moves >= last_moves,
+                        "realm {} level {}",
+                        map["mapId"],
+                        index + 1
+                    );
+                }
+                previous = Some((tier, rules.max_moves));
+            }
+        }
+    }
+
+    #[test]
     fn campaign_v3_levels_have_constructive_accounting_completions() {
         fn constructive_action(
             constraint: Constraint,

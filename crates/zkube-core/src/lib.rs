@@ -55,9 +55,20 @@ pub const fn campaign_move_budget(level: u8, tier: u8) -> Option<u16> {
     {
         return None;
     }
-    let target = CAMPAIGN_TARGET_LADDER[level as usize - 1];
-    let scaled = target * MOVES_PER_POINT[tier as usize];
-    Some(scaled.div_ceil(10))
+    let mut level_index = level as usize - 1;
+    let mut tier_index = tier as usize;
+    let mut budget = 0;
+    loop {
+        let scaled = CAMPAIGN_TARGET_LADDER[level_index] * MOVES_PER_POINT[tier_index];
+        if scaled > budget {
+            budget = scaled;
+        }
+        if level_index == 0 || tier_index == 0 {
+            return Some(budget.div_ceil(10));
+        }
+        level_index -= 1;
+        tier_index -= 1;
+    }
 }
 
 pub const ARENA_BOARD_CAPACITY: usize = 1_536;

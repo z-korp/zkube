@@ -284,8 +284,8 @@ mod tests {
             [52, 48, 45, 42, 39, 36, 32, 29],
             [60, 56, 52, 49, 45, 41, 37, 34],
             [68, 63, 59, 55, 51, 47, 42, 38],
-            [74, 69, 65, 60, 56, 51, 46, 42],
-            [80, 75, 70, 65, 60, 55, 50, 45],
+            [74, 69, 65, 60, 56, 51, 47, 42],
+            [80, 75, 70, 65, 60, 56, 51, 47],
         ];
         for (level_index, expected_tiers) in EXPECTED.iter().enumerate() {
             for (tier, expected) in expected_tiers.iter().enumerate() {
