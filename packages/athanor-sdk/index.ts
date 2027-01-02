@@ -1,103 +1,157 @@
 import { realmsAccountAddress } from "./account";
-import {
-  passkeyChallenge,
-  passkeyOwnerSignature,
-  type PasskeyOwner,
-} from "./wallet";
-import { ec, hash, num, type constants } from "starknet";
+import { zkube, _platform } from "../../chains/athanor/bridge/deployments.json";
+import { ec, hash, num, constants } from "starknet";
 import { jsonRpcCall } from "./json-rpc";
 export { jsonRpcCall };
 import { subscribe } from "./rows";
 
-type Options = {
-  confirm: (name: string, data: readonly string[]) => Promise<void>;
-  slug: string;
-  address: string;
-  chainId: string;
-  gasBound: number;
-  entrypoints: { vrf: string[]; open: string[] };
-  rpcUrl: string;
-  heraldUrl: string;
-  identityUrl: string;
-  registryAddress: string;
-  accountClassHash: string;
-};
-interface Session {
+const origin = "https://zkube.dev-realms.party";
+const identityUrl = "https://play.dev-realms.party/api";
+const rpId = "dev-realms.party";
+const { registry: registryAddress, accountClassHash } = _platform;
+type Confirm = (name: string, data: readonly string[]) => Promise<void>;
+type Device = {
   account: string;
-  realmsId?: string;
   target: string;
   chainId: constants.StarknetChainId;
+  key: string;
+  deviceKey: string;
+};
+
+let tabKey: string | undefined;
+
+function checkContext() {
+  if (
+    !window.isSecureContext ||
+    window.top !== window ||
+    window.location.origin !== origin ||
+    !navigator.credentials?.get
+  )
+    throw Error("unsupported");
 }
-async function post<T>(url: string, body: unknown): Promise<T> {
-  const response = await fetch(url, {
+
+async function post(path: string, body: unknown) {
+  const response = await fetch(identityUrl + path, {
     method: "POST",
+    credentials: "omit",
+    redirect: "error",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw Error("Request failed " + response.status);
+  if (!response.ok) {
+    if (response.status === 409) {
+      const problem = await response.json().catch(() => null);
+      throw Error(
+        problem?.error === "device_limit" || problem?.code === "device_limit"
+          ? "device_limit"
+          : "consumed",
+      );
+    }
+    const errors: Record<number, string> = {
+      400: "malformed",
+      403: "denied",
+      410: "expired",
+      429: "throttled",
+      503: "unavailable",
+    };
+    throw Error(errors[response.status] ?? "unavailable");
+  }
   return response.json();
 }
 
-async function login(options: Options) {
-  const { slug: gameSlug, identityUrl, registryAddress } = options;
-  const storageKey = "athanor:" + identityUrl + ":" + registryAddress;
-  const key =
-    sessionStorage.getItem(storageKey) ??
-    num.toHex(
-      ec.starkCurve.utils
-        .randomPrivateKey()
-        .reduce((n, b) => n * 256n + BigInt(b), 0n),
-    );
-  const deviceKey = ec.starkCurve.getStarkKey(key);
-  const request = { gameSlug, deviceKey, registryAddress };
-  const { owner, challenge, id } = await post<{
-    owner: PasskeyOwner;
-    challenge: string;
-    id: string;
-  }>(identityUrl + "/challenge", request);
-  const credential = await navigator.credentials.get({
-    publicKey: {
-      challenge: new Uint8Array(passkeyChallenge(challenge)),
-      rpId: owner.rpId,
-      userVerification: "required",
-    },
-  });
-  if (!credential) throw Error("Passkey cancelled");
-  const response = (credential as PublicKeyCredential)
-    .response as AuthenticatorAssertionResponse;
-  const signature = passkeyOwnerSignature(owner, challenge, {
-    authenticatorData: new Uint8Array(response.authenticatorData),
-    clientDataJSON: new Uint8Array(response.clientDataJSON),
-    signature: new Uint8Array(response.signature),
-  });
-  const session = await post<Session>(identityUrl + "/device", {
-    ...request,
-    id,
-    signature,
-    credentialId: credential.id,
-  });
-  if (
-    BigInt(session.target) !== BigInt(options.address) ||
-    BigInt(session.chainId) !== BigInt(options.chainId)
-  )
-    throw Error("Wrong game deployment");
-  if (
-    !session.realmsId ||
-    BigInt(
-      realmsAccountAddress(
-        session.realmsId,
-        options.accountClassHash,
-        registryAddress,
-      ),
-    ) !== BigInt(session.account)
-  )
-    throw Error("Wrong registry account");
-  sessionStorage.setItem(storageKey, key);
-  return { ...session, key, deviceKey };
+function encode(buffer: ArrayBuffer | null) {
+  if (!buffer?.byteLength) throw Error("Missing assertion bytes");
+  return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
 }
 
-type Device = Awaited<ReturnType<typeof login>>;
+function decode(value: string) {
+  if (typeof value !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(value))
+    throw Error("Invalid challenge");
+  const bytes = Uint8Array.from(
+    atob(value.replaceAll("-", "+").replaceAll("_", "/") + "="),
+    (c) => c.charCodeAt(0),
+  );
+  if (encode(bytes.buffer) !== value) throw Error("Invalid challenge");
+  return bytes;
+}
+
+function felt(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    /^0x[0-9a-f]{1,64}$/i.test(value) &&
+    BigInt(value) < constants.PRIME
+  );
+}
+
+export async function prepareLogin() {
+  checkContext();
+  const key = (tabKey ??= num.toHex(
+    ec.starkCurve.utils
+      .randomPrivateKey()
+      .reduce((n, b) => n * 256n + BigInt(b), 0n),
+  ));
+  const deviceKey = num.toHex(BigInt(ec.starkCurve.getStarkKey(key)));
+  const request = { gameSlug: zkube.slug, deviceKey, registryAddress };
+  const expiresAt = Date.now() + 120000;
+  const options = await post("/challenge", request);
+  if (options?.rpId !== rpId || Object.keys(options).length !== 3)
+    throw Error("Invalid challenge");
+  const { id, challenge } = options;
+  decode(id);
+  const bytes = decode(challenge);
+  let used = false;
+  return {
+    expiresAt,
+    async login(confirm: Confirm) {
+      checkContext();
+      if (used || Date.now() >= expiresAt) throw Error("expired");
+      used = true;
+      const credential = (await navigator.credentials.get({
+        publicKey: { challenge: bytes, rpId, userVerification: "required" },
+      })) as PublicKeyCredential | null;
+      if (!credential) throw new DOMException("Cancelled", "NotAllowedError");
+      const assertion = credential.response as AuthenticatorAssertionResponse;
+      const result = await post("/device", {
+        ...request,
+        id,
+        credentialId: encode(credential.rawId),
+        authenticatorData: encode(assertion.authenticatorData),
+        clientDataJSON: encode(assertion.clientDataJSON),
+        signature: encode(assertion.signature),
+        userHandle: encode(assertion.userHandle),
+      });
+      const { realmsId, account, target, chainId } = result ?? {};
+      if (
+        ![realmsId, account, target, chainId].every(felt) ||
+        Object.keys(result).length !== 4
+      )
+        throw Error("Invalid enrollment");
+      if (
+        BigInt(target) !== BigInt(zkube.address) ||
+        BigInt(chainId) !== BigInt(zkube.chainId)
+      )
+        throw Error("Wrong game deployment");
+      if (
+        BigInt(
+          realmsAccountAddress(realmsId, accountClassHash, registryAddress),
+        ) !== BigInt(account)
+      )
+        throw Error("Wrong registry account");
+      const chain = await rpc<string>("chainId", []);
+      if (!felt(chain) || BigInt(chain) !== BigInt(chainId))
+        throw Error("Wrong chain");
+      return createAthanorClient(
+        { account, target, chainId, key, deviceKey },
+        confirm,
+      );
+    },
+  };
+}
+
 function signedCall(
   device: Device,
   gas: number,
@@ -159,19 +213,18 @@ function signedCall(
   };
 }
 
-export function createAthanorClient(options: Options) {
-  const gas = options.gasBound;
-  let device: Device | undefined;
+async function rpc<T>(method: string, params: unknown): Promise<T> {
+  return jsonRpcCall<T>(
+    zkube.rpcUrl,
+    "starknet_" + method,
+    params,
+    (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(15000) }),
+  );
+}
+function createAthanorClient(initial: Device, confirm: Confirm) {
+  const gas = zkube.gasBound;
+  let device: Device | undefined = initial;
   let queue = Promise.resolve();
-  async function rpc<T>(method: string, params: unknown): Promise<T> {
-    return jsonRpcCall<T>(
-      options.rpcUrl,
-      "starknet_" + method,
-      params,
-      (url, init) =>
-        fetch(url, { ...init, signal: AbortSignal.timeout(15000) }),
-    );
-  }
   type Pending = {
     name: string;
     data: readonly string[];
@@ -194,7 +247,7 @@ export function createAthanorClient(options: Options) {
         ["ACCEPTED_ON_L2", "ACCEPTED_ON_L1"].includes(status.finality_status)
       ) {
         if (status.execution_status === "SUCCEEDED") {
-          await options.confirm(name, data);
+          await confirm(name, data);
           localStorage.removeItem(key);
           return { transaction_hash, ...status };
         }
@@ -233,8 +286,8 @@ export function createAthanorClient(options: Options) {
       if (!device) throw Error("Login required");
       const key = [
         "athanor",
-        options.chainId,
-        options.address,
+        zkube.chainId,
+        zkube.address,
         num.toHex(device.account),
         "pending",
       ].join("/");
@@ -272,25 +325,19 @@ export function createAthanorClient(options: Options) {
     return run;
   }
   return {
-    async login() {
-      const session = await login(options);
-      if (BigInt(session.chainId) !== BigInt(await rpc<string>("chainId", [])))
-        throw Error("Wrong chain");
-      device = session;
-      return session.account;
-    },
+    address: initial.account,
     reconcile: () => dispatch(),
     logout: () => {
       device = undefined;
     },
     callVrf: (name: string, data: readonly string[]) =>
-      dispatch({ allowed: options.entrypoints.vrf, name, data }),
+      dispatch({ allowed: zkube.entrypoints.vrf, name, data }),
     callOpen: (name: string, data: readonly string[]) =>
-      dispatch({ allowed: options.entrypoints.open, name, data }),
+      dispatch({ allowed: zkube.entrypoints.open, name, data }),
     subscribeRows: <T>(
       model: string,
       onUpdate: (rows: ReadonlyMap<string, T>) => void,
       gameId = 0,
-    ) => subscribe(options.heraldUrl, options.slug, model, gameId, onUpdate),
+    ) => subscribe(zkube.heraldUrl, zkube.slug, model, gameId, onUpdate),
   };
 }

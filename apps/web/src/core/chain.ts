@@ -1,6 +1,6 @@
 import { hash, num } from "starknet";
-import { createAthanorClient, jsonRpcCall } from "@zkube/athanor-sdk";
-import { zkube, _platform } from "@zkube/bridge/deployments.json";
+import { prepareLogin, jsonRpcCall } from "@zkube/athanor-sdk";
+import { zkube } from "@zkube/bridge/deployments.json";
 import {
   dailySeed,
   preview,
@@ -39,18 +39,14 @@ export async function verify(day: number) {
   )
     throw Error("Invalid opening");
 }
-export async function connect(today: () => number, changed: () => void) {
-  const client = createAthanorClient({
-    ...zkube,
-    confirm,
-    registryAddress: _platform.registry,
-    accountClassHash: _platform.accountClassHash,
-    identityUrl:
-      (import.meta as ImportMeta & { env: Record<string, string> }).env
-        .VITE_IDENTITY || "https://play.dev-realms.party/api",
-  });
-
-  const address = await client.login();
+export { prepareLogin };
+export async function connect(
+  prepared: Awaited<ReturnType<typeof prepareLogin>>,
+  today: () => number,
+  changed: () => void,
+) {
+  const client = await prepared.login(confirm);
+  const { address } = client;
   const actor = BigInt(address);
   const moveKey = (id: bigint) => [zkube.address, address, id].join("/");
   async function readProfile() {

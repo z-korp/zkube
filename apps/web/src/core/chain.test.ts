@@ -4,12 +4,26 @@ import { zkube, _platform } from "@zkube/bridge/deployments.json";
 import { realmsAccountAddress } from "../../../../packages/athanor-sdk/account";
 import { subscribe } from "../../../../packages/athanor-sdk/rows";
 import schema from "../../../../chains/athanor/schema.json";
-import { connect } from "./chain";
+import { connect, prepareLogin } from "./chain";
 
-vi.mock("../../../../packages/athanor-sdk/wallet", () => ({
-  passkeyChallenge: () => new Uint8Array(),
-  passkeyOwnerSignature: () => [],
-}));
+const origin = "https://zkube.dev-realms.party";
+const challenge = {
+  id: Buffer.alloc(32, 1).toString("base64url"),
+  challenge: Buffer.alloc(32, 255).toString("base64url"),
+  rpId: "dev-realms.party",
+};
+const assertion = {
+  rawId: Uint8Array.of(251, 255).buffer,
+  response: {
+    authenticatorData: Uint8Array.of(255, 254).buffer,
+    clientDataJSON: Uint8Array.of(123, 125).buffer,
+    signature: Uint8Array.of(48, 6, 2, 1, 1, 2, 1, 2).buffer,
+    userHandle: Uint8Array.of(0, 255).buffer,
+  },
+};
+const prompt = vi.fn(async (): Promise<typeof assertion | null> => assertion);
+const reply = (value: unknown, status = 200) =>
+  ({ ok: status === 200, status, json: async () => value }) as Response;
 
 const account = realmsAccountAddress(
   "1",
@@ -68,52 +82,240 @@ beforeEach(() => {
     setItem: (k: string, v: string) => storage.set(k, v),
     removeItem: (k: string) => storage.delete(k),
   });
-  vi.stubGlobal("sessionStorage", { getItem: () => "0x1", setItem: vi.fn() });
-  vi.stubGlobal("navigator", {
-    credentials: { get: async () => ({ response: {} }) },
-  });
-  vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
-    const { method, params } = JSON.parse(String(init.body));
-    const reply = (value: unknown) => ({ ok: true, json: async () => value });
-    if (url.endsWith("/challenge")) return reply({ owner: {} });
-    if (url.endsWith("/device"))
-      return reply({
-        account,
-        realmsId: "1",
-        target: zkube.address,
-        chainId: zkube.chainId,
-      });
-    expect(url).toBe(zkube.rpcUrl);
-    switch (method) {
-      case "starknet_chainId":
-        return reply({ result: zkube.chainId });
-      case "starknet_getNonce":
-        return reply({ result: "0x0" });
-      case "starknet_addInvokeTransaction":
-        writes.push(params.invoke_transaction.calldata[2]);
-        return reply({ result: { transaction_hash: "0x" + writes.length } });
-      case "starknet_getTransactionStatus":
-        hashes.push(params.transaction_hash);
-        if (!status) throw Error("offline");
-        return reply({ result: status });
-      case "starknet_call":
-        expect(params.block_id).toBe("latest");
+  const browser = { isSecureContext: true, location: { origin } };
+  vi.stubGlobal("window", Object.assign(browser, { top: browser }));
+  prompt.mockClear();
+  vi.stubGlobal("navigator", { credentials: { get: prompt } });
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init: RequestInit) => {
+      const { method, params } = JSON.parse(String(init.body));
+      if (url.endsWith("/challenge")) return reply(challenge);
+      if (url.endsWith("/device"))
         return reply({
-          result: read(
-            params.request.entry_point_selector,
-            params.request.calldata,
-          ),
+          account,
+          realmsId: "0x1",
+          target: zkube.address,
+          chainId: zkube.chainId,
         });
-      default:
-        throw Error(method);
-    }
-  });
+      expect(url).toBe(zkube.rpcUrl);
+      switch (method) {
+        case "starknet_chainId":
+          return reply({ result: zkube.chainId });
+        case "starknet_getNonce":
+          return reply({ result: "0x0" });
+        case "starknet_addInvokeTransaction":
+          writes.push(params.invoke_transaction.calldata[2]);
+          return reply({ result: { transaction_hash: "0x" + writes.length } });
+        case "starknet_getTransactionStatus":
+          hashes.push(params.transaction_hash);
+          if (!status) throw Error("offline");
+          return reply({ result: status });
+        case "starknet_call":
+          expect(params.block_id).toBe("latest");
+          return reply({
+            result: read(
+              params.request.entry_point_selector,
+              params.request.calldata,
+            ),
+          });
+        default:
+          throw Error(method);
+      }
+    }),
+  );
 });
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
-const login = (changed = vi.fn()) => connect(() => 10, changed);
+const login = async (changed = vi.fn()) =>
+  connect(await prepareLogin(), () => 10, changed);
+
+test("staging login pins the reviewed registry and game release", () => {
+  expect(_platform).toMatchObject({
+    registry:
+      "0x327aafc20f3e2a55d47eb2091d4032d6960b15db8623f9ad9d4d74cdf08fa77",
+    accountClassHash:
+      "0xebf6d52c727213931782c0c7c1501fd4bed74a0256911aa5e40866439e1054",
+  });
+  expect(zkube).toMatchObject({
+    commit: "c26432f01a68b307387d1053615eda4d0c89a386",
+    address: "0x192a35f9e27cfd69ea9439f4addff1f53e0f8751fd8a467b148f285b7ea113",
+    chainId: "0x5245414c4d535f4445565f32",
+  });
+});
+
+test("native login prompts synchronously and posts the unmodified assertion before RPC", async () => {
+  const ready = await prepareLogin();
+  expect(prompt).not.toHaveBeenCalled();
+  const result = connect(ready, () => 10, vi.fn());
+  expect(prompt.mock.calls).toEqual([
+    [
+      {
+        publicKey: {
+          challenge: new Uint8Array(32).fill(255),
+          rpId: challenge.rpId,
+          userVerification: "required",
+        },
+      },
+    ],
+  ]);
+  const user = await result;
+  const calls = vi.mocked(fetch).mock.calls;
+  const request = {
+    gameSlug: "zkube",
+    deviceKey: expect.stringMatching(/^0x[1-9a-f][0-9a-f]*$/),
+    registryAddress: _platform.registry,
+  };
+  for (const [i, path] of ["challenge", "device"].entries()) {
+    const [url, init] = calls[i];
+    expect(url).toBe("https://play.dev-realms.party/api/" + path);
+    expect(init).toEqual({
+      method: "POST",
+      credentials: "omit",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      signal: expect.any(AbortSignal),
+      body: expect.any(String),
+    });
+    expect(JSON.parse(String(init?.body))).toEqual(
+      i === 0
+        ? request
+        : {
+            ...request,
+            deviceKey: JSON.parse(String(calls[0][1]?.body)).deviceKey,
+            id: challenge.id,
+            credentialId: "-_8",
+            authenticatorData: "__4",
+            clientDataJSON: "e30",
+            signature: "MAYCAQECAQI",
+            userHandle: "AP8",
+          },
+    );
+  }
+  expect(calls[2][0]).toBe("https://rpc.dev-realms.party/rpc/v0_10_2");
+  expect(JSON.parse(String(calls[2][1]?.body)).method).toBe("starknet_chainId");
+  expect(user.address).toBe(account);
+  expect(storage.size).toBe(0);
+  await expect(connect(ready, () => 10, vi.fn())).rejects.toThrow("expired");
+  expect(prompt).toHaveBeenCalledTimes(1);
+  await user.wear(0, 0);
+  const invoke = calls
+    .map(([, init]) => JSON.parse(String(init?.body)))
+    .find((call) => call.method === "starknet_addInvokeTransaction")
+    .params.invoke_transaction;
+  expect(invoke.signature[0]).toBe(
+    JSON.parse(String(calls[0][1]?.body)).deviceKey,
+  );
+  expect(invoke.sender_address).toBe(account);
+  expect(invoke.calldata[1]).toBe(zkube.address);
+  user.disconnect();
+});
+
+test.each([
+  { location: { origin: "https://other.dev-realms.party" } },
+  { top: {} },
+  { isSecureContext: false },
+])("rejects unsupported context %j", async (patch) => {
+  Object.assign(window, patch);
+  await expect(login()).rejects.toThrow("unsupported");
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+test.each([
+  { rpId: "play.dev-realms.party" },
+  { id: "bad" },
+  { challenge: challenge.challenge + "=" },
+  { owner: {} },
+])("rejects invalid options %j", async (patch) => {
+  vi.mocked(fetch).mockResolvedValueOnce(reply({ ...challenge, ...patch }));
+  await expect(login()).rejects.toThrow("Invalid challenge");
+  expect(prompt).not.toHaveBeenCalled();
+});
+
+test("cancelled or incomplete assertions never enroll", async () => {
+  prompt
+    .mockResolvedValueOnce(null)
+    .mockRejectedValueOnce(new DOMException("cancel", "NotAllowedError"))
+    .mockResolvedValueOnce({
+      ...assertion,
+      response: { ...assertion.response, userHandle: new ArrayBuffer(0) },
+    });
+  await expect(login()).rejects.toThrow("Cancelled");
+  await expect(login()).rejects.toThrow("cancel");
+  await expect(login()).rejects.toThrow("Missing assertion bytes");
+  expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(
+    Array(3).fill("https://play.dev-realms.party/api/challenge"),
+  );
+});
+
+test("expired options cannot open the prompt", async () => {
+  const ready = await prepareLogin();
+  vi.advanceTimersByTime(120000);
+  await expect(connect(ready, () => 10, vi.fn())).rejects.toThrow("expired");
+  expect(prompt).not.toHaveBeenCalled();
+});
+
+test.each([
+  [400, "malformed"],
+  [403, "denied"],
+  [409, "consumed"],
+  [409, "device_limit"],
+  [410, "expired"],
+  [429, "throttled"],
+  [503, "unavailable"],
+] as const)("enrollment %i %s", async (status, error) => {
+  vi.mocked(fetch)
+    .mockResolvedValueOnce(reply(challenge))
+    .mockResolvedValueOnce(reply({ error }, status));
+  await expect(login()).rejects.toThrow(error);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(sockets).toHaveLength(0);
+});
+
+test("lost enrollment retries with a fresh assertion on the same key", async () => {
+  vi.mocked(fetch)
+    .mockResolvedValueOnce(
+      reply({ ...challenge, id: Buffer.alloc(32, 2).toString("base64url") }),
+    )
+    .mockRejectedValueOnce(Error("offline"));
+  await expect(login()).rejects.toThrow("offline");
+  const user = await login();
+  const bodies = vi
+    .mocked(fetch)
+    .mock.calls.map(([, init]) => JSON.parse(String(init?.body)));
+  expect(bodies[1].deviceKey).toBe(bodies[3].deviceKey);
+  expect(bodies[1].id).not.toBe(bodies[3].id);
+  expect(prompt).toHaveBeenCalledTimes(2);
+  user.disconnect();
+});
+
+test.each([
+  [{ account: "0x2" }, "Wrong registry account"],
+  [{ realmsId: undefined }, "Invalid enrollment"],
+  [{ realmsId: "1" }, "Invalid enrollment"],
+  [{ owner: "0x1" }, "Invalid enrollment"],
+  [{ chainId: "0x1" }, "Wrong game deployment"],
+  [{ target: "0x1" }, "Wrong game deployment"],
+  [{}, "Wrong chain"],
+] as const)("rejects mismatched deployment %j %s", async (patch, message) => {
+  vi.mocked(fetch)
+    .mockResolvedValueOnce(reply(challenge))
+    .mockResolvedValueOnce(
+      reply({
+        account,
+        realmsId: "0x1",
+        chainId: zkube.chainId,
+        target: zkube.address,
+        ...patch,
+      }),
+    )
+    .mockResolvedValueOnce(reply({ result: "0x1" }));
+  await expect(login()).rejects.toThrow(message);
+  expect(sockets).toHaveLength(0);
+  expect(read).not.toHaveBeenCalled();
+});
 const active = ["2", "1", "0", "0", "0", "0", "0"];
 
 test("Daily waits through pre-confirmation, missing execution and stale profile and run", async () => {
