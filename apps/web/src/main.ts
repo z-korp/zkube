@@ -321,6 +321,17 @@ async function start() {
     render();
     dialog.showModal();
   }
+  let loginAttempt = 0;
+  window.addEventListener("pagehide", () => {
+    loginAttempt++;
+    account?.disconnect();
+    account = undefined;
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) home();
+  });
+  const dailyLabel = () =>
+    t(account?.profile.active ? "action.resume" : "daily.play");
   function home() {
     day = today();
     const daily = core.daily(day),
@@ -332,7 +343,7 @@ async function start() {
       3,
       `<img class="logo" src="${art(3, "wordmark-realms")}" alt="zKube Realms">
     <article><h2>${t("daily.today")}</h2><section>${img(portrait(daily.realm))}<div><b>${boss(daily.realm)}</b><p>${goal.image}${goal.text}</p><div class="timer">${img(icon("clock"))}<time></time></div></div></section>
-    <button id="daily" class="cta">${img(icon("play-selected"))}${t("daily.play")}</button></article>
+    <button id="daily" class="cta">${img(icon("play-selected"))}<span id="dailyLabel">${dailyLabel()}</span></button></article>
     <article><h2>${t("home.campaign")}</h2><section>${img(portrait(realm))}<div><b>${name(realm)}</b><p>${realmLabel(realm)}</p></div>${stars(realm)}</section>
     <button id="resume">${img(icon("play"))}${levelLabel(index)}</button></article>`,
     );
@@ -494,10 +505,11 @@ async function start() {
   }
   function profile() {
     const { best, streak, last } = scores();
+    const displayed = core.merge(progress.stars, account?.profile.stars);
     const tiles = [
       [
         ui("star-lit"),
-        progress.total + "/" + progress.stars.length * 3,
+        displayed.total + "/" + displayed.stars.length * 3,
         "campaign_stars",
       ],
       [icon("crown"), Math.max(best, account?.profile.best ?? 0), "best_daily"],
@@ -534,7 +546,15 @@ async function start() {
         const button = get("login") as HTMLButtonElement;
         button.disabled = true;
         try {
-          account = await (await import("./core/chain")).connect();
+          const attempt = ++loginAttempt;
+          const connected = await (
+            await import("./core/chain")
+          ).connect(today, () => {
+            if (view === "profile") profile();
+            if (view === "home") get("dailyLabel").textContent = dailyLabel();
+          });
+          if (attempt !== loginAttempt) return connected.disconnect();
+          account = connected;
           save(core.merge(progress.stars, account.profile.stars));
           if (view === "profile") profile();
         } catch {
@@ -566,8 +586,6 @@ async function start() {
       const emblem = emblemId,
         frame = Number((get("frame") as HTMLSelectElement).value);
       await account!.wear(emblem, frame);
-      Object.assign(account!.profile, { emblem, frame });
-      if (view === "profile") profile();
       notice(t("arena.result.saved"));
     };
   }

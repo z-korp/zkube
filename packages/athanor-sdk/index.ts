@@ -10,6 +10,7 @@ export { jsonRpcCall };
 import { subscribe } from "./rows";
 
 type Options = {
+  confirm: (name: string, data: readonly string[]) => Promise<void>;
   slug: string;
   address: string;
   chainId: string;
@@ -97,7 +98,7 @@ async function login(options: Options) {
 }
 
 type Device = Awaited<ReturnType<typeof login>>;
-export function signedCall(
+function signedCall(
   device: Device,
   gas: number,
   nonce: string,
@@ -132,23 +133,29 @@ export function signedCall(
   });
   const { r, s } = ec.starkCurve.sign(digest, device.key);
   return {
-    type: "INVOKE",
-    version: "0x3",
-    sender_address: device.account,
-    calldata,
-    nonce,
-    tip: "0x0",
-    resource_bounds: Object.fromEntries(
-      Object.entries(bounds).map(([kind, bound]) => [
-        kind,
-        { max_amount: num.toHex(bound.max_amount), max_price_per_unit: "0x0" },
-      ]),
-    ),
-    signature: [device.deviceKey, num.toHex(r), num.toHex(s)],
-    paymaster_data: [],
-    account_deployment_data: [],
-    nonce_data_availability_mode: "L1",
-    fee_data_availability_mode: "L1",
+    transaction_hash: digest,
+    invoke_transaction: {
+      type: "INVOKE",
+      version: "0x3",
+      sender_address: device.account,
+      calldata,
+      nonce,
+      tip: "0x0",
+      resource_bounds: Object.fromEntries(
+        Object.entries(bounds).map(([kind, bound]) => [
+          kind,
+          {
+            max_amount: num.toHex(bound.max_amount),
+            max_price_per_unit: "0x0",
+          },
+        ]),
+      ),
+      signature: [device.deviceKey, num.toHex(r), num.toHex(s)],
+      paymaster_data: [],
+      account_deployment_data: [],
+      nonce_data_availability_mode: "L1",
+      fee_data_availability_mode: "L1",
+    },
   };
 }
 
@@ -165,41 +172,98 @@ export function createAthanorClient(options: Options) {
         fetch(url, { ...init, signal: AbortSignal.timeout(15000) }),
     );
   }
-  async function wait(transaction_hash: string) {
+  type Pending = {
+    name: string;
+    data: readonly string[];
+    transaction_hash: string;
+    invoke_transaction?: ReturnType<typeof signedCall>["invoke_transaction"];
+  };
+  async function settle(key: string, pending: Pending) {
+    const { name, data } = pending;
     for (let attempt = 0; attempt < 60; attempt++) {
+      const { transaction_hash } = pending;
       const status = await rpc<{
         finality_status: string;
         execution_status?: string;
       }>("getTransactionStatus", { transaction_hash }).catch((error) => {
         if (error.code !== 29) throw error;
       });
-      if (status?.execution_status === "REVERTED")
-        throw Error("Reverted " + transaction_hash);
+      if (!status && pending.invoke_transaction) await submit(key, pending);
       if (
         status &&
-        ["PRE_CONFIRMED", "ACCEPTED_ON_L2", "ACCEPTED_ON_L1"].includes(
-          status.finality_status,
-        )
-      )
-        return { transaction_hash, ...status };
+        ["ACCEPTED_ON_L2", "ACCEPTED_ON_L1"].includes(status.finality_status)
+      ) {
+        if (status.execution_status === "SUCCEEDED") {
+          await options.confirm(name, data);
+          localStorage.removeItem(key);
+          return { transaction_hash, ...status };
+        }
+        if (status.execution_status === "REVERTED") {
+          localStorage.removeItem(key);
+          throw Error("Reverted " + transaction_hash);
+        }
+      }
+      if (status?.finality_status === "REJECTED") {
+        localStorage.removeItem(key);
+        throw Error("Rejected " + transaction_hash);
+      }
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    throw Error("Unconfirmed " + transaction_hash);
+    throw Error("Unconfirmed " + pending.transaction_hash);
   }
-  function dispatch(allowed: string[], name: string, data: readonly string[]) {
+  async function submit(key: string, pending: Pending) {
+    const result = await rpc<{ transaction_hash: string }>(
+      "addInvokeTransaction",
+      { invoke_transaction: pending.invoke_transaction },
+    ).catch((error) => {
+      if (error.code === 59) return pending;
+      if (typeof error.code === "number") localStorage.removeItem(key);
+      throw error;
+    });
+    pending.transaction_hash = result.transaction_hash;
+    delete pending.invoke_transaction;
+    localStorage.setItem(key, JSON.stringify(pending));
+  }
+  function dispatch(call?: {
+    allowed: string[];
+    name: string;
+    data: readonly string[];
+  }) {
     const run = queue.then(async () => {
-      if (!allowed.includes(name)) throw Error("Entrypoint denied " + name);
       if (!device) throw Error("Login required");
+      const key = [
+        "athanor",
+        options.chainId,
+        options.address,
+        num.toHex(device.account),
+        "pending",
+      ].join("/");
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        const pending: Pending = JSON.parse(saved);
+        const receipt = await settle(key, pending);
+        if (
+          !call ||
+          (pending.name === call.name &&
+            JSON.stringify(pending.data) === JSON.stringify(call.data))
+        )
+          return receipt;
+      }
+      if (!call) return;
+      const { allowed, name, data } = call;
+      if (!allowed.includes(name)) throw Error("Entrypoint denied " + name);
       const nonce = await rpc<string>("getNonce", {
         contract_address: device.account,
         block_id: "pre_confirmed",
       });
-      const invoke_transaction = signedCall(device, gas, nonce, name, data);
-      const result = await rpc<{ transaction_hash: string }>(
-        "addInvokeTransaction",
-        { invoke_transaction },
-      );
-      return wait(result.transaction_hash);
+      const pending: Pending = {
+        name,
+        data,
+        ...signedCall(device, gas, nonce, name, data),
+      };
+      localStorage.setItem(key, JSON.stringify(pending));
+      await submit(key, pending);
+      return settle(key, pending);
     });
     queue = run.then(
       () => {},
@@ -215,10 +279,14 @@ export function createAthanorClient(options: Options) {
       device = session;
       return session.account;
     },
+    reconcile: () => dispatch(),
+    logout: () => {
+      device = undefined;
+    },
     callVrf: (name: string, data: readonly string[]) =>
-      dispatch(options.entrypoints.vrf, name, data),
+      dispatch({ allowed: options.entrypoints.vrf, name, data }),
     callOpen: (name: string, data: readonly string[]) =>
-      dispatch(options.entrypoints.open, name, data),
+      dispatch({ allowed: options.entrypoints.open, name, data }),
     subscribeRows: <T>(
       model: string,
       onUpdate: (rows: ReadonlyMap<string, T>) => void,

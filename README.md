@@ -72,7 +72,13 @@ its RPC, Herald, AthanorGameRegistry address, RealmsAccount class hash, game
 address, class hashes, gas limit, VRF key and entrypoint policy. The SDK validates
 the returned account, target and chain before signing. The bridge packs moves and
 Campaign stars and decodes board previews. The browser keeps an unfinished signed
-run's moves locally until submission succeeds.
+run's moves until RPC reports successful acceptance, a settled run and a
+profile that no longer points to that run. Retry and reload check the pending
+transaction hash before signing again.
+
+After Profile login, Home shows Resume for an open Daily. Herald streams the
+account's profile, run and daily best into the display. Provisional changes
+can roll back. Only RPC confirms saves. Leaving the page closes the streams.
 
 Use the Scarb and Starknet Foundry versions in
 [.tool-versions](chains/athanor/cairo/.tool-versions). For a focused check run
