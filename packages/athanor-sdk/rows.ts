@@ -12,6 +12,9 @@ export function subscribe<T>(
   update: (rows: ReadonlyMap<string, T>) => void,
 ) {
   const endpoint = new URL(url);
+  if (endpoint.protocol === "https:") endpoint.protocol = "wss:";
+  if (endpoint.protocol === "http:") endpoint.protocol = "ws:";
+  endpoint.pathname = "/stream";
   endpoint.search = new URLSearchParams({
     slug,
     model,

@@ -48,9 +48,11 @@ with byte ranges for MP3s. No native compiler or external checkout is needed.
 
 HTML routes fall back to index.html. Assets and fonts are immutable for a year,
 so publish changed static files under fresh URLs. The WASM revalidates.
-Set VITE_IDENTITY at build time to override the devnet identity service.
-The service must allow the deployed origin and support its passkey relying party.
-Verify account access on the final domain before enabling signed play for users.
+On staging, enable game sign-in in Play, then open Profile on
+[the staging game](https://zkube.dev-realms.party) and choose Sign in to Realms.
+Verify the passkey on the game page. The tab holds the private key in memory.
+Closing the tab discards it but leaves its slot occupied across approved Realms
+games. Revoke unused keys in Play. Other origins keep local play available.
 
 ## Athanor execution and settlement
 
@@ -72,7 +74,13 @@ its RPC, Herald, AthanorGameRegistry address, RealmsAccount class hash, game
 address, class hashes, gas limit, VRF key and entrypoint policy. The SDK validates
 the returned account, target and chain before signing. The bridge packs moves and
 Campaign stars and decodes board previews. The browser keeps an unfinished signed
-run's moves locally until submission succeeds.
+run's moves until RPC reports successful acceptance, a settled run and a
+profile that no longer points to that run. Retry and reload check the pending
+transaction hash before signing again.
+
+After Profile login, Home shows Resume for an open Daily. Herald streams the
+account's profile, run and daily best into the display. Provisional changes
+can roll back. Only RPC confirms saves. Leaving the page closes the streams.
 
 Use the Scarb and Starknet Foundry versions in
 [.tool-versions](chains/athanor/cairo/.tool-versions). For a focused check run
@@ -160,5 +168,6 @@ consistency, TypeScript, the web and Arena builds and Vitest. CI uses the same s
 Run `CHROMIUM=/path/to/chromium ./prove.sh` to also serve the release locally
 and exercise it with Playwright on desktop, ultrawide and two phone sizes. The
 browser path uses live devnet reads and needs WebGL. Logs and screenshots go in
-.proof/. Passkey sign-in, signed writes and the licensed Unity editor are separate
-checks.
+.proof/. Chromium also exercises Profile with a virtual passkey, the local
+build served under the staging origin and intercepted identity responses.
+Live enrollment, signed writes and the licensed Unity editor are separate checks.

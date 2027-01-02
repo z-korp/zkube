@@ -116,12 +116,6 @@ importers:
 
   packages/athanor-sdk:
     dependencies:
-      '@noble/curves':
-        specifier: 1.9.7
-        version: 1.9.7
-      '@noble/hashes':
-        specifier: 1.8.0
-        version: 1.8.0
       '@scure/starknet':
         specifier: ^1.1.0
         version: 1.1.2

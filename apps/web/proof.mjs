@@ -21,6 +21,14 @@ try {
       "--ignore-gpu-blocklist",
     ],
   });
+  const login = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    await passkey(login);
+  } finally {
+    await login.close();
+  }
   for (const [name, width, height] of [
     ["desktop", 1280, 800],
     ["ultrawide", 1920, 1080],
@@ -641,11 +649,9 @@ async function exercise(page, name, width, height) {
         }),
     ),
   );
-  await page.route("**/challenge", (route) => route.fulfill({ json: {} }));
-  await page.click("#login");
-  await page.waitForSelector("output:visible");
-  assert.match(await page.locator("output").innerText(), /progress is saved/);
-  const message = await page.locator("output").boundingBox();
+  assert.equal(await page.locator("#login").count(), 0);
+  assert.match(await page.locator("#scope").innerText(), /progress is saved/);
+  const message = await page.locator("#scope").boundingBox();
   assert(
     message.x >= frame.x + 16 &&
       message.x + message.width <= frame.x + frame.width - 16,
@@ -658,4 +664,75 @@ async function exercise(page, name, width, height) {
   assert((await fontSize("#coach")) > size);
   await capture("large");
   assert.deepEqual(errors, []);
+}
+
+async function passkey(page) {
+  const origin = "https://zkube.dev-realms.party";
+  const api = "https://play.dev-realms.party/api";
+  const rpId = "dev-realms.party";
+  const challenge = Buffer.alloc(32, 255).toString("base64url");
+  const id = Buffer.alloc(32, 1).toString("base64url");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("WebAuthn.enable");
+  await cdp.send("WebAuthn.addVirtualAuthenticator", {
+    options: {
+      protocol: "ctap2",
+      transport: "internal",
+      hasResidentKey: true,
+      hasUserVerification: true,
+      isUserVerified: true,
+    },
+  });
+  await page.route(origin + "/**", async (route) => {
+    const url = new URL(route.request().url());
+    const response = await route.fetch({
+      url: new URL(url.pathname, server.resolvedUrls.local[0]).href,
+    });
+    await route.fulfill({ response });
+  });
+  let enrollment;
+  await page.route(api + "/**", (route) => {
+    if (route.request().url() === api + "/challenge")
+      return route.fulfill({ json: { id, challenge, rpId } });
+    enrollment = route.request();
+    return route.fulfill({ status: 409, json: { error: "device_limit" } });
+  });
+  await page.goto(origin);
+  await page.waitForSelector("#daily");
+  await page.evaluate(async (rpId) => {
+    await navigator.credentials.create({
+      publicKey: {
+        rp: { id: rpId, name: "Realms" },
+        user: { id: Uint8Array.of(255), name: "player", displayName: "Player" },
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+        authenticatorSelection: {
+          residentKey: "required",
+          userVerification: "required",
+        },
+      },
+    });
+  }, rpId);
+  await page.click('[data-tab="profile"]');
+  await page.waitForSelector("#login:enabled");
+  assert.match(
+    await page.locator("#scope").innerText(),
+    /all approved Realms games until you revoke it in Play/,
+  );
+  assert.equal(enrollment, undefined);
+  await page.screenshot({
+    path: join(out, "passkey-ready.png"),
+    animations: "disabled",
+  });
+  await page.click("#login");
+  await page.getByText("Device limit reached. Revoke a key in Play.").waitFor();
+  assert.equal(enrollment.url(), api + "/device");
+  const body = enrollment.postDataJSON();
+  assert.equal(body.id, id);
+  assert.equal(body.userHandle, "_w");
+  const client = JSON.parse(Buffer.from(body.clientDataJSON, "base64url"));
+  assert.equal(client.origin, origin);
+  assert.equal(client.challenge, challenge);
+  assert.equal(client.type, "webauthn.get");
+  await page.screenshot({ path: join(out, "passkey-limit.png") });
 }

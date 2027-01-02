@@ -321,6 +321,17 @@ async function start() {
     render();
     dialog.showModal();
   }
+  let loginAttempt = 0;
+  window.addEventListener("pagehide", () => {
+    loginAttempt++;
+    account?.disconnect();
+    account = undefined;
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) home();
+  });
+  const dailyLabel = () =>
+    t(account?.profile.active ? "action.resume" : "daily.play");
   function home() {
     day = today();
     const daily = core.daily(day),
@@ -332,7 +343,7 @@ async function start() {
       3,
       `<img class="logo" src="${art(3, "wordmark-realms")}" alt="zKube Realms">
     <article><h2>${t("daily.today")}</h2><section>${img(portrait(daily.realm))}<div><b>${boss(daily.realm)}</b><p>${goal.image}${goal.text}</p><div class="timer">${img(icon("clock"))}<time></time></div></div></section>
-    <button id="daily" class="cta">${img(icon("play-selected"))}${t("daily.play")}</button></article>
+    <button id="daily" class="cta">${img(icon("play-selected"))}<span id="dailyLabel">${dailyLabel()}</span></button></article>
     <article><h2>${t("home.campaign")}</h2><section>${img(portrait(realm))}<div><b>${name(realm)}</b><p>${realmLabel(realm)}</p></div>${stars(realm)}</section>
     <button id="resume">${img(icon("play"))}${levelLabel(index)}</button></article>`,
     );
@@ -494,10 +505,11 @@ async function start() {
   }
   function profile() {
     const { best, streak, last } = scores();
+    const displayed = core.merge(progress.stars, account?.profile.stars);
     const tiles = [
       [
         ui("star-lit"),
-        progress.total + "/" + progress.stars.length * 3,
+        displayed.total + "/" + displayed.stars.length * 3,
         "campaign_stars",
       ],
       [icon("crown"), Math.max(best, account?.profile.best ?? 0), "best_daily"],
@@ -524,25 +536,74 @@ async function start() {
       1,
       `<h1>${t("tab.profile")}</h1>
     <article class="identity">${img(emblem(account?.profile.emblem || 1))}<b>${account ? account.address.slice(0, 12) + "…" : t("profile.player")}</b>
-    ${account ? `<button id="sync">${t("tab.campaign")} ↑</button><select id="frame" aria-label="Frame">${frames.join("")}</select><button id="wear">✓ ${t("action.continue")}</button>` : `<button id="login">${t("profile.account")}</button>`}${status()}</article>
+    ${account ? `<button id="sync">${t("tab.campaign")} ↑</button><select id="frame" aria-label="Frame">${frames.join("")}</select><button id="wear">✓ ${t("action.continue")}</button>` : `<small id="scope">${t("profile.scope")}</small><button id="login" aria-describedby="scope" disabled>${t("profile.account")}</button>`}${status()}</article>
     <section class="stats">${tiles.map(([image, value, key]) => `<article>${img(String(image))}<strong>${value}</strong>${t("profile." + key)}</article>`).join("")}</section>
     <article><h2>${t("profile.emblems")}</h2><p>${t("profile.emblem_how")}</p><div class="emblems">${grid.join("")}</div></article>`,
     );
     void verify();
     if (!account) {
-      get("login").onclick = async () => {
-        const button = get("login") as HTMLButtonElement;
+      const button = get("login") as HTMLButtonElement;
+      const scope = get("scope");
+      let refresh = 0;
+      cleanup = () => clearTimeout(refresh);
+      function retry(error: unknown) {
+        if (!button.isConnected) return;
+        const reason = error instanceof Error ? error.message : "";
+        scope.textContent = t(
+          reason === "device_limit" ? "profile.limit" : "profile.unavailable",
+        );
+        if (reason === "unsupported") {
+          button.remove();
+          return;
+        }
+        button.textContent = t("action.retry");
+        button.disabled = false;
+        button.onclick = prepare;
+      }
+      async function prepare() {
+        if (!button.isConnected) return;
         button.disabled = true;
         try {
-          account = await (await import("./core/chain")).connect();
-          save(core.merge(progress.stars, account.profile.stars));
-          if (view === "profile") profile();
-        } catch {
-          notice(t("profile.unavailable"));
-        } finally {
+          const { prepareLogin, connect } = await import("./core/chain");
+          if (!button.isConnected) return;
+          const ready = await prepareLogin();
+          if (!button.isConnected) return;
+          refresh = window.setTimeout(
+            prepare,
+            ready.expiresAt - Date.now() - 10000,
+          );
+          scope.textContent = t("profile.scope");
+          button.textContent = t("profile.account");
           button.disabled = false;
+          button.onclick = async () => {
+            clearTimeout(refresh);
+            button.disabled = true;
+            const attempt = ++loginAttempt;
+            try {
+              const connected = await connect(ready, today, () => {
+                if (view === "profile") profile();
+                if (view === "home")
+                  get("dailyLabel").textContent = dailyLabel();
+              });
+              if (attempt !== loginAttempt) return connected.disconnect();
+              account = connected;
+              save(core.merge(progress.stars, account.profile.stars));
+              if (view === "profile") profile();
+            } catch (error) {
+              if (
+                error instanceof Error &&
+                (["NotAllowedError", "AbortError"].includes(error.name) ||
+                  ["expired", "consumed"].includes(error.message))
+              )
+                void prepare();
+              else retry(error);
+            }
+          };
+        } catch (error) {
+          retry(error);
         }
-      };
+      }
+      void prepare();
       return;
     }
     get("sync").onclick = async () => {
@@ -566,8 +627,6 @@ async function start() {
       const emblem = emblemId,
         frame = Number((get("frame") as HTMLSelectElement).value);
       await account!.wear(emblem, frame);
-      Object.assign(account!.profile, { emblem, frame });
-      if (view === "profile") profile();
       notice(t("arena.result.saved"));
     };
   }

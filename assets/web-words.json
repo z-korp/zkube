@@ -1,0 +1,110 @@
+{
+  "en": [
+    "Sign in to Realms",
+    "Realms sign-in is unavailable. Your progress is saved on this device.",
+    "Next level",
+    "Moves used",
+    "Pause",
+    "This device key works across all approved Realms games until you revoke it in Play.",
+    "Device limit reached. Revoke a key in Play."
+  ],
+  "de": [
+    "Bei Realms anmelden",
+    "Die Realms-Anmeldung ist nicht verfügbar. Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
+    "Nächstes Level",
+    "Verbrauchte Züge",
+    "Pausieren",
+    "Dieser Geräteschlüssel gilt für alle zugelassenen Realms-Spiele, bis du ihn in Play widerrufst.",
+    "Gerätelimit erreicht. Widerrufe einen Schlüssel in Play."
+  ],
+  "es": [
+    "Iniciar sesión en Realms",
+    "No puedes iniciar sesión en Realms ahora. Tu progreso se guarda en este dispositivo.",
+    "Siguiente nivel",
+    "Movimientos usados",
+    "Pausar",
+    "La clave de este dispositivo funciona en todos los juegos aprobados de Realms hasta que la revoques en Play.",
+    "Límite de dispositivos alcanzado. Revoca una clave en Play."
+  ],
+  "fr": [
+    "Se connecter à Realms",
+    "Connexion à Realms indisponible. Ta progression est enregistrée sur cet appareil.",
+    "Niveau suivant",
+    "Coups joués",
+    "Mettre en pause",
+    "Cette clé fonctionne dans tous les jeux Realms approuvés jusqu’à sa révocation dans Play.",
+    "Limite d’appareils atteinte. Révoque une clé dans Play."
+  ],
+  "id": [
+    "Masuk ke Realms",
+    "Saat ini kamu tidak bisa masuk ke Realms. Progres tersimpan di perangkat ini.",
+    "Level berikutnya",
+    "Langkah terpakai",
+    "Jeda",
+    "Kunci perangkat ini berlaku di semua game Realms yang disetujui sampai kamu mencabutnya di Play.",
+    "Batas perangkat tercapai. Cabut satu kunci di Play."
+  ],
+  "ja": [
+    "Realms にログイン",
+    "Realms にログインできません。進行状況はこの端末に保存されています。",
+    "次のレベル",
+    "使用した手数",
+    "一時停止",
+    "このデバイスキーは Play で取り消すまで、承認されたすべての Realms ゲームで使えます。",
+    "デバイス数の上限です。Play でキーを取り消してください。"
+  ],
+  "ko": [
+    "Realms 로그인",
+    "Realms에 로그인할 수 없습니다. 진행 상황은 이 기기에 저장됩니다.",
+    "다음 레벨",
+    "사용한 이동 횟수",
+    "일시 정지",
+    "이 기기 키는 Play에서 해지할 때까지 승인된 모든 Realms 게임에서 사용할 수 있습니다.",
+    "기기 수 한도에 도달했습니다. Play에서 키를 해지하세요."
+  ],
+  "pt-BR": [
+    "Entrar no Realms",
+    "Não é possível entrar no Realms agora. Seu progresso está salvo neste dispositivo.",
+    "Próximo nível",
+    "Jogadas usadas",
+    "Pausar",
+    "A chave deste dispositivo funciona em todos os jogos aprovados do Realms até você revogá-la no Play.",
+    "Limite de dispositivos atingido. Revogue uma chave no Play."
+  ],
+  "ru": [
+    "Войти в Realms",
+    "Вход в Realms недоступен. Прогресс сохранён на этом устройстве.",
+    "Следующий уровень",
+    "Ходов сделано",
+    "Приостановить",
+    "Ключ устройства действует во всех одобренных играх Realms, пока вы не отзовёте его в Play.",
+    "Достигнут лимит устройств. Отзовите ключ в Play."
+  ],
+  "tr": [
+    "Realms’a giriş yap",
+    "Realms oturumu açılamıyor. İlerlemen bu cihaza kaydedildi.",
+    "Sonraki seviye",
+    "Kullanılan hamle",
+    "Duraklat",
+    "Bu cihaz anahtarı Play’de iptal edene kadar tüm onaylı Realms oyunlarında geçerlidir.",
+    "Cihaz sınırına ulaştın. Play’de bir anahtarı iptal et."
+  ],
+  "vi": [
+    "Đăng nhập Realms",
+    "Hiện không thể đăng nhập Realms. Tiến trình đã được lưu trên thiết bị này.",
+    "Màn tiếp theo",
+    "Số lượt đã dùng",
+    "Tạm dừng",
+    "Khóa thiết bị này dùng được trong mọi trò chơi Realms được duyệt cho đến khi bạn thu hồi khóa trong Play.",
+    "Đã đạt giới hạn thiết bị. Hãy thu hồi một khóa trong Play."
+  ],
+  "zh-Hans": [
+    "登录 Realms",
+    "暂时无法登录 Realms。进度已保存在此设备上。",
+    "下一关",
+    "已用步数",
+    "暂停",
+    "此设备密钥适用于所有获批的 Realms 游戏，直到你在 Play 中撤销它。",
+    "已达设备数量上限。请在 Play 中撤销一个密钥。"
+  ]
+}

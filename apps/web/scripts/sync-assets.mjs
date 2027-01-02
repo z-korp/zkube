@@ -73,10 +73,11 @@ for (const path of readdirSync(assets, { recursive: true }).sort()) {
 const { themes, skins, guardianRules, constraintCaptions, wordCount } =
   JSON.parse(read(join(assets, "theme-catalog.generated.json")));
 const words = read(join(generated, "Words.g.cs"));
-const webWords = JSON.parse(read(new URL("./web-words.json", import.meta.url)));
+const webWords = JSON.parse(read(join(assets, "web-words.json")));
 for (const code of languages) {
-  const [account, unavailable, next, moves, pause] = webWords[code];
-  if (!pause) throw Error("Missing pause action for " + code);
+  const [account, unavailable, next, moves, pause, scope, limit] =
+    webWords[code];
+  if (!pause || !scope || !limit) throw Error("Missing web words for " + code);
   const id = code.replace("-", "");
   const table = Array.from(
     words.matchAll(
@@ -97,6 +98,8 @@ for (const code of languages) {
       ...JSON.parse(read(join(assets, "words", code + ".json"))),
       ...captions,
       "profile.account": account,
+      "profile.scope": scope,
+      "profile.limit": limit,
       "profile.unavailable": unavailable,
       "result.next": next,
       "result.moves": moves,

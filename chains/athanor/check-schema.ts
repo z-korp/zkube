@@ -22,6 +22,7 @@ function artifact(name: string) {
     ),
   );
 }
+deepStrictEqual(schema.games.contract, zkube.target);
 for (const { name, classHash } of zkube.classes) {
   deepStrictEqual(
     hash.computeContractClassHash(artifact(name)),
