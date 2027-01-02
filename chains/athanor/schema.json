@@ -1,6 +1,7 @@
 {
   "identity": "zkube-v1",
   "games": {
+    "contract": "ZkubeAthanor",
     "events": [
       {
         "name": "RowSet",
